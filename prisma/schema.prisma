@@ -537,3 +537,32 @@ model Event {
   timestamp DateTime @default(now()) @db.Timestamp(0)
   payload   Json?
 }
+
+model CareerApplication {
+  id                    String   @id @db.VarChar(64)
+  referenceId           String   @unique @map("reference_id") @db.VarChar(32)
+  jobSlug               String   @map("job_slug") @db.VarChar(128)
+  jobTitle              String   @map("job_title") @db.VarChar(255)
+  lang                  String   @default("en") @db.VarChar(8)
+  fullName              String   @map("full_name") @db.VarChar(255)
+  email                 String   @db.VarChar(255)
+  phone                 String   @db.VarChar(64)
+  academicQualification String?  @map("academic_qualification") @db.Text
+  yearsOfExperience     String?  @map("years_of_experience") @db.VarChar(32)
+  portfolioUrl          String?  @map("portfolio_url") @db.Text
+  aiVideoLinks          String?  @map("ai_video_links") @db.Text
+  paidAdsExperience     String?  @map("paid_ads_experience") @db.Text
+  campaignResults       String?  @map("campaign_results") @db.Text
+  aiToolsUsed           String?  @map("ai_tools_used") @db.Text
+  expectedSalary        String?  @map("expected_salary") @db.VarChar(128)
+  earliestStartDate     String?  @map("earliest_start_date") @db.VarChar(32)
+  linkedinUrl           String?  @map("linkedin_url") @db.Text
+  coverNote             String?  @map("cover_note") @db.Text
+  cvFileName            String   @map("cv_file_name") @db.VarChar(255)
+  cvMimeType            String?  @map("cv_mime_type") @db.VarChar(128)
+  cvSize                Int      @map("cv_size")
+  cvData                Bytes    @map("cv_data")
+  submittedAt           DateTime @default(now()) @map("submitted_at") @db.Timestamptz(6)
+
+  @@map("career_applications")
+}

@@ -1,42 +1,4 @@
 {
-  "gallery": [
-    {
-      "id": "careers-campaign",
-      "src": "/assets/images/careers/atlahub-editorial-hero.jpg",
-      "alt": {
-        "en": "Atla Hub Tech inclusive digital marketing and creative team illustration",
-        "ar": "رسم توضيحي لفريق التسويق الرقمي والإبداعي المنفتح في أتلا هاب تك"
-      },
-      "caption": {
-        "en": "Open teamwork, creative campaigns & shared clarity",
-        "ar": "عمل جماعي منفتح وحملات رقمية منظمة"
-      }
-    },
-    {
-      "id": "marketing-workflow",
-      "src": "/assets/images/careers/atlahub-editorial-campaigns.jpg",
-      "alt": {
-        "en": "Illustration of teammates coordinating content calendars, Trello tasks, and social media campaigns",
-        "ar": "رسم توضيحي لفريق ينسّق خطط المحتوى ومهام Trello وحملات التواصل الاجتماعي"
-      },
-      "caption": {
-        "en": "Structured campaigns, zero chaos",
-        "ar": "تخطيط منظم للحملات والعمل الإبداعي"
-      }
-    },
-    {
-      "id": "open-culture",
-      "src": "/assets/images/careers/atlahub-editorial-culture.jpg",
-      "alt": {
-        "en": "Illustration of an open, comfortable, equal-opportunity team conversation",
-        "ar": "رسم توضيحي لبيئة عمل مريحة ومنفتحة تقوم على الاحترام وتكافؤ الفرص للجميع"
-      },
-      "caption": {
-        "en": "A calm, respectful environment to do your best work",
-        "ar": "بيئة عمل مريحة ومحترمة تمنحك حرية الإنجاز"
-      }
-    }
-  ],
   "jobs": [
     {
       "slug": "digital-marketing-account-coordinator",
@@ -44,290 +6,401 @@
       "applyEmail": "career@atlahub.tech",
       "publishedAt": "2026-12-18T00:00:00+02:00",
       "expiresAt": "2027-01-18T23:59:59+02:00",
-      "heroImage": "/assets/images/careers/atlahub-editorial-hero.jpg",
+      "ogImage": "/assets/images/careers/atlahub-careers-og-v2.jpg",
       "featured": true,
       "en": {
-        "title": "Digital Marketing & Account Coordinator",
-        "department": "Digital Marketing & Client Operations",
-        "location": "Ramallah",
-        "workMode": "On-site · Ramallah Office",
+        "title": "Digital Marketing & Account Specialist",
+        "subtitleSecondary": "مسؤول/ة التسويق الرقمي وإدارة حسابات العملاء",
+        "department": "Digital Marketing & Client Accounts",
+        "location": "Ramallah, Palestine",
+        "workMode": "Full-time · On-site (Ramallah)",
         "employmentType": "Full-time",
-        "summary": "Lead digital marketing planning, content creation, paid campaign execution, and daily client coordination across Atla Hub Tech's clients and newly launched Student Services division.",
-        "companyOverview": "Atla Hub Tech is a multidisciplinary technology and digital growth company delivering software development, cybersecurity & digital forensics, digital marketing & creative production, business infrastructure, and applied technical training. We work with ambitious organizations, universities, and brands across Palestine and international markets.",
-        "roleOverview": "We are looking for a capable, well-organized Digital Marketing & Account Coordinator to join our team in Ramallah. In this role, you will bridge creative execution and client delivery—developing structured marketing plans, crafting compelling copy and video scripts, coordinating design and production workflows on Trello, managing paid campaigns, and supporting the growth of our new Student Services division.",
-        "responsibilities": [
-          "Develop actionable marketing plans and structured content calendars for Atla Hub Tech and its clients.",
-          "Write marketing copy, advertising copy, and video scripts aligned with each brand's identity and goals.",
-          "Coordinate with design and production teams and track task execution and delivery milestones using Trello.",
-          "Manage day-to-day client communication, intake requests, feedback cycles, and on-time deliverables.",
-          "Set up, monitor, and optimize paid advertising campaigns and analyze performance to improve outcomes.",
-          "Apply AI tools effectively to elevate content ideation, copy workflows, and marketing asset production.",
-          "Contribute to planning and executing marketing campaigns for our newly launched Student Services division.",
-          "Follow up on prospective client inquiries, coordinate meetings, and support ongoing business development efforts.",
-          "Prepare clear, periodic reports covering campaign performance, key metrics, and workflow progress."
+        "summary": "Experienced Digital Marketing & Account Specialist to lead marketing planning, content & AI-powered video production, paid campaigns, client account operations, and Student Services marketing in Ramallah.",
+        "companyOverview": "Atla Hub Tech is a technology company specializing in software and systems development, digital marketing and creative production, cybersecurity and digital forensics, digital infrastructure, and applied technical training.",
+        "jobObjective": [
+          "Atla Hub Tech is seeking an experienced professional with proven hands-on expertise in digital marketing management, content development, paid advertising campaign management, and visual content production, alongside strong capability in managing client accounts and coordinating daily marketing operations.",
+          "This role requires the ability to plan, execute, and follow through independently, translating marketing objectives into actionable execution plans and measurable outcomes."
         ],
-        "requirements": [
-          "Hands-on experience in digital marketing and managing social media accounts.",
-          "Proven ability to build clear, practical, and executable marketing plans.",
-          "Strong creative writing and advertising copywriting skills.",
-          "Practical working knowledge of campaign management in Meta Ads Manager.",
-          "Proficiency in using AI tools within modern digital marketing workflows.",
-          "Strong communication, organization, and priority management skills.",
-          "High initiative with the ability to work independently and take ownership.",
-          "Fluency in Arabic and a good working command of English."
+        "responsibilityGroups": [
+          {
+            "title": "Digital Marketing & Planning",
+            "items": [
+              "Develop and execute marketing plans and strategies for Atla Hub Tech and its clients.",
+              "Research target markets and audiences, analyze competitors, and identify marketing opportunities.",
+              "Prepare and manage monthly plans and social media content calendars.",
+              "Develop marketing ideas and initiatives that contribute to business growth for the company and its clients."
+            ]
+          },
+          {
+            "title": "Content Creation & Creative Production",
+            "items": [
+              "Write marketing content, advertising copy, captions, and video scripts.",
+              "Develop creative concepts for digital campaigns and advertisements.",
+              "Produce marketing and promotional videos using AI platforms—from concept and script development, through scene generation, processing, and editing, to final publish-ready video delivery.",
+              "Coordinate filming, graphic design, and editing needs with execution teams and review output quality prior to approval."
+            ]
+          },
+          {
+            "title": "Paid Advertising Campaign Management",
+            "items": [
+              "Plan, set up, and execute paid advertising campaigns across digital platforms.",
+              "Manage approved advertising budgets and define target audiences.",
+              "Run ad testing, analyze performance results, and continuously optimize campaigns.",
+              "Monitor key performance indicators (KPIs) and prepare periodic reports with practical optimization recommendations."
+            ]
+          },
+          {
+            "title": "Client Account Management & Operations",
+            "items": [
+              "Manage daily client communication, respond to calls and inquiries, and follow up on client requests.",
+              "Translate marketing plans into clear actionable tasks and assign them to design and production teams using Trello.",
+              "Track task execution and ensure team adherence to deadlines and quality standards.",
+              "Organize meetings and follow up with existing and prospective clients.",
+              "Contribute to preparing commercial proposals and following up on sales opportunities in coordination with management.",
+              "Prepare periodic reports covering workflow progress, achievements, and operational challenges."
+            ]
+          },
+          {
+            "title": "Student Services Marketing",
+            "items": [
+              "Develop and execute the launch and digital marketing plan for the Student Services division.",
+              "Develop and manage content covering university admissions, scholarships, and student support services.",
+              "Prepare advertising campaigns and visual materials tailored to students and parents.",
+              "Follow up on incoming inquiries, route them to the Student Services Officer, and track their status in coordination with them.",
+              "Verify all information related to university admissions and scholarships prior to publication in coordination with specialists."
+            ]
+          }
         ],
-        "niceToHave": [
-          "Hands-on experience managing TikTok Ads campaigns.",
-          "Experience producing and editing short-form marketing videos using AI tools."
+        "academicQualifications": [
+          "Bachelor's degree in Marketing, Media, Advertising, Business Administration, or a related field."
         ],
-        "cultureNote": "At Atla Hub Tech, we maintain an open, comfortable, and respectful work environment built on mutual trust, clear expectations, and real ownership. We welcome applications from all qualified candidates regardless of gender—we hire strictly on capability, professionalism, and impact.",
-        "applicationNote": "Submit your CV and links to previous work samples (if available) using the form below, or email career@atlahub.tech directly."
+        "professionalExperience": [
+          "Proven professional experience in digital marketing or marketing account management (applicants specify their exact years of relevant experience in the application form).",
+          "Proven practical experience planning and executing marketing campaigns and managing social media platforms.",
+          "Hands-on experience managing paid advertising campaigns using Meta Ads Manager.",
+          "Proven experience in advertising copywriting and marketing scriptwriting.",
+          "Practical experience using AI tools to produce marketing videos and visual promotional content.",
+          "Submission of previous work samples demonstrating experience level, skill set, and achieved results."
+        ],
+        "competencies": [
+          "Ability to combine strategic planning with practical hands-on execution.",
+          "Analytical capability to interpret KPIs and make data-driven decisions.",
+          "Advanced communication and client relationship management skills.",
+          "Ability to work independently with accountability and initiative.",
+          "Strong time management, prioritization, and multi-project coordination.",
+          "Fluency in Arabic writing and editing, and a good working command of English.",
+          "Strict commitment to professional confidentiality and protecting company and client data."
+        ],
+        "preferredQualifications": [
+          "Experience with TikTok Ads or Google Ads.",
+          "Experience with Customer Relationship Management (CRM) tools.",
+          "Prior experience marketing technology or educational services.",
+          "Experience working within marketing and creative production agencies."
+        ],
+        "recruitment": {
+          "attachmentsIntro": "Qualified candidates are required to submit the following:",
+          "attachments": [
+            "An updated CV / resume.",
+            "A portfolio or links to previous work samples.",
+            "Samples of marketing content and promotional videos produced using AI tools.",
+            "A concise summary of managed advertising campaigns and measurable results (while preserving client confidentiality)."
+          ],
+          "channelNote": "Applications may be submitted through the online form below or via email. When applying by email, please include vacancy reference AHT-DM-2026-01 in the subject line.",
+          "selectionNote": "All applications will be reviewed and evaluated against role requirements. Shortlisted candidates whose qualifications and experience align with the position will be contacted for an interview and a practical assessment.",
+          "equalOpportunity": "Atla Hub Tech is committed to equal employment opportunity. Selection is based strictly on competence, proven professional experience, and the ability to perform the responsibilities of the role."
+        }
       },
       "ar": {
-        "title": "منسّق التسويق الرقمي وحسابات العملاء",
-        "subtitleEn": "Digital Marketing & Account Coordinator",
-        "department": "التسويق الرقمي وإدارة الحسابات",
-        "location": "رام الله",
-        "workMode": "دوام مكتبي · من المكتب في رام الله",
+        "title": "مسؤول/ة التسويق الرقمي وإدارة حسابات العملاء",
+        "subtitleSecondary": "Digital Marketing & Account Specialist",
+        "department": "التسويق الرقمي وإدارة حسابات العملاء",
+        "location": "رام الله، فلسطين",
+        "workMode": "دوام كامل من مقر الشركة",
         "employmentType": "دوام كامل",
-        "summary": "قيادة التخطيط التسويقي وصناعة المحتوى وإدارة الحملات الممولة والتواصل اليومي مع العملاء، مع المساهمة في إطلاق وتنفيذ حملات قسم الخدمات الطلابية الجديد ضمن فريق أتلا هاب تك في رام الله.",
-        "companyOverview": "أتلا هاب تك (Atla Hub Tech) شركة تقنية متخصصة في تطوير البرمجيات والأنظمة، والتسويق الرقمي والإنتاج الإبداعي، والأمن السيبراني والأدلة الرقمية، والبنية التحتية الرقمية، والتدريب التقني التطبيقي. نعمل مع مؤسسات وجامعات وعلامات تجارية طموحة في فلسطين والأسواق الدولية.",
-        "roleOverview": "نبحث عن شخص يمتلك خبرة عملية في التسويق الرقمي وصناعة المحتوى، والقدرة المنظمة على إدارة حسابات العملاء وتنسيق العمل مع فرق التنفيذ، للانضمام إلى فريقنا في رام الله. يجمع هذا الدور بين التخطيط التنفيذي، وكتابة المحتوى، ومتابعة الحملات الإعلانية، والمساهمة في التسويق لقسم الخدمات الطلابية الجديد في بيئة عمل مريحة ومنظمة.",
-        "responsibilities": [
-          "إعداد الخطط التسويقية وتقويم المحتوى للشركة وعملائها بصورة منظمة وقابلة للتنفيذ.",
-          "كتابة المحتوى التسويقي، والنصوص الإعلانية، وسيناريوهات الفيديوهات بما ينسجم مع هوية كل علامة تجارية.",
-          "التنسيق مع فرق التصميم والإنتاج ومتابعة تنفيذ المهام ومواعيد التسليم باستخدام Trello.",
-          "إدارة التواصل اليومي مع العملاء، ومتابعة طلباتهم، وضمان جودة ومواعيد التسليم.",
-          "إعداد ومتابعة الحملات الإعلانية الممولة وتحليل أدائها لتحسين النتائج باستمرار.",
-          "استخدام أدوات الذكاء الاصطناعي بفاعلية في تطوير المحتوى وإنتاج المواد التسويقية.",
-          "المساهمة في إعداد وتنفيذ الحملات التسويقية لقسم الخدمات الطلابية الجديد.",
-          "متابعة استفسارات العملاء المحتملين، وتنسيق الاجتماعات، ومساندة جهود تطوير الأعمال.",
-          "إعداد تقارير دورية واضحة حول أداء الحملات وسير العمل."
+        "summary": "شاغر مهني لذوي الخبرة المثبتة في التسويق الرقمي، صناعة المحتوى وإنتاج الفيديوهات بالذكاء الاصطناعي، إدارة الحملات الإعلانية الممولة، وإدارة حسابات العملاء والخدمات الطلابية في رام الله.",
+        "companyOverview": "أتلا هاب تك (Atla Hub Tech) شركة تقنية متخصصة في تطوير البرمجيات والأنظمة، والتسويق الرقمي والإنتاج الإبداعي، والأمن السيبراني والأدلة الرقمية، والبنية التحتية الرقمية، والتدريب التقني التطبيقي.",
+        "jobObjective": [
+          "تسعى الشركة إلى استقطاب كفاءة مهنية تمتلك خبرة مثبتة في إدارة التسويق الرقمي، وتطوير المحتوى، وإدارة الحملات الإعلانية، وإنتاج المحتوى المرئي، إلى جانب القدرة على إدارة حسابات العملاء وتنسيق العمليات التسويقية اليومية.",
+          "يتطلب هذا الدور القدرة على التخطيط والتنفيذ والمتابعة باستقلالية، وتحويل الأهداف التسويقية إلى خطط عمل قابلة للتنفيذ ونتائج قابلة للقياس."
         ],
-        "requirements": [
-          "خبرة عملية في التسويق الرقمي وإدارة حسابات التواصل الاجتماعي.",
-          "القدرة على إعداد خطط تسويقية واضحة وقابلة للتنفيذ.",
-          "مهارات جيدة في الكتابة الإبداعية والإعلانية.",
-          "معرفة عملية بإدارة الحملات الإعلانية عبر Meta Ads Manager.",
-          "القدرة على استخدام أدوات الذكاء الاصطناعي في العمل التسويقي.",
-          "مهارات عالية في التواصل والتنظيم وإدارة الأولويات.",
-          "القدرة على المبادرة والعمل باستقلالية وتحمّل المسؤولية.",
-          "إجادة اللغة العربية ومستوى جيد في اللغة الإنجليزية."
+        "responsibilityGroups": [
+          {
+            "title": "التخطيط والتسويق الرقمي",
+            "items": [
+              "إعداد وتنفيذ الخطط والاستراتيجيات التسويقية للشركة وعملائها.",
+              "دراسة الأسواق والجمهور المستهدف وتحليل المنافسين وتحديد الفرص التسويقية.",
+              "إعداد وإدارة الخطط الشهرية وتقويم المحتوى لمنصات التواصل الاجتماعي.",
+              "تطوير أفكار ومبادرات تسويقية تساهم في نمو أعمال الشركة وعملائها."
+            ]
+          },
+          {
+            "title": "صناعة المحتوى والإنتاج الإبداعي",
+            "items": [
+              "كتابة المحتوى التسويقي والنصوص الإعلانية والكابشن وسيناريوهات الفيديوهات.",
+              "تطوير الأفكار الإبداعية للحملات والإعلانات الرقمية.",
+              "إنتاج فيديوهات تسويقية وإعلانية باستخدام منصات الذكاء الاصطناعي، بدءاً من تطوير الفكرة والسيناريو، مروراً بتوليد المشاهد ومعالجتها وتحريرها، وصولاً إلى إخراج فيديو جاهز للنشر.",
+              "تنسيق احتياجات التصوير والتصميم والمونتاج مع فرق التنفيذ ومراجعة جودة المخرجات قبل اعتمادها."
+            ]
+          },
+          {
+            "title": "إدارة الحملات الإعلانية الممولة",
+            "items": [
+              "تخطيط وإعداد وتنفيذ الحملات الإعلانية عبر المنصات الرقمية.",
+              "إدارة الميزانيات الإعلانية المعتمدة وتحديد الجمهور المستهدف.",
+              "إجراء الاختبارات الإعلانية وتحليل النتائج وتحسين أداء الحملات.",
+              "متابعة مؤشرات الأداء وإعداد تقارير دورية تتضمن توصيات عملية للتحسين."
+            ]
+          },
+          {
+            "title": "إدارة حسابات العملاء والعمليات",
+            "items": [
+              "إدارة التواصل اليومي مع العملاء والرد على الاتصالات والاستفسارات ومتابعة طلباتهم.",
+              "تحويل الخطط التسويقية إلى مهام تنفيذية واضحة وتوزيعها على فرق التصميم والإنتاج باستخدام Trello.",
+              "متابعة تنفيذ المهام والتزام الفرق بالمواعيد ومعايير الجودة.",
+              "تنظيم الاجتماعات ومتابعة العملاء الحاليين والمحتملين.",
+              "المساهمة في إعداد العروض التجارية ومتابعة الفرص البيعية بالتنسيق مع الإدارة.",
+              "إعداد تقارير دورية عن سير العمل والإنجازات والتحديات."
+            ]
+          },
+          {
+            "title": "التسويق للخدمات الطلابية",
+            "items": [
+              "إعداد وتنفيذ خطة الإطلاق والتسويق الرقمي لقسم الخدمات الطلابية.",
+              "تطوير وإدارة المحتوى الخاص بالقبولات الجامعية والمنح الدراسية والخدمات المقدمة للطلاب.",
+              "إعداد الحملات الإعلانية والمواد المرئية الموجهة للطلاب وأولياء الأمور.",
+              "متابعة الاستفسارات الواردة وتحويلها إلى مسؤول الخدمات الطلابية ومتابعة حالتها بالتنسيق معه.",
+              "التحقق من المعلومات المتعلقة بالقبولات والمنح قبل نشرها بالتنسيق مع المختصين."
+            ]
+          }
         ],
-        "niceToHave": [
-          "خبرة عملية في إدارة إعلانات TikTok.",
-          "خبرة في إنتاج الفيديوهات باستخدام أدوات الذكاء الاصطناعي."
+        "academicQualifications": [
+          "درجة البكالوريوس في التسويق، أو الإعلام، أو الإعلان، أو إدارة الأعمال، أو أحد التخصصات ذات الصلة."
         ],
-        "cultureNote": "نحرص في أتلا هاب تك على توفير بيئة عمل منفتحة ومريحة تقوم على الاحترام المتبادل، ووضوح الأدوار، والاستقلالية المهنية. نرحب بتقديم جميع الكفاءات المؤهلة دون أي تمييز أو اعتبار للنوع الاجتماعي؛ معيارنا الوحيد هو الكفاءة والالتزام وجودة الأثر.",
-        "applicationNote": "للتقديم، يرجى إرفاق السيرة الذاتية وروابط نماذج من الأعمال السابقة (إن وجدت) عبر النموذج أدناه أو إرسالها مباشرة إلى career@atlahub.tech."
+        "professionalExperience": [
+          "خبرة مهنية مثبتة في التسويق الرقمي أو إدارة الحسابات التسويقية (يُذكر عدد سنوات الخبرة الفعلية في نموذج التقديم).",
+          "خبرة عملية مثبتة في إعداد وتنفيذ الحملات التسويقية وإدارة منصات التواصل الاجتماعي.",
+          "خبرة عملية في إدارة الحملات الإعلانية المدفوعة باستخدام Meta Ads Manager.",
+          "خبرة مثبتة في كتابة المحتوى الإعلاني وإعداد السيناريوهات التسويقية.",
+          "خبرة عملية في استخدام أدوات الذكاء الاصطناعي لإنتاج فيديوهات ومحتوى مرئي تسويقي.",
+          "تقديم نماذج أعمال سابقة توضح مستوى الخبرة والمهارات والنتائج المحققة."
+        ],
+        "competencies": [
+          "القدرة على التخطيط الاستراتيجي والتنفيذ العملي.",
+          "مهارات تحليلية وقدرة على تفسير مؤشرات الأداء واتخاذ القرارات بناءً على البيانات.",
+          "مهارات متقدمة في التواصل وإدارة علاقات العملاء.",
+          "القدرة على العمل باستقلالية وتحمل المسؤولية والمبادرة.",
+          "إدارة الوقت والأولويات والتعامل مع مشاريع متعددة.",
+          "إجادة اللغة العربية كتابةً وتحريراً، ومستوى جيد في اللغة الإنجليزية.",
+          "الالتزام بالسرية المهنية وحماية بيانات الشركة والعملاء."
+        ],
+        "preferredQualifications": [
+          "الخبرة في TikTok Ads أو Google Ads.",
+          "الخبرة في أدوات إدارة علاقات العملاء (CRM).",
+          "الخبرة السابقة في التسويق للخدمات التقنية أو التعليمية.",
+          "الخبرة في العمل ضمن وكالات التسويق والإنتاج الإبداعي."
+        ],
+        "recruitment": {
+          "attachmentsIntro": "على الراغبين والراغبات بالتقدم للوظيفة إرفاق:",
+          "attachments": [
+            "سيرة ذاتية محدثة.",
+            "ملف أعمال (Portfolio) أو روابط لنماذج أعمال سابقة.",
+            "نماذج من المحتوى التسويقي والفيديوهات المنتجة باستخدام الذكاء الاصطناعي.",
+            "نبذة مختصرة عن الحملات الإعلانية التي تمت إدارتها والنتائج المحققة، مع مراعاة سرية بيانات العملاء."
+          ],
+          "channelNote": "يمكن تقديم الطلبات من خلال النموذج الإلكتروني على موقع الشركة أدناه أو عبر البريد الإلكتروني، مع ذكر رمز الشاغر AHT-DM-2026-01 في عنوان الرسالة عند التقديم عبر البريد الإلكتروني.",
+          "selectionNote": "ستخضع الطلبات للمراجعة والتقييم، وسيتم التواصل مع المرشحين الذين تتوافق مؤهلاتهم وخبراتهم مع متطلبات الوظيفة لإجراء مقابلة وتقييم عملي.",
+          "equalOpportunity": "تلتزم الشركة بمبدأ تكافؤ الفرص، وتعتمد في الاختيار على الكفاءة والخبرة المهنية والقدرة على أداء المسؤوليات الوظيفية."
+        }
       }
     }
   ],
   "ui": {
     "en": {
-      "sectionEyebrow": "Careers at Atla Hub Tech",
-      "sectionHeadline": "Build Meaningful Work in an Open, Respectful Environment",
-      "sectionSubheadline": "We bring together engineers, marketers, security specialists, and creators who value clarity, autonomy, and comfort at work—welcoming talent strictly on merit, regardless of gender.",
-      "activeOpeningsLabel": "Open Position",
-      "activeOpeningsPlural": "Open Positions",
-      "noOpeningsTitle": "No Active Openings Right Now",
-      "noOpeningsDescription": "All current hiring cycles have closed. We regularly collaborate with strong technical, creative, and marketing talent—feel free to reach out through our contact channel.",
-      "viewAllCareers": "Explore Careers",
-      "viewRole": "View Role & Apply",
-      "applyNow": "Apply for This Role",
-      "backToCareers": "Back to Careers",
-      "openUntil": "Accepting applications until",
-      "publishedOn": "Published",
-      "daysLeft": "days remaining",
-      "lastDay": "Closes today",
-      "closedBadge": "Applications Closed",
-      "openBadge": "Now Hiring",
-      "equalOpportunityTitle": "Open & Inclusive Workplace",
-      "equalOpportunitySummary": "Equal opportunity for all qualified professionals regardless of gender—built on respect, psychological safety, and real ownership.",
-      "pillars": [
-        {
-          "title": "Comfortable & Open Culture",
-          "description": "Direct communication, supportive teamwork, and a calm, focused office environment designed for clarity rather than burnout."
-        },
-        {
-          "title": "Merit-First & Gender-Inclusive",
-          "description": "Every role is open to all qualified people equally. We evaluate skill, reliability, and thoughtfulness—nothing else."
-        },
-        {
-          "title": "Clear Ownership, Modern Tools",
-          "description": "Structured workflows via Trello, real client responsibility, and practical integration of AI tools where they genuinely elevate quality."
-        },
-        {
-          "title": "Multidisciplinary Growth",
-          "description": "Work alongside software engineers, designers, cybersecurity specialists, and trainers on diverse local and international projects."
-        }
-      ],
-      "processEyebrow": "Hiring Process",
-      "processHeadline": "Straightforward, Respectful Recruitment",
-      "processSteps": [
-        {
-          "step": "01",
-          "title": "Application & Portfolio Review",
-          "description": "We review your CV and any shared campaign or content samples within a few business days."
-        },
-        {
-          "step": "02",
-          "title": "Practical Conversation",
-          "description": "A relaxed, two-way conversation in Ramallah or online to walk through your work, approach, and expectations."
-        },
-        {
-          "step": "03",
-          "title": "Offer & Onboarding",
-          "description": "Clear role expectations, transparent terms, and a structured first month with the Atla Hub Tech team."
-        }
-      ],
+      "hubEyebrow": "Recruitment · Atla Hub Tech",
+      "hubHeadline": "Current Vacancies",
+      "hubSubheadline": "Atla Hub Tech recruits experienced specialists across software engineering, digital marketing, cybersecurity, infrastructure, and applied training. Selection is based strictly on competence, proven experience, and execution capability.",
+      "activeOpeningsLabel": "Open Vacancy",
+      "activeOpeningsPlural": "Open Vacancies",
+      "noOpeningsTitle": "No Active Vacancies Currently",
+      "noOpeningsDescription": "There are no open recruitment cycles at this time. Qualified professionals may check back periodically or contact career@atlahub.tech.",
+      "viewRole": "View Vacancy & Apply",
+      "applyNow": "Apply for This Vacancy",
+      "backToCareers": "All Vacancies",
+      "openUntil": "Application Deadline",
+      "publishedOn": "Date Published",
+      "closedBadge": "Closed",
+      "openBadge": "Open for Applications",
       "labels": {
+        "vacancyNotice": "Job Vacancy",
         "aboutCompany": "About Atla Hub Tech",
-        "aboutRole": "Role Overview",
+        "jobObjective": "Job Objective",
         "responsibilities": "Key Responsibilities",
-        "requirements": "Qualifications & Skills",
-        "niceToHave": "Preferred Bonus Skills",
-        "workplaceCulture": "Our Workplace & Equal Opportunity",
-        "roleDetails": "Position Details",
+        "academicQualifications": "Academic Qualification",
+        "professionalExperience": "Mandatory Professional Experience",
+        "competencies": "Essential Skills & Competencies",
+        "preferredQualifications": "Preferred Qualifications",
+        "recruitmentProcess": "Application & Selection Process",
+        "roleDetails": "Vacancy Summary",
         "department": "Department",
         "location": "Location",
         "workMode": "Work Arrangement",
-        "employmentType": "Employment Type",
-        "reference": "Reference ID",
-        "deadline": "Application Window",
-        "shareRole": "Copy Role Link",
-        "linkCopied": "Job link copied to clipboard",
-        "closedNoticeTitle": "This application window has closed",
-        "closedNoticeBody": "The 30-day application period for this position ended on the closing date listed above. Thank you for your interest in Atla Hub Tech."
+        "reference": "Vacancy Reference",
+        "deadline": "Application Deadline",
+        "emailApply": "Apply via Email",
+        "shareRole": "Copy Vacancy Link",
+        "linkCopied": "Vacancy link copied to clipboard",
+        "closedNoticeTitle": "Applications for this vacancy are closed",
+        "closedNoticeBody": "The application deadline for this vacancy has passed. Thank you for your interest in Atla Hub Tech."
       },
       "form": {
-        "eyebrow": "Direct Application",
-        "headline": "Apply for This Position",
-        "subheadline": "Share your details, upload your CV, and include links to previous campaigns, content, or creative work if available.",
+        "eyebrow": "Online Application",
+        "headline": "Submit Your Application",
+        "subheadline": "Complete all required screening fields accurately. Applications missing mandatory portfolio links, AI video samples, or campaign details will not advance to screening.",
+        "sections": {
+          "personal": "Applicant Information",
+          "experience": "Academic Background & Experience",
+          "portfolio": "Work Samples, AI Video & Paid Media",
+          "terms": "Availability & Compensation"
+        },
         "fullName": "Full Name",
-        "fullNamePlaceholder": "Your full name",
+        "fullNamePlaceholder": "Enter your full name",
         "email": "Email Address",
         "emailPlaceholder": "name@example.com",
-        "phone": "Phone / WhatsApp Number",
+        "phone": "Phone Number",
         "phonePlaceholder": "+970 59 000 0000",
-        "portfolioUrl": "Portfolio / Work Samples / LinkedIn URL (Optional)",
-        "portfolioPlaceholder": "https://drive.google.com/... or LinkedIn / Behance link",
-        "cvLabel": "Resume / CV (PDF, DOC, or DOCX — Max 5MB)",
-        "cvDropHint": "Click to upload your CV or drag and drop here",
-        "cvSelected": "Selected file",
-        "coverNote": "Brief Introduction & Relevant Experience (Optional)",
-        "coverNotePlaceholder": "Tell us briefly about campaigns, accounts, or content you have managed...",
+        "linkedinUrl": "LinkedIn Profile (Optional)",
+        "linkedinPlaceholder": "https://www.linkedin.com/in/...",
+        "academicQualification": "Academic Qualification & Specialization",
+        "academicQualificationPlaceholder": "e.g. B.A. in Marketing / Media / Business Administration",
+        "yearsOfExperience": "Years of Relevant Professional Experience",
+        "yearsOfExperiencePlaceholder": "e.g. 3.5",
+        "yearsOfExperienceHint": "Enter your actual number of years of practical experience in digital marketing or account management.",
+        "cvLabel": "Updated CV / Resume (PDF, DOC, or DOCX — Max 5MB)",
+        "cvDropHint": "Select your CV file or drag and drop here",
+        "cvSelected": "Attached CV",
+        "portfolioUrl": "Portfolio or Previous Work Links",
+        "portfolioPlaceholder": "Paste one or more valid links (Google Drive, Behance, Notion, managed accounts, etc.) — one link per line",
+        "aiVideoLinks": "Links to AI-Generated Marketing Videos",
+        "aiVideoLinksPlaceholder": "Paste links to marketing/ad videos you produced using AI tools (Drive, YouTube, Reels, etc.) — one link per line",
+        "aiToolsUsed": "AI Platforms & Tools Used Professionally",
+        "aiToolsUsedPlaceholder": "e.g. Runway, Kling, Veo, HeyGen, ElevenLabs, Midjourney, ChatGPT, CapCut...",
+        "paidAdsExperience": "Previous Paid Advertising Experience",
+        "paidAdsExperiencePlaceholder": "Describe platforms managed (e.g. Meta Ads Manager, TikTok Ads, Google Ads), campaign types, and typical budget scope.",
+        "campaignResults": "Previous Campaigns & Measurable Results",
+        "campaignResultsPlaceholder": "Summarize key campaigns you managed, objectives, KPIs, and achieved outcomes. You may anonymize client names to protect confidentiality.",
+        "campaignConfidentialityHint": "Client confidentiality is respected: you may anonymize brand or client names while presenting real metrics and outcomes.",
+        "expectedSalary": "Expected Monthly Salary",
+        "expectedSalaryPlaceholder": "Specify amount and currency (e.g. 4,500 ILS or $1,300)",
+        "earliestStartDate": "Earliest Available Starting Date",
+        "privacyNotice": "Privacy & Confidentiality Notice: Submitted information, CV files, and work samples are treated strictly confidentially and used solely by Atla Hub Tech for recruitment evaluation for vacancy AHT-DM-2026-01.",
         "submit": "Submit Application",
         "submitting": "Submitting Application...",
-        "successTitle": "Application Received",
-        "successBody": "Thank you for applying to Atla Hub Tech. Your application has been logged cleanly for our hiring team to review.",
+        "successTitle": "Application Submitted Successfully",
+        "successBody": "Your application for Digital Marketing & Account Specialist (AHT-DM-2026-01) has been received. Shortlisted candidates whose qualifications and experience match role requirements will be contacted for an interview and practical assessment.",
         "referenceLabel": "Application Reference",
-        "errorGeneric": "Could not submit your application. Please check your details and try again.",
-        "errorFileType": "Please upload a PDF, DOC, or DOCX file.",
-        "errorFileSize": "CV file must be 5MB or smaller."
+        "errorGeneric": "Unable to submit your application right now. Please review the highlighted fields or send your application to career@atlahub.tech with reference AHT-DM-2026-01.",
+        "errorRequired": "This field is required.",
+        "errorEmail": "Please enter a valid email address.",
+        "errorNumber": "Please enter a valid number of years (e.g. 2 or 3.5).",
+        "errorUrl": "Please include at least one valid URL starting with https:// or http://.",
+        "errorOptionalUrl": "Please enter a valid URL starting with https:// or http://.",
+        "errorFileMissing": "Please attach your updated CV (PDF, DOC, or DOCX).",
+        "errorFileType": "Unsupported file format. Please upload PDF, DOC, or DOCX only.",
+        "errorFileSize": "CV file exceeds the 5MB maximum limit."
       }
     },
     "ar": {
-      "sectionEyebrow": "الوظائف في أتلا هاب تك",
-      "sectionHeadline": "بيئة عمل منفتحة ومريحة تُقدّر الكفاءة والأثر",
-      "sectionSubheadline": "يجمع فريقنا بين مهندسي البرمجيات، ومختصي التسويق والإبداع، والأمن السيبراني، والتدريب في مساحة عمل هادئة ومنظمة تقوم على الاحترام وتكافؤ الفرص للجميع دون النظر للنوع الاجتماعي.",
-      "activeOpeningsLabel": "شاغر متاح حالياً",
-      "activeOpeningsPlural": "شواغر متاحة حالياً",
-      "noOpeningsTitle": "لا توجد شواغر مفتوحة حالياً",
-      "noOpeningsDescription": "أُغلقت فترة التقديم للشواغر الحالية. يسعدنا دائماً التعرف على الكفاءات المميزة عبر نموذج التواصل للفرص المستقبلية.",
-      "viewAllCareers": "استكشف صفحة الوظائف",
-      "viewRole": "تفاصيل الوظيفة والتقديم",
-      "applyNow": "قدّم على هذه الوظيفة",
-      "backToCareers": "العودة إلى الوظائف",
-      "openUntil": "التقديم متاح حتى",
+      "hubEyebrow": "التوظيف · أتلا هاب تك",
+      "hubHeadline": "الشواغر الوظيفية المتاحة",
+      "hubSubheadline": "تستقطب أتلا هاب تك كفاءات مهنية ذات خبرة عملية في تطوير البرمجيات، والتسويق الرقمي والإنتاج الإبداعي، والأمن السيبراني، والبنية التحتية، والتدريب التطبيقي، وفق معايير الكفاءة والخبرة والقدرة على التنفيذ.",
+      "activeOpeningsLabel": "شاغر متاح",
+      "activeOpeningsPlural": "شواغر متاحة",
+      "noOpeningsTitle": "لا توجد شواغر متاحة حالياً",
+      "noOpeningsDescription": "لا توجد شواغر مفتوحة للتقديم في الوقت الحالي. يمكن متابعة هذه الصفحة دورياً أو التواصل عبر career@atlahub.tech.",
+      "viewRole": "عرض تفاصيل الشاغر والتقديم",
+      "applyNow": "التقديم على الشاغر",
+      "backToCareers": "جميع الشواغر",
+      "openUntil": "آخر موعد للتقديم",
       "publishedOn": "تاريخ النشر",
-      "daysLeft": "يوماً متبقياً",
-      "lastDay": "اليوم الأخير للتقديم",
-      "closedBadge": "انتهت فترة التقديم",
-      "openBadge": "متاح للتقديم الآن",
-      "equalOpportunityTitle": "بيئة عمل شاملة ومتكافئة",
-      "equalOpportunitySummary": "فرص متكافئة لجميع الكفاءات المؤهلة دون أي تمييز؛ بيئة تقوم على الراحة والاحترام ووضوح المسؤوليات.",
-      "pillars": [
-        {
-          "title": "ثقافة عمل مريحة ومنفتحة",
-          "description": "تواصل مباشر، وتعاون صادق، وبيئة مكتب هادئة ومريحة تدعم التركيز وجودة العمل بعيداً عن الفوضى والضغط غير المنظم."
-        },
-        {
-          "title": "الكفاءة أولاً وتكافؤ تام للفرص",
-          "description": "نرحب بجميع المتقدمين المؤهلين دون النظر للنوع الاجتماعي؛ معيارنا الوحيد هو المهارة والالتزام وجودة التنفيذ."
-        },
-        {
-          "title": "تنظيم واضح وأدوات حديثة",
-          "description": "إدارة مهام واضحة عبر Trello، ومسؤولية حقيقية على الحسابات، وتوظيف عملي لأدوات الذكاء الاصطناعي."
-        },
-        {
-          "title": "تطور مهني ضمن فريق متعدد التخصصات",
-          "description": "العمل جنباً إلى جنب مع فرق البرمجة والتصميم والأمن السيبراني والتدريب على مشاريع محلية ودولية متنوعة."
-        }
-      ],
-      "processEyebrow": "آلية التوظيف",
-      "processHeadline": "خطوات واضحة ومحترمة من التقديم حتى الانضمام",
-      "processSteps": [
-        {
-          "step": "01",
-          "title": "مراجعة السيرة ونماذج الأعمال",
-          "description": "يراجع فريقنا كل طلب بعناية خلال أيام عمل قليلة بناءً على الخبرة العملية ونماذج الأعمال."
-        },
-        {
-          "step": "02",
-          "title": "مقابلة مهنية عملية",
-          "description": "حوار مريح وواضح في مكتبنا برام الله أو عبر الإنترنت لمناقشة خبراتك وتوقعاتك المتبادلة."
-        },
-        {
-          "step": "03",
-          "title": "العرض والانضمام للفريق",
-          "description": "اتفاق واضح على المهام وشروط العمل، مع خطة اندماج منظمة خلال الشهر الأول مع الفريق."
-        }
-      ],
+      "closedBadge": "مغلق",
+      "openBadge": "متاح للتقديم",
       "labels": {
-        "aboutCompany": "عن شركة أتلا هاب تك",
-        "aboutRole": "نبذة عن الدور الوظيفي",
-        "responsibilities": "المهام والمسؤوليات",
-        "requirements": "المؤهلات والمهارات المطلوبة",
-        "niceToHave": "ميزات إضافية مفضّلة",
-        "workplaceCulture": "بيئة العمل وتكافؤ الفرص",
-        "roleDetails": "بطاقة الوظيفة",
+        "vacancyNotice": "إعلان شاغر وظيفي",
+        "aboutCompany": "عن الشركة",
+        "jobObjective": "الهدف من الوظيفة",
+        "responsibilities": "المهام والمسؤوليات الرئيسية",
+        "academicQualifications": "المؤهل العلمي",
+        "professionalExperience": "الخبرة المهنية المطلوبة",
+        "competencies": "المهارات والكفاءات المطلوبة",
+        "preferredQualifications": "مؤهلات إضافية تُعد ميزة",
+        "recruitmentProcess": "آلية التقديم والاختيار",
+        "roleDetails": "ملخص الشاغر",
         "department": "القسم",
         "location": "مكان العمل",
-        "workMode": "طبيعة الدوام",
-        "employmentType": "نوع التعاقد",
+        "workMode": "طبيعة العمل",
         "reference": "رمز الشاغر",
-        "deadline": "فترة التقديم",
-        "shareRole": "نسخ رابط الإعلان",
-        "linkCopied": "تم نسخ رابط الإعلان الوظيفي",
-        "closedNoticeTitle": "انتهت فترة التقديم لهذا الشاغر",
-        "closedNoticeBody": "انتهت المدة المحددة للتقديم على هذه الوظيفة (شهر من تاريخ النشر). نشكركم على اهتمامكم بالعمل في أتلا هاب تك."
+        "deadline": "آخر موعد للتقديم",
+        "emailApply": "التقديم عبر البريد الإلكتروني",
+        "shareRole": "نسخ رابط الشاغر",
+        "linkCopied": "تم نسخ رابط الشاغر بنجاح",
+        "closedNoticeTitle": "انتهى موعد التقديم لهذا الشاغر",
+        "closedNoticeBody": "لقد انقضى آخر موعد للتقديم على هذا الشاغر. نشكركم على اهتمامكم بالعمل لدى أتلا هاب تك."
       },
       "form": {
-        "eyebrow": "التقديم المباشر",
-        "headline": "قدّم طلبك الآن",
-        "subheadline": "يرجى تعبئة بياناتك وإرفاق السيرة الذاتية وروابط نماذج من الأعمال السابقة (إن وجدت) للتقديم مباشرة على الشاغر.",
+        "eyebrow": "نموذج التقديم الإلكتروني",
+        "headline": "تقديم طلب التوظيف",
+        "subheadline": "يرجى تعبئة جميع الحقول الإلزامية بدقة، مع إرفاق السيرة الذاتية وروابط نماذج الأعمال والفيديوهات المنتجة بالذكاء الاصطناعي وملخص الحملات الممولة.",
+        "sections": {
+          "personal": "البيانات الشخصية والتواصل",
+          "experience": "المؤهل العلمي والخبرة المهنية",
+          "portfolio": "نماذج الأعمال وفيديوهات الذكاء الاصطناعي والحملات الممولة",
+          "terms": "الراتب المتوقع وتاريخ المباشرة"
+        },
         "fullName": "الاسم الكامل",
         "fullNamePlaceholder": "الاسم الثلاثي أو الكامل",
         "email": "البريد الإلكتروني",
         "emailPlaceholder": "name@example.com",
-        "phone": "رقم الهاتف / واتساب",
-        "phonePlaceholder": "059 000 0000",
-        "portfolioUrl": "رابط نماذج الأعمال أو LinkedIn (اختياري)",
-        "portfolioPlaceholder": "رابط Google Drive أو Behance أو LinkedIn أو حسابات قمت بإدارتها",
-        "cvLabel": "السيرة الذاتية (PDF أو DOC أو DOCX — الحد الأقصى 5MB)",
+        "phone": "رقم الهاتف",
+        "phonePlaceholder": "+970 59 000 0000",
+        "linkedinUrl": "رابط حساب LinkedIn (اختياري)",
+        "linkedinPlaceholder": "https://www.linkedin.com/in/...",
+        "academicQualification": "المؤهل العلمي والتخصص",
+        "academicQualificationPlaceholder": "مثال: بكالوريوس تسويق / إعلام / إدارة أعمال — اسم الجامعة",
+        "yearsOfExperience": "عدد سنوات الخبرة المهنية ذات الصلة",
+        "yearsOfExperiencePlaceholder": "مثال: 3 أو 4.5",
+        "yearsOfExperienceHint": "أدخل عدد سنوات خبرتك العملية الفعلية في التسويق الرقمي أو إدارة الحسابات التسويقية.",
+        "cvLabel": "السيرة الذاتية المحدثة (PDF أو DOC أو DOCX — الحد الأقصى 5MB)",
         "cvDropHint": "اضغط لاختيار ملف السيرة الذاتية أو اسحبه هنا",
-        "cvSelected": "الملف المختار",
-        "coverNote": "نبذة مختصرة عن خبرتك (اختياري)",
-        "coverNotePlaceholder": "شاركنا بإيجاز أبرز الحملات أو الحسابات التي عملت عليها...",
-        "submit": "إرسال طلب التقديم",
+        "cvSelected": "السيرة الذاتية المرفقة",
+        "portfolioUrl": "روابط ملف الأعمال (Portfolio) أو نماذج الأعمال السابقة",
+        "portfolioPlaceholder": "أضف رابطاً أو أكثر (Google Drive، Behance، Notion، حسابات قمت بإدارتها...) — رابط في كل سطر",
+        "aiVideoLinks": "روابط نماذج الفيديوهات التسويقية المنتجة باستخدام الذكاء الاصطناعي",
+        "aiVideoLinksPlaceholder": "أضف روابط فيديوهات تسويقية أو إعلانية أنتجتها باستخدام أدوات الذكاء الاصطناعي (Drive، YouTube، Reels...) — رابط في كل سطر",
+        "aiToolsUsed": "منصات وأدوات الذكاء الاصطناعي المستخدمة مهنياً",
+        "aiToolsUsedPlaceholder": "مثال: Runway، Kling، Veo، HeyGen، ElevenLabs، Midjourney، ChatGPT، CapCut...",
+        "paidAdsExperience": "الخبرة السابقة في إدارة الحملات الإعلانية الممولة",
+        "paidAdsExperiencePlaceholder": "اذكر المنصات التي تديرها (مثل Meta Ads Manager، TikTok Ads، Google Ads)، نوع الحملات، ونطاق الميزانيات الإعلانية.",
+        "campaignResults": "وصف الحملات الإعلانية السابقة والنتائج القابلة للقياس",
+        "campaignResultsPlaceholder": "قدم نبذة واضحة عن أبرز الحملات التي أدرتها، الأهداف، مؤشرات الأداء، والنتائج المحققة. يمكنك إخفاء أسماء العملاء حفاظاً على السرية.",
+        "campaignConfidentialityHint": "مراعاةً لسرية بيانات العملاء، يمكنك تقديم نتائج الحملات دون ذكر أسماء العلامات التجارية أو العملاء.",
+        "expectedSalary": "الراتب الشهري المتوقع",
+        "expectedSalaryPlaceholder": "اذكر المبلغ والعملة (مثال: 4,500 شيكل أو 1,300 دولار)",
+        "earliestStartDate": "أقرب تاريخ متاح للمباشرة بالعمل",
+        "privacyNotice": "إشعار الخصوصية والسرية: تُعامل جميع البيانات والمستندات ونماذج الأعمال المقدّمة بسرية تامة، وتُستخدم حصراً من قِبل أتلا هاب تك لأغراض مراجعة وتقييم طلبات التوظيف للشاغر AHT-DM-2026-01.",
+        "submit": "إرسال طلب التوظيف",
         "submitting": "جارٍ إرسال الطلب...",
-        "successTitle": "تم استلام طلبك بنجاح",
-        "successBody": "شكراً لاهتمامك بالانضمام إلى فريق أتلا هاب تك. تم تسجيل طلبك بنجاح وسيقوم فريقنا بمراجعته والتواصل مع المرشحين المناسبين.",
+        "successTitle": "تم استلام طلب التوظيف بنجاح",
+        "successBody": "تم تسجيل طلبك لوظيفة مسؤول/ة التسويق الرقمي وإدارة حسابات العملاء (AHT-DM-2026-01) بنجاح. ستخضع الطلبات للمراجعة والتقييم، وسيتم التواصل مع المرشحين المطابقين لمتطلبات الوظيفة لإجراء مقابلة وتقييم عملي.",
         "referenceLabel": "رقم الطلب المرجعي",
-        "errorGeneric": "تعذّر إرسال الطلب حالياً. يرجى التأكد من البيانات والمحاولة مرة أخرى.",
-        "errorFileType": "يرجى إرفاق ملف بصيغة PDF أو DOC أو DOCX فقط.",
-        "errorFileSize": "يجب ألا يتجاوز حجم السيرة الذاتية 5 ميجابايت."
+        "errorGeneric": "تعذّر إرسال الطلب حالياً. يرجى مراجعة الحقول المطلوبة أو إرسال طلبك مباشرة إلى career@atlahub.tech مع ذكر الرمز AHT-DM-2026-01.",
+        "errorRequired": "هذا الحقل مطلوب.",
+        "errorEmail": "يرجى إدخال بريد إلكتروني صحيح.",
+        "errorNumber": "يرجى إدخال عدد سنوات الخبرة بشكل صحيح (مثال: 2 أو 3.5).",
+        "errorUrl": "يرجى إدخال رابط واحد صحيح على الأقل يبدأ بـ https:// أو http://.",
+        "errorOptionalUrl": "يرجى إدخال رابط صحيح يبدأ بـ https:// أو http://.",
+        "errorFileMissing": "يرجى إرفاق السيرة الذاتية المحدثة (PDF أو DOC أو DOCX).",
+        "errorFileType": "صيغة الملف غير مدعومة. يرجى رفع ملف PDF أو DOC أو DOCX فقط.",
+        "errorFileSize": "حجم السيرة الذاتية يتجاوز الحد المسموح (5 ميجابايت)."
       }
     }
   }
