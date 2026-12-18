@@ -1,15 +1,14 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import logo from '@/assets/images/AtlaHub_Tech_Logo.png';
+import { getCareersContent } from '@/lib/careers';
 
 export default function Footer({ lang = 'en', navData, brandData, footerData }) {
 	const homePath = `/${lang}`;
 	const whatsappNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '972522977790';
 	const whatsappUrl = `https://wa.me/${whatsappNumber}`;
 
-	// Careers link auto-expires on Oct 1, 2026
-	const CAREERS_EXPIRY = new Date('2026-10-01T00:00:00+03:00');
-	const showCareers = new Date() < CAREERS_EXPIRY;
+	const { hasActiveJobs: showCareers } = getCareersContent(lang);
 
 	return (
 		<footer className="bg-gray-900 text-white font-cairo border-t-4 border-brand-blue">
@@ -37,11 +36,11 @@ export default function Footer({ lang = 'en', navData, brandData, footerData }) 
 					<div>
 						<h3 className="text-lg font-bold mb-4 text-brand-blue-light">{footerData?.quickLinksTitle}</h3>
 						<ul className="space-y-2">
-							<li><Link href="#services" className="text-slate-200 transition-colors duration-300 hover:text-white">{navData?.services}</Link></li>
+							<li><Link href={`/${lang}#services`} className="text-slate-200 transition-colors duration-300 hover:text-white">{navData?.services}</Link></li>
 							<li><Link href={`/${lang}/portfolio`} className="text-slate-200 transition-colors duration-300 hover:text-white">{navData?.portfolio}</Link></li>
-							<li><Link href="#about" className="text-slate-200 transition-colors duration-300 hover:text-white">{navData?.about}</Link></li>
+							<li><Link href={`/${lang}#about`} className="text-slate-200 transition-colors duration-300 hover:text-white">{navData?.about}</Link></li>
 							{showCareers && (
-								<li><Link href={`/${lang}/careers`} className="text-slate-200 transition-colors duration-300 hover:text-white">{lang === 'ar' ? 'وظائف' : 'Careers'}</Link></li>
+								<li><Link href={`/${lang}/careers`} className="text-slate-200 transition-colors duration-300 hover:text-white">{navData?.careers || (lang === 'ar' ? 'الوظائف' : 'Careers')}</Link></li>
 							)}
 							<li><Link href={`/${lang}/admin/login`} className="text-slate-200 transition-colors duration-300 hover:text-brand-blue-light">{footerData?.adminPortal}</Link></li>
 						</ul>

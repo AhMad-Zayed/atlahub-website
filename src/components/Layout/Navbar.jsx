@@ -6,7 +6,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import logo from '@/assets/images/AtlaHub_Tech_Logo.png';
 
-export default function Navbar({ lang = 'en', navData, brandData }) {
+export default function Navbar({ lang = 'en', navData, brandData, hasActiveCareers = false }) {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
   const pathname = usePathname();
@@ -17,9 +17,10 @@ export default function Navbar({ lang = 'en', navData, brandData }) {
   }, []);
 
   const navLinks = [
-    { href: '#services', label: navData?.services },
+    { href: `/${lang}#services`, label: navData?.services },
     { href: `/${lang}/portfolio`, label: navData?.portfolio },
-    { href: '#about', label: navData?.about },
+    { href: `/${lang}/careers`, label: navData?.careers || (lang === 'ar' ? 'الوظائف' : 'Careers'), badge: hasActiveCareers },
+    { href: `/${lang}#about`, label: navData?.about },
   ];
 
   const toggleLang = () => {
@@ -53,14 +54,21 @@ export default function Navbar({ lang = 'en', navData, brandData }) {
           {/* Desktop Navigation */}
           <nav className="hidden md:flex items-center gap-8">
             {navLinks.map((link) => (
-              <Link key={link.href} href={link.href} className="text-gray-700 hover:text-brand-blue font-semibold transition-colors duration-300">
-                {link.label}
+              <Link
+                key={link.href}
+                href={link.href}
+                className="inline-flex items-center gap-1.5 text-gray-700 hover:text-brand-blue font-semibold transition-colors duration-300"
+              >
+                <span>{link.label}</span>
+                {link.badge ? (
+                  <span className="h-2 w-2 rounded-full bg-emerald-500" aria-hidden="true" />
+                ) : null}
               </Link>
             ))}
             <Link href={toggleHref} className="px-4 py-2 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-lg font-semibold transition-colors duration-300">
               {activeLang === 'ar' ? navData?.langEn : navData?.langAr}
             </Link>
-            <Link href="#contact" className="px-6 py-2.5 bg-gradient-to-r from-brand-blue to-brand-blue-light text-white rounded-lg font-bold shadow-[0_4px_15px_rgba(0,86,179,0.3)] hover:shadow-[0_6px_25px_rgba(0,170,255,0.5)] hover:-translate-y-0.5 transition-all duration-300 uppercase tracking-wide">
+            <Link href={`/${lang}#contact`} className="px-6 py-2.5 bg-gradient-to-r from-brand-blue to-brand-blue-light text-white rounded-lg font-bold shadow-[0_4px_15px_rgba(0,86,179,0.3)] hover:shadow-[0_6px_25px_rgba(0,170,255,0.5)] hover:-translate-y-0.5 transition-all duration-300 uppercase tracking-wide">
               {navData?.startProject}
             </Link>
           </nav>
@@ -80,14 +88,22 @@ export default function Navbar({ lang = 'en', navData, brandData }) {
       <div className={`md:hidden ${isMobileMenuOpen ? 'block' : 'hidden'} bg-white border-t border-gray-200/50`}>
         <nav className="flex flex-col items-center space-y-4 py-6">
           {navLinks.map((link) => (
-            <Link key={link.href} href={link.href} onClick={() => setIsMobileMenuOpen(false)} className="text-gray-700 hover:text-brand-blue font-semibold transition-colors duration-300">
-              {link.label}
+            <Link
+              key={link.href}
+              href={link.href}
+              onClick={() => setIsMobileMenuOpen(false)}
+              className="inline-flex items-center gap-1.5 text-gray-700 hover:text-brand-blue font-semibold transition-colors duration-300"
+            >
+              <span>{link.label}</span>
+              {link.badge ? (
+                <span className="h-2 w-2 rounded-full bg-emerald-500" aria-hidden="true" />
+              ) : null}
             </Link>
           ))}
           <Link href={toggleHref} onClick={() => setIsMobileMenuOpen(false)} className="px-4 py-2 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-lg font-semibold transition-colors duration-300">
             {activeLang === 'ar' ? navData?.langEn : navData?.langAr}
           </Link>
-          <Link href="#contact" onClick={() => setIsMobileMenuOpen(false)} className="mt-2 px-8 py-3 bg-gradient-to-r from-brand-blue to-brand-blue-light text-white rounded-lg font-bold shadow-md">
+          <Link href={`/${lang}#contact`} onClick={() => setIsMobileMenuOpen(false)} className="mt-2 px-8 py-3 bg-gradient-to-r from-brand-blue to-brand-blue-light text-white rounded-lg font-bold shadow-md">
             {navData?.startProject}
           </Link>
         </nav>

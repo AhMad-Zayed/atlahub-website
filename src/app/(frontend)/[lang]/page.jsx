@@ -11,8 +11,10 @@ import Academy from '@/components/Sections/Academy';
 import WhyUs from '@/components/Sections/WhyUs';
 import Contact from '@/components/Sections/Contact';
 import { getMergedPortfolio } from '@/lib/portfolio-content';
+import { getCareersContent } from '@/lib/careers';
 
 const siteUrl = 'https://www.atlahub.tech';
+export const revalidate = 3600;
 
 export async function generateStaticParams() {
   return [{ lang: 'en' }, { lang: 'ar' }];
@@ -63,10 +65,16 @@ export default async function Home({ params }) {
   const { lang } = await params;
   const pageContent = content[lang] || content.en;
   const portfolio = await getMergedPortfolio(pageContent.portfolio);
+  const { hasActiveJobs } = getCareersContent(lang);
 
   return (
     <>
-      <Navbar lang={lang} navData={pageContent.nav} brandData={pageContent.brand} />
+      <Navbar
+        lang={lang}
+        navData={pageContent.nav}
+        brandData={pageContent.brand}
+        hasActiveCareers={hasActiveJobs}
+      />
       <Hero data={pageContent.hero} />
       <Services data={pageContent.services} lang={lang} />
       <Process data={pageContent.process} />
