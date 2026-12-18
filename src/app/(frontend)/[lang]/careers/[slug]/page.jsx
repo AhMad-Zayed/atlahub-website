@@ -190,21 +190,21 @@ export default async function CareerDetailPage({ params }) {
 
       {/* Main Content & Sticky Sidebar */}
       <main className="container mx-auto max-w-6xl px-6 py-12 md:py-16">
-        {/* Workplace Editorial Hero Photo */}
+        {/* Editorial Brand Illustration Hero */}
         {job.heroImage ? (
-          <figure className="mb-12 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-md">
-            <div className="relative aspect-[16/7] w-full">
+          <figure className="mb-12 overflow-hidden rounded-2xl border border-slate-200 bg-[#f4f8fc] shadow-md">
+            <div className="relative mx-auto aspect-[16/9] w-full max-w-4xl">
               <Image
                 src={job.heroImage}
                 alt={gallery[0]?.alt || job.title}
                 fill
                 priority
-                sizes="(max-width: 1152px) 100vw, 1152px"
-                className="object-cover"
+                sizes="(max-width: 896px) 100vw, 896px"
+                className="object-contain"
               />
             </div>
             {gallery[0]?.caption ? (
-              <figcaption className="border-t border-slate-100 px-5 py-3 text-start font-tajawal text-xs font-semibold text-slate-600">
+              <figcaption className="border-t border-slate-100 bg-white px-5 py-3 text-start font-tajawal text-xs font-semibold text-slate-600">
                 {gallery[0].caption}
               </figcaption>
             ) : null}

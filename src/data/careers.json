@@ -2,22 +2,22 @@
   "gallery": [
     {
       "id": "careers-campaign",
-      "src": "/assets/images/careers/atlahub-careers-campaign.jpg",
+      "src": "/assets/images/careers/atlahub-editorial-hero.jpg",
       "alt": {
-        "en": "Atla Hub Tech digital marketing and client coordination campaign graphic",
-        "ar": "تصميم تعريفي للعمل في التسويق الرقمي وإدارة الحسابات في أتلا هاب تك"
+        "en": "Atla Hub Tech inclusive digital marketing and creative team illustration",
+        "ar": "رسم توضيحي لفريق التسويق الرقمي والإبداعي المنفتح في أتلا هاب تك"
       },
       "caption": {
-        "en": "Digital marketing, content workflows & measurable impact",
-        "ar": "تخطيط تسويقي منظم وتنفيذ واضح للنتائج"
+        "en": "Open teamwork, creative campaigns & shared clarity",
+        "ar": "عمل جماعي منفتح وحملات رقمية منظمة"
       }
     },
     {
       "id": "marketing-workflow",
-      "src": "/assets/images/careers/atlahub-marketing-workflow.jpg",
+      "src": "/assets/images/careers/atlahub-editorial-campaigns.jpg",
       "alt": {
-        "en": "Structured campaign planning, content calendar, and Trello workflow illustration",
-        "ar": "رسم توضيحي لتنظيم الحملات وتقويم المحتوى وسير العمل عبر Trello"
+        "en": "Illustration of teammates coordinating content calendars, Trello tasks, and social media campaigns",
+        "ar": "رسم توضيحي لفريق ينسّق خطط المحتوى ومهام Trello وحملات التواصل الاجتماعي"
       },
       "caption": {
         "en": "Structured campaigns, zero chaos",
@@ -26,10 +26,10 @@
     },
     {
       "id": "open-culture",
-      "src": "/assets/images/careers/atlahub-open-culture.jpg",
+      "src": "/assets/images/careers/atlahub-editorial-culture.jpg",
       "alt": {
-        "en": "Calm, open, and equal-opportunity workplace culture illustration",
-        "ar": "رسم توضيحي لبيئة عمل مريحة ومنفتحة تقوم على الاحترام وتكافؤ الفرص"
+        "en": "Illustration of an open, comfortable, equal-opportunity team conversation",
+        "ar": "رسم توضيحي لبيئة عمل مريحة ومنفتحة تقوم على الاحترام وتكافؤ الفرص للجميع"
       },
       "caption": {
         "en": "A calm, respectful environment to do your best work",
@@ -44,7 +44,7 @@
       "applyEmail": "career@atlahub.tech",
       "publishedAt": "2026-12-18T00:00:00+02:00",
       "expiresAt": "2027-01-18T23:59:59+02:00",
-      "heroImage": "/assets/images/careers/atlahub-careers-campaign.jpg",
+      "heroImage": "/assets/images/careers/atlahub-editorial-hero.jpg",
       "featured": true,
       "en": {
         "title": "Digital Marketing & Account Coordinator",

@@ -21,7 +21,7 @@ export async function generateMetadata({ params }) {
   const { lang } = await params;
   const isAr = lang === 'ar';
   const url = `${SITE_URL}/${isAr ? 'ar' : 'en'}/careers`;
-  const ogImage = `${SITE_URL}/assets/images/careers/atlahub-careers-campaign.jpg`;
+  const ogImage = `${SITE_URL}/assets/images/careers/atlahub-editorial-hero.jpg`;
 
   const title = isAr
     ? 'فرص العمل | أتلا هاب تك (Atla Hub Tech)'
@@ -140,8 +140,8 @@ export default async function CareersHubPage({ params }) {
 
             {heroPhoto ? (
               <div className="lg:col-span-6">
-                <figure className="overflow-hidden rounded-2xl border border-white/15 bg-slate-900 shadow-2xl">
-                  <div className="relative aspect-[16/10] w-full">
+                <figure className="overflow-hidden rounded-2xl border border-white/15 bg-[#f4f8fc] shadow-2xl">
+                  <div className="relative aspect-[16/9] w-full">
                     <Image
                       src={heroPhoto.src}
                       alt={heroPhoto.alt}
@@ -323,7 +323,7 @@ export default async function CareersHubPage({ params }) {
                   key={photo.id}
                   className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm"
                 >
-                  <div className="relative aspect-[16/10] w-full">
+                  <div className="relative aspect-[4/3] w-full bg-[#f8fafc]">
                     <Image
                       src={photo.src}
                       alt={photo.alt}
