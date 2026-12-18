@@ -1,7 +1,22 @@
 import Link from 'next/link';
-import { listCareerApplications } from '@/lib/careers-store';
+import { cookies } from 'next/headers';
+import { revalidatePath } from 'next/cache';
+import { deleteCareerApplication, listCareerApplications } from '@/lib/careers-store';
 
 export const dynamic = 'force-dynamic';
+
+async function handleDeleteApplication(formData) {
+  'use server';
+  const cookieStore = await cookies();
+  if (cookieStore.get('admin_session')?.value !== 'authenticated') {
+    return;
+  }
+  const id = String(formData.get('id') || '').trim();
+  const lang = formData.get('lang') === 'ar' ? 'ar' : 'en';
+  if (!id) return;
+  await deleteCareerApplication(id);
+  revalidatePath(`/${lang}/admin/dashboard/careers`);
+}
 
 function extractUrls(text = '') {
   return String(text)
@@ -93,15 +108,27 @@ export default async function AdminCareersApplicationsPage({ params }) {
                       <p className="text-sm text-slate-300">{app.jobTitle}</p>
                     </div>
 
-                    <a
-                      href={`/api/admin/careers/${app.id}/cv`}
-                      className="inline-flex items-center gap-2 rounded-lg bg-brand-blue px-4 py-2 text-sm font-bold text-white transition hover:bg-brand-blue-light"
-                    >
-                      <span>{isAr ? 'تحميل السيرة الذاتية' : 'Download CV'}</span>
-                      <span dir="ltr" className="text-xs opacity-80">
-                        ({app.cvFileName})
-                      </span>
-                    </a>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <a
+                        href={`/api/admin/careers/${app.id}/cv`}
+                        className="inline-flex items-center gap-2 rounded-lg bg-brand-blue px-4 py-2 text-sm font-bold text-white transition hover:bg-brand-blue-light"
+                      >
+                        <span>{isAr ? 'تحميل السيرة الذاتية' : 'Download CV'}</span>
+                        <span dir="ltr" className="text-xs opacity-80">
+                          ({app.cvFileName})
+                        </span>
+                      </a>
+                      <form action={handleDeleteApplication}>
+                        <input type="hidden" name="id" value={app.id} />
+                        <input type="hidden" name="lang" value={locale} />
+                        <button
+                          type="submit"
+                          className="rounded-lg border border-red-500/30 bg-red-500/10 px-3 py-2 text-xs font-semibold text-red-300 transition hover:bg-red-500/20"
+                        >
+                          {isAr ? 'حذف' : 'Delete'}
+                        </button>
+                      </form>
+                    </div>
                   </div>
 
                   <div className="mt-5 grid gap-4 text-sm md:grid-cols-3">

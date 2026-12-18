@@ -23,6 +23,7 @@
     "lucide-react": "^1.6.0",
     "mysql2": "^3.20.0",
     "next": "latest",
+    "nodemailer": "^10.6.7",
     "payload": "^3.85.0",
     "react": "^19.2.7",
     "react-dom": "^19.2.7",

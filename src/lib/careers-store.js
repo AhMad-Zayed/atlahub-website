@@ -1,5 +1,6 @@
 import { promises as fs } from 'fs';
 import path from 'path';
+import nodemailer from 'nodemailer';
 import prisma from '@/lib/prisma';
 
 const APPLICATIONS_FILE_PATH = path.join(process.cwd(), 'src/data/career-applications.json');
@@ -150,40 +151,81 @@ async function persistToDisk(record, cvBuffer) {
   return true;
 }
 
-async function sendOptionalEmailNotification(record, cvBuffer) {
+function buildApplicationEmailText(record) {
+  return [
+    `طلب توظيف جديد | New Job Application`,
+    `الشاغر / Vacancy: ${record.jobTitle}`,
+    `الرقم المرجعي / Reference: ${record.referenceId}`,
+    `تاريخ التقديم / Submitted: ${record.submittedAt}`,
+    '----------------------------------------',
+    `الاسم الكامل / Full Name: ${record.fullName}`,
+    `البريد الإلكتروني / Email: ${record.email}`,
+    `رقم الهاتف / Phone: ${record.phone}`,
+    record.linkedinUrl ? `LinkedIn: ${record.linkedinUrl}` : null,
+    '',
+    `المؤهل العلمي والتخصص / Academic Qualification: ${record.academicQualification}`,
+    `سنوات الخبرة / Years of Experience: ${record.yearsOfExperience}`,
+    `الراتب الشهري المتوقع / Expected Monthly Salary: ${record.expectedSalary}`,
+    `أقرب تاريخ للمباشرة / Earliest Start Date: ${record.earliestStartDate}`,
+    '',
+    `روابط ملف الأعمال / Portfolio Links:\n${record.portfolioUrl}`,
+    '',
+    `روابط فيديوهات الذكاء الاصطناعي / AI Video Links:\n${record.aiVideoLinks}`,
+    '',
+    `أدوات ومنصات الذكاء الاصطناعي / AI Tools Used:\n${record.aiToolsUsed}`,
+    '',
+    `خبرة الإعلانات الممولة / Paid Ads Experience:\n${record.paidAdsExperience}`,
+    '',
+    `الحملات السابقة والنتائج / Campaign Results:\n${record.campaignResults}`,
+    '',
+    `لوحة الإدارة / Admin Portal: https://www.atlahub.tech/ar/admin/dashboard/careers`,
+  ]
+    .filter((line) => line !== null)
+    .join('\n');
+}
+
+async function sendViaSmtp(record, cvBuffer) {
+  const host = process.env.SMTP_HOST;
+  const user = process.env.SMTP_USER;
+  const pass = process.env.SMTP_PASS;
+  if (!host || !user || !pass) return false;
+
+  const port = Number(process.env.SMTP_PORT || 465);
+  const secure = process.env.SMTP_SECURE ? process.env.SMTP_SECURE === 'true' : port === 465;
+  const toEmail = process.env.CAREERS_NOTIFY_EMAIL || 'career@atlahub.tech';
+  const fromEmail = process.env.CAREERS_FROM_EMAIL || `Atla Hub Tech Recruitment <${user}>`;
+
+  const transporter = nodemailer.createTransport({
+    host,
+    port,
+    secure,
+    auth: { user, pass },
+  });
+
+  await transporter.sendMail({
+    from: fromEmail,
+    to: toEmail,
+    replyTo: record.email,
+    subject: `[${record.referenceId}] طلب توظيف: ${record.fullName} — ${record.jobTitle}`,
+    text: buildApplicationEmailText(record),
+    attachments: [
+      {
+        filename: record.cv.originalName,
+        content: cvBuffer,
+        contentType: record.cv.mimeType,
+      },
+    ],
+  });
+
+  return true;
+}
+
+async function sendViaResend(record, cvBuffer) {
   const apiKey = process.env.RESEND_API_KEY;
   if (!apiKey) return false;
 
   const toEmail = process.env.CAREERS_NOTIFY_EMAIL || 'career@atlahub.tech';
-  const fromEmail = process.env.CAREERS_FROM_EMAIL || 'Atla Hub Tech Recruitment <career@atlahub.tech>';
-
-  const textBody = [
-    `New Job Application — ${record.jobTitle}`,
-    `Reference: ${record.referenceId}`,
-    `Submitted: ${record.submittedAt}`,
-    '',
-    `Full Name: ${record.fullName}`,
-    `Email: ${record.email}`,
-    `Phone: ${record.phone}`,
-    record.linkedinUrl ? `LinkedIn: ${record.linkedinUrl}` : null,
-    '',
-    `Academic Qualification: ${record.academicQualification}`,
-    `Years of Experience: ${record.yearsOfExperience}`,
-    `Expected Monthly Salary: ${record.expectedSalary}`,
-    `Earliest Start Date: ${record.earliestStartDate}`,
-    '',
-    `Portfolio / Work Links:\n${record.portfolioUrl}`,
-    '',
-    `AI Video Links:\n${record.aiVideoLinks}`,
-    '',
-    `AI Tools Used:\n${record.aiToolsUsed}`,
-    '',
-    `Paid Advertising Experience:\n${record.paidAdsExperience}`,
-    '',
-    `Previous Campaigns & Results:\n${record.campaignResults}`,
-  ]
-    .filter((line) => line !== null)
-    .join('\n');
+  const fromEmail = process.env.CAREERS_FROM_EMAIL || 'Atla Hub Tech Recruitment <onboarding@resend.dev>';
 
   const response = await fetch('https://api.resend.com/emails', {
     method: 'POST',
@@ -195,8 +237,8 @@ async function sendOptionalEmailNotification(record, cvBuffer) {
       from: fromEmail,
       to: [toEmail],
       reply_to: record.email,
-      subject: `[${record.referenceId}] ${record.fullName} — ${record.jobTitle}`,
-      text: textBody,
+      subject: `[${record.referenceId}] طلب توظيف: ${record.fullName} — ${record.jobTitle}`,
+      text: buildApplicationEmailText(record),
       attachments: [
         {
           filename: record.cv.originalName,
@@ -206,7 +248,22 @@ async function sendOptionalEmailNotification(record, cvBuffer) {
     }),
   });
 
-  return response.ok;
+  if (!response.ok) {
+    const errText = await response.text().catch(() => '');
+    throw new Error(`Resend API ${response.status}: ${errText}`);
+  }
+
+  return true;
+}
+
+async function sendOptionalEmailNotification(record, cvBuffer) {
+  if (process.env.SMTP_HOST && process.env.SMTP_USER && process.env.SMTP_PASS) {
+    return sendViaSmtp(record, cvBuffer);
+  }
+  if (process.env.RESEND_API_KEY) {
+    return sendViaResend(record, cvBuffer);
+  }
+  return false;
 }
 
 export async function saveCareerApplicationWithCv(payload, cvFile) {
@@ -386,4 +443,27 @@ export async function getCareerApplicationCv(id) {
   } catch {
     return null;
   }
+}
+
+export async function deleteCareerApplication(id) {
+  const safeId = String(id || '').trim();
+  if (!safeId) return false;
+
+  if (process.env.DATABASE_URL) {
+    await ensureApplicationsTable();
+    await prisma.$executeRawUnsafe(`DELETE FROM career_applications WHERE id = $1`, safeId);
+  }
+
+  try {
+    const raw = await fs.readFile(APPLICATIONS_FILE_PATH, 'utf8');
+    const parsed = JSON.parse(raw);
+    if (Array.isArray(parsed)) {
+      const next = parsed.filter((item) => item.id !== safeId);
+      await fs.writeFile(APPLICATIONS_FILE_PATH, `${JSON.stringify(next, null, 2)}\n`, 'utf8');
+    }
+  } catch {
+    // Ignore read-only/missing disk store
+  }
+
+  return true;
 }
