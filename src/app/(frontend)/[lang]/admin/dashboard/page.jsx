@@ -180,6 +180,7 @@ export default async function DashboardPage({ params }) {
               <a href={`/${lang}/admin/onboarding`} className="block rounded-2xl border border-white/10 bg-slate-900/70 px-4 py-3 transition hover:border-cyan-400/40 hover:bg-slate-800/80 hover:text-cyan-300">Onboarding Ops</a>
               <a href="#portfolio-records" className="block rounded-2xl border border-white/10 bg-slate-900/70 px-4 py-3 transition hover:border-emerald-400/40 hover:bg-slate-800/80 hover:text-emerald-300">Project Records</a>
               <a href="#lead-inbox" className="block rounded-2xl border border-white/10 bg-slate-900/70 px-4 py-3 transition hover:border-orange-400/40 hover:bg-slate-800/80 hover:text-orange-300">Lead Inbox</a>
+              <Link href={`/${lang}/admin/dashboard/careers`} className="block rounded-2xl border border-white/10 bg-slate-900/70 px-4 py-3 transition hover:border-brand-blue-light/50 hover:bg-slate-800/80 hover:text-brand-blue-light">Careers Applications</Link>
             </nav>
             <div className="mt-6 rounded-2xl border border-cyan-400/20 bg-cyan-400/10 p-4">
               <p className="font-tajawal text-xs uppercase tracking-[0.24em] text-cyan-200">Server Status</p>

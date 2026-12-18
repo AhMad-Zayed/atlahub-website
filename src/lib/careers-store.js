@@ -42,7 +42,6 @@ async function ensureApplicationsTable() {
     )
   `);
 
-  // Idempotent migration for tables created prior to screening fields expansion
   const alterStatements = [
     `ALTER TABLE career_applications ADD COLUMN IF NOT EXISTS academic_qualification TEXT`,
     `ALTER TABLE career_applications ADD COLUMN IF NOT EXISTS years_of_experience VARCHAR(32)`,
@@ -66,6 +65,8 @@ async function persistToPostgres(record, cvBuffer) {
   }
 
   await ensureApplicationsTable();
+
+  const cvBase64 = cvBuffer.toString('base64');
 
   await prisma.$executeRawUnsafe(
     `
@@ -96,7 +97,7 @@ async function persistToPostgres(record, cvBuffer) {
       )
       VALUES (
         $1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12,
-        $13, $14, $15, $16, $17, $18, $19, $20, $21, $22, $23
+        $13, $14, $15, $16, $17, $18, $19, $20, $21, $22, decode($23, 'base64')
       )
     `,
     record.id,
@@ -121,7 +122,7 @@ async function persistToPostgres(record, cvBuffer) {
     record.cv.originalName,
     record.cv.mimeType,
     record.cv.size,
-    cvBuffer
+    cvBase64
   );
 
   return true;
@@ -147,6 +148,65 @@ async function persistToDisk(record, cvBuffer) {
   existing.push(record);
   await fs.writeFile(APPLICATIONS_FILE_PATH, `${JSON.stringify(existing, null, 2)}\n`, 'utf8');
   return true;
+}
+
+async function sendOptionalEmailNotification(record, cvBuffer) {
+  const apiKey = process.env.RESEND_API_KEY;
+  if (!apiKey) return false;
+
+  const toEmail = process.env.CAREERS_NOTIFY_EMAIL || 'career@atlahub.tech';
+  const fromEmail = process.env.CAREERS_FROM_EMAIL || 'Atla Hub Tech Recruitment <career@atlahub.tech>';
+
+  const textBody = [
+    `New Job Application — ${record.jobTitle}`,
+    `Reference: ${record.referenceId}`,
+    `Submitted: ${record.submittedAt}`,
+    '',
+    `Full Name: ${record.fullName}`,
+    `Email: ${record.email}`,
+    `Phone: ${record.phone}`,
+    record.linkedinUrl ? `LinkedIn: ${record.linkedinUrl}` : null,
+    '',
+    `Academic Qualification: ${record.academicQualification}`,
+    `Years of Experience: ${record.yearsOfExperience}`,
+    `Expected Monthly Salary: ${record.expectedSalary}`,
+    `Earliest Start Date: ${record.earliestStartDate}`,
+    '',
+    `Portfolio / Work Links:\n${record.portfolioUrl}`,
+    '',
+    `AI Video Links:\n${record.aiVideoLinks}`,
+    '',
+    `AI Tools Used:\n${record.aiToolsUsed}`,
+    '',
+    `Paid Advertising Experience:\n${record.paidAdsExperience}`,
+    '',
+    `Previous Campaigns & Results:\n${record.campaignResults}`,
+  ]
+    .filter((line) => line !== null)
+    .join('\n');
+
+  const response = await fetch('https://api.resend.com/emails', {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${apiKey}`,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      from: fromEmail,
+      to: [toEmail],
+      reply_to: record.email,
+      subject: `[${record.referenceId}] ${record.fullName} — ${record.jobTitle}`,
+      text: textBody,
+      attachments: [
+        {
+          filename: record.cv.originalName,
+          content: cvBuffer.toString('base64'),
+        },
+      ],
+    }),
+  });
+
+  return response.ok;
 }
 
 export async function saveCareerApplicationWithCv(payload, cvFile) {
@@ -180,7 +240,7 @@ export async function saveCareerApplicationWithCv(payload, cvFile) {
       originalName,
       storedFileName,
       mimeType: String(cvFile.type || 'application/octet-stream'),
-      url: `/api/uploads/careers/${storedFileName}`,
+      url: `/api/admin/careers/app_${timestamp}/cv`,
       size: cvBuffer.length,
     },
     submittedAt: new Date().toISOString(),
@@ -188,6 +248,7 @@ export async function saveCareerApplicationWithCv(payload, cvFile) {
 
   let savedToDb = false;
   let savedToDisk = false;
+  let emailed = false;
   const errors = [];
 
   try {
@@ -206,7 +267,13 @@ export async function saveCareerApplicationWithCv(payload, cvFile) {
     }
   }
 
-  if (!savedToDb && !savedToDisk) {
+  try {
+    emailed = await sendOptionalEmailNotification(record, cvBuffer);
+  } catch (mailError) {
+    console.error('Non-fatal: career application email notification failed:', mailError);
+  }
+
+  if (!savedToDb && !savedToDisk && !emailed) {
     throw new Error(`Failed to persist career application (${errors.join('; ')})`);
   }
 
@@ -214,5 +281,109 @@ export async function saveCareerApplicationWithCv(payload, cvFile) {
     record,
     savedToDb,
     savedToDisk,
+    emailed,
   };
+}
+
+export async function listCareerApplications() {
+  if (process.env.DATABASE_URL) {
+    try {
+      await ensureApplicationsTable();
+      const rows = await prisma.$queryRawUnsafe(`
+        SELECT
+          id,
+          reference_id AS "referenceId",
+          job_slug AS "jobSlug",
+          job_title AS "jobTitle",
+          lang,
+          full_name AS "fullName",
+          email,
+          phone,
+          academic_qualification AS "academicQualification",
+          years_of_experience AS "yearsOfExperience",
+          portfolio_url AS "portfolioUrl",
+          ai_video_links AS "aiVideoLinks",
+          paid_ads_experience AS "paidAdsExperience",
+          campaign_results AS "campaignResults",
+          ai_tools_used AS "aiToolsUsed",
+          expected_salary AS "expectedSalary",
+          earliest_start_date AS "earliestStartDate",
+          linkedin_url AS "linkedinUrl",
+          cv_file_name AS "cvFileName",
+          cv_mime_type AS "cvMimeType",
+          cv_size AS "cvSize",
+          submitted_at AS "submittedAt"
+        FROM career_applications
+        ORDER BY submitted_at DESC
+        LIMIT 200
+      `);
+      return rows;
+    } catch (dbError) {
+      console.error('Failed to read career applications from Postgres:', dbError);
+    }
+  }
+
+  try {
+    const raw = await fs.readFile(APPLICATIONS_FILE_PATH, 'utf8');
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return [];
+    return parsed
+      .map((item) => ({
+        ...item,
+        cvFileName: item.cv?.originalName || 'resume.pdf',
+        cvMimeType: item.cv?.mimeType || 'application/pdf',
+        cvSize: item.cv?.size || 0,
+      }))
+      .sort((a, b) => new Date(b.submittedAt) - new Date(a.submittedAt));
+  } catch {
+    return [];
+  }
+}
+
+export async function getCareerApplicationCv(id) {
+  const safeId = String(id || '').trim();
+  if (!safeId) return null;
+
+  if (process.env.DATABASE_URL) {
+    try {
+      await ensureApplicationsTable();
+      const rows = await prisma.$queryRawUnsafe(
+        `
+          SELECT
+            cv_file_name AS "fileName",
+            cv_mime_type AS "mimeType",
+            encode(cv_data, 'base64') AS "dataBase64"
+          FROM career_applications
+          WHERE id = $1
+          LIMIT 1
+        `,
+        safeId
+      );
+      if (rows?.[0]?.dataBase64) {
+        return {
+          fileName: rows[0].fileName || 'resume.pdf',
+          mimeType: rows[0].mimeType || 'application/octet-stream',
+          buffer: Buffer.from(rows[0].dataBase64, 'base64'),
+        };
+      }
+    } catch (dbError) {
+      console.error('Failed to read CV from Postgres:', dbError);
+    }
+  }
+
+  try {
+    const raw = await fs.readFile(APPLICATIONS_FILE_PATH, 'utf8');
+    const parsed = JSON.parse(raw);
+    const match = Array.isArray(parsed) ? parsed.find((item) => item.id === safeId) : null;
+    if (!match?.cv?.storedFileName) return null;
+    const fullPath = path.join(CV_UPLOADS_DIR, match.cv.storedFileName);
+    const buffer = await fs.readFile(fullPath);
+    return {
+      fileName: match.cv.originalName || 'resume.pdf',
+      mimeType: match.cv.mimeType || 'application/octet-stream',
+      buffer,
+    };
+  } catch {
+    return null;
+  }
 }
