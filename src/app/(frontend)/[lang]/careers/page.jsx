@@ -21,7 +21,7 @@ export async function generateMetadata({ params }) {
   const { lang } = await params;
   const isAr = lang === 'ar';
   const url = `${SITE_URL}/${isAr ? 'ar' : 'en'}/careers`;
-  const ogImage = `${SITE_URL}/assets/images/careers/atlahub-workplace-hero.jpg`;
+  const ogImage = `${SITE_URL}/assets/images/careers/atlahub-careers-campaign.jpg`;
 
   const title = isAr
     ? 'فرص العمل | أتلا هاب تك (Atla Hub Tech)'

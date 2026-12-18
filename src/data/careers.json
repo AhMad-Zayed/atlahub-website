@@ -1,23 +1,23 @@
 {
   "gallery": [
     {
-      "id": "workplace-hero",
-      "src": "/assets/images/careers/atlahub-workplace-hero.jpg",
+      "id": "careers-campaign",
+      "src": "/assets/images/careers/atlahub-careers-campaign.jpg",
       "alt": {
-        "en": "Atla Hub Tech collaborative studio workspace in natural daylight",
-        "ar": "بيئة العمل التشاركية والمنفتحة في مكتب أتلا هاب تك"
+        "en": "Atla Hub Tech digital marketing and client coordination campaign graphic",
+        "ar": "تصميم تعريفي للعمل في التسويق الرقمي وإدارة الحسابات في أتلا هاب تك"
       },
       "caption": {
-        "en": "Open collaboration & shared clarity",
-        "ar": "تعاون مفتوح ووضوح في العمل اليومي"
+        "en": "Digital marketing, content workflows & measurable impact",
+        "ar": "تخطيط تسويقي منظم وتنفيذ واضح للنتائج"
       }
     },
     {
-      "id": "collaboration",
-      "src": "/assets/images/careers/atlahub-collaboration.jpg",
+      "id": "marketing-workflow",
+      "src": "/assets/images/careers/atlahub-marketing-workflow.jpg",
       "alt": {
-        "en": "Digital marketing and creative planning session at Atla Hub Tech",
-        "ar": "جلسة تخطيط تسويقي وإبداعي ضمن فريق أتلا هاب تك"
+        "en": "Structured campaign planning, content calendar, and Trello workflow illustration",
+        "ar": "رسم توضيحي لتنظيم الحملات وتقويم المحتوى وسير العمل عبر Trello"
       },
       "caption": {
         "en": "Structured campaigns, zero chaos",
@@ -25,15 +25,15 @@
       }
     },
     {
-      "id": "comfort-space",
-      "src": "/assets/images/careers/atlahub-comfort-space.jpg",
+      "id": "open-culture",
+      "src": "/assets/images/careers/atlahub-open-culture.jpg",
       "alt": {
-        "en": "Calm, comfortable modern office lounge designed for focused work",
-        "ar": "مساحة عمل مريحة وهادئة تدعم التركيز والإبداع"
+        "en": "Calm, open, and equal-opportunity workplace culture illustration",
+        "ar": "رسم توضيحي لبيئة عمل مريحة ومنفتحة تقوم على الاحترام وتكافؤ الفرص"
       },
       "caption": {
-        "en": "A calm, respectful space to do your best work",
-        "ar": "مساحة مريحة ومحترمة تمنحك حرية الإنجاز"
+        "en": "A calm, respectful environment to do your best work",
+        "ar": "بيئة عمل مريحة ومحترمة تمنحك حرية الإنجاز"
       }
     }
   ],
@@ -44,7 +44,7 @@
       "applyEmail": "career@atlahub.tech",
       "publishedAt": "2026-12-18T00:00:00+02:00",
       "expiresAt": "2027-01-18T23:59:59+02:00",
-      "heroImage": "/assets/images/careers/atlahub-workplace-hero.jpg",
+      "heroImage": "/assets/images/careers/atlahub-careers-campaign.jpg",
       "featured": true,
       "en": {
         "title": "Digital Marketing & Account Coordinator",
@@ -88,7 +88,7 @@
         "subtitleEn": "Digital Marketing & Account Coordinator",
         "department": "التسويق الرقمي وإدارة الحسابات",
         "location": "رام الله",
-        "workMode": "دوام مكتبي · من مقر الشركة",
+        "workMode": "دوام مكتبي · من المكتب في رام الله",
         "employmentType": "دوام كامل",
         "summary": "قيادة التخطيط التسويقي وصناعة المحتوى وإدارة الحملات الممولة والتواصل اليومي مع العملاء، مع المساهمة في إطلاق وتنفيذ حملات قسم الخدمات الطلابية الجديد ضمن فريق أتلا هاب تك في رام الله.",
         "companyOverview": "أتلا هاب تك (Atla Hub Tech) شركة تقنية متخصصة في تطوير البرمجيات والأنظمة، والتسويق الرقمي والإنتاج الإبداعي، والأمن السيبراني والأدلة الرقمية، والبنية التحتية الرقمية، والتدريب التقني التطبيقي. نعمل مع مؤسسات وجامعات وعلامات تجارية طموحة في فلسطين والأسواق الدولية.",
@@ -147,7 +147,7 @@
       "pillars": [
         {
           "title": "Comfortable & Open Culture",
-          "description": "Direct communication, supportive teamwork, and a calm studio environment designed for focus rather than burnout."
+          "description": "Direct communication, supportive teamwork, and a calm, focused office environment designed for clarity rather than burnout."
         },
         {
           "title": "Merit-First & Gender-Inclusive",
@@ -250,7 +250,7 @@
       "pillars": [
         {
           "title": "ثقافة عمل مريحة ومنفتحة",
-          "description": "تواصل مباشر، وتعاون صادق، ومقر عمل مريح يدعم التركيز وجودة العمل بعيداً عن الفوضى والضغط غير المنظم."
+          "description": "تواصل مباشر، وتعاون صادق، وبيئة مكتب هادئة ومريحة تدعم التركيز وجودة العمل بعيداً عن الفوضى والضغط غير المنظم."
         },
         {
           "title": "الكفاءة أولاً وتكافؤ تام للفرص",
@@ -276,7 +276,7 @@
         {
           "step": "02",
           "title": "مقابلة مهنية عملية",
-          "description": "حوار مريح وواضح في مقر الشركة برام الله أو عبر الإنترنت لمناقشة خبراتك وتوقعاتك المتبادلة."
+          "description": "حوار مريح وواضح في مكتبنا برام الله أو عبر الإنترنت لمناقشة خبراتك وتوقعاتك المتبادلة."
         },
         {
           "step": "03",
