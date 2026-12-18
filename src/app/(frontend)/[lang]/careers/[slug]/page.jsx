@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import {
   ArrowLeft,
@@ -95,7 +96,9 @@ export default async function CareerDetailPage({ params }) {
     notFound();
   }
 
-  const { ui, hasActiveJobs } = careers;
+  const { ui, gallery, hasActiveJobs } = careers;
+  const heroArt = gallery[0];
+  const supportingArt = gallery.slice(1, 3);
   const BackIcon = isAr ? ArrowRight : ArrowLeft;
   const emailSubject = encodeURIComponent(
     isAr
@@ -186,6 +189,24 @@ export default async function CareerDetailPage({ params }) {
 
       {/* Main Content + Concise Summary Sidebar */}
       <main className="container mx-auto max-w-6xl px-6 py-10 md:py-14">
+        {heroArt ? (
+          <figure className="mb-10 overflow-hidden rounded-xl border border-slate-200 bg-[#f4f8fc] shadow-sm">
+            <div className="relative mx-auto aspect-[16/9] w-full max-w-4xl">
+              <Image
+                src={heroArt.src}
+                alt={heroArt.alt}
+                fill
+                priority
+                sizes="(max-width: 896px) 100vw, 896px"
+                className="object-contain"
+              />
+            </div>
+            <figcaption className="border-t border-slate-100 bg-white px-5 py-2.5 text-start font-tajawal text-xs font-semibold text-slate-600">
+              {heroArt.caption}
+            </figcaption>
+          </figure>
+        ) : null}
+
         <div className="grid items-start gap-8 lg:grid-cols-[1fr_320px]">
           {/* Authoritative Vacancy Specification */}
           <div className="space-y-8 text-start">
@@ -369,6 +390,30 @@ export default async function CareerDetailPage({ params }) {
                   {job.recruitment.equalOpportunity}
                 </p>
               </div>
+
+              {supportingArt.length > 0 ? (
+                <div className="mt-6 grid gap-4 sm:grid-cols-2">
+                  {supportingArt.map((art) => (
+                    <figure
+                      key={art.id}
+                      className="overflow-hidden rounded-xl border border-slate-200 bg-[#f8fafc]"
+                    >
+                      <div className="relative aspect-[4/3] w-full">
+                        <Image
+                          src={art.src}
+                          alt={art.alt}
+                          fill
+                          sizes="(max-width: 768px) 100vw, 400px"
+                          className="object-cover"
+                        />
+                      </div>
+                      <figcaption className="border-t border-slate-100 bg-white px-3.5 py-2.5 font-tajawal text-xs font-medium text-slate-600">
+                        {art.caption}
+                      </figcaption>
+                    </figure>
+                  ))}
+                </div>
+              ) : null}
             </section>
 
             {/* Screening Application Form */}

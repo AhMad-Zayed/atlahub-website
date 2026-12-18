@@ -56,12 +56,19 @@ export function localizeJob(job, lang = 'en', now = new Date()) {
 export function getCareersContent(lang = 'en', now = new Date()) {
   const locale = lang === 'ar' ? 'ar' : 'en';
   const ui = careersData.ui[locale] || careersData.ui.en;
+  const gallery = (careersData.gallery || []).map((item) => ({
+    id: item.id,
+    src: item.src,
+    alt: item.alt?.[locale] || item.alt?.en || '',
+    caption: item.caption?.[locale] || item.caption?.en || '',
+  }));
 
   const allJobs = (careersData.jobs || []).map((job) => localizeJob(job, locale, now));
   const activeJobs = allJobs.filter((job) => job.isActive);
 
   return {
     ui,
+    gallery,
     allJobs,
     activeJobs,
     hasActiveJobs: activeJobs.length > 0,

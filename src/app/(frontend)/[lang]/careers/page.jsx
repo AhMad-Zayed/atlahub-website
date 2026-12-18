@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import { ArrowUpRight, Briefcase, Calendar, MapPin } from 'lucide-react';
 import content from '@/data/content.json';
 import Navbar from '@/components/Layout/Navbar';
@@ -71,7 +72,9 @@ export default async function CareersHubPage({ params }) {
   const locale = lang === 'ar' ? 'ar' : 'en';
   const isAr = locale === 'ar';
   const pageContent = content[locale] || content.en;
-  const { ui, activeJobs, hasActiveJobs } = getCareersContent(locale);
+  const { ui, gallery, activeJobs, hasActiveJobs } = getCareersContent(locale);
+  const heroArt = gallery[0];
+  const supportingArt = gallery.slice(1, 3);
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900">
@@ -84,21 +87,45 @@ export default async function CareersHubPage({ params }) {
 
       {/* Corporate Header Band */}
       <header className="border-b border-slate-800 bg-[#08111d] pb-14 pt-32 text-white md:pb-16 md:pt-36">
-        <div className="container mx-auto max-w-5xl px-6 text-start">
-          <p className="font-tajawal text-xs font-semibold tracking-wider text-brand-blue-light">
-            {ui.hubEyebrow}
-          </p>
-          <h1 className="mt-3 font-cairo text-3xl font-bold text-white md:text-4xl">
-            {ui.hubHeadline}
-          </h1>
-          <p className="mt-4 max-w-3xl font-tajawal text-base leading-8 text-slate-300">
-            {ui.hubSubheadline}
-          </p>
+        <div className="container mx-auto max-w-6xl px-6">
+          <div className="grid items-center gap-10 lg:grid-cols-12">
+            <div className="text-start lg:col-span-6">
+              <p className="font-tajawal text-xs font-semibold tracking-wider text-brand-blue-light">
+                {ui.hubEyebrow}
+              </p>
+              <h1 className="mt-3 font-cairo text-3xl font-bold text-white md:text-4xl">
+                {ui.hubHeadline}
+              </h1>
+              <p className="mt-4 max-w-2xl font-tajawal text-base leading-8 text-slate-300">
+                {ui.hubSubheadline}
+              </p>
+            </div>
+
+            {heroArt ? (
+              <div className="lg:col-span-6">
+                <figure className="overflow-hidden rounded-xl border border-white/15 bg-[#f4f8fc] shadow-xl">
+                  <div className="relative aspect-[16/9] w-full">
+                    <Image
+                      src={heroArt.src}
+                      alt={heroArt.alt}
+                      fill
+                      priority
+                      sizes="(max-width: 1024px) 100vw, 50vw"
+                      className="object-cover"
+                    />
+                  </div>
+                  <figcaption className="border-t border-white/10 bg-[#0d1829] px-4 py-2.5 text-start font-tajawal text-xs font-medium text-slate-300">
+                    {heroArt.caption}
+                  </figcaption>
+                </figure>
+              </div>
+            ) : null}
+          </div>
         </div>
       </header>
 
       {/* Open Vacancies List */}
-      <main className="container mx-auto max-w-5xl px-6 py-12 md:py-16">
+      <main className="container mx-auto max-w-6xl px-6 py-12 md:py-16">
         <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 pb-4 text-start">
           <h2 className="font-cairo text-xl font-bold text-slate-900">
             {hasActiveJobs
@@ -201,6 +228,29 @@ export default async function CareersHubPage({ params }) {
             </p>
           </div>
         )}
+        {supportingArt.length > 0 ? (
+          <section className="mt-12 grid gap-6 md:grid-cols-2">
+            {supportingArt.map((art) => (
+              <figure
+                key={art.id}
+                className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm"
+              >
+                <div className="relative aspect-[4/3] w-full bg-[#f8fafc]">
+                  <Image
+                    src={art.src}
+                    alt={art.alt}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 50vw"
+                    className="object-cover"
+                  />
+                </div>
+                <figcaption className="border-t border-slate-100 px-5 py-3 text-start font-tajawal text-xs font-semibold text-slate-600">
+                  {art.caption}
+                </figcaption>
+              </figure>
+            ))}
+          </section>
+        ) : null}
       </main>
 
       <Footer

@@ -1,4 +1,42 @@
 {
+  "gallery": [
+    {
+      "id": "editorial-hero",
+      "src": "/assets/images/careers/atlahub-editorial-hero.jpg",
+      "alt": {
+        "en": "Atla Hub Tech digital marketing, creative content, and client coordination team illustration",
+        "ar": "رسم توضيحي لفريق التسويق الرقمي والإنتاج الإبداعي وإدارة الحسابات في أتلا هاب تك"
+      },
+      "caption": {
+        "en": "Digital marketing, creative execution & client operations",
+        "ar": "التسويق الرقمي، الإنتاج الإبداعي، وإدارة حسابات العملاء"
+      }
+    },
+    {
+      "id": "editorial-campaigns",
+      "src": "/assets/images/careers/atlahub-editorial-campaigns.jpg",
+      "alt": {
+        "en": "Illustration of structured campaign planning, Trello tasks, and AI visual content production",
+        "ar": "رسم توضيحي لتنظيم الخطط التسويقية ومهام Trello وإنتاج المحتوى المرئي"
+      },
+      "caption": {
+        "en": "Structured campaigns, Trello workflows & measurable performance",
+        "ar": "تخطيط منظم للحملات ومتابعة المهام والنتائج القابلة للقياس"
+      }
+    },
+    {
+      "id": "editorial-culture",
+      "src": "/assets/images/careers/atlahub-editorial-culture.jpg",
+      "alt": {
+        "en": "Illustration of an open, respectful, equal-opportunity work environment",
+        "ar": "رسم توضيحي لبيئة عمل منفتحة ومريحة تقوم على الاحترام وتكافؤ الفرص"
+      },
+      "caption": {
+        "en": "Equal opportunity, clear ownership & respectful collaboration",
+        "ar": "تكافؤ الفرص، وضوح المسؤوليات، وبيئة عمل مريحة ومحترمة"
+      }
+    }
+  ],
   "jobs": [
     {
       "slug": "digital-marketing-account-coordinator",
