@@ -13,7 +13,11 @@ import Navbar from '@/components/Layout/Navbar';
 import Footer from '@/components/Layout/Footer';
 import { getCareersContent } from '@/lib/careers';
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 3600;
+
+export async function generateStaticParams() {
+  return [{ lang: 'en' }, { lang: 'ar' }];
+}
 
 const SITE_URL = 'https://www.atlahub.tech';
 
@@ -21,15 +25,15 @@ export async function generateMetadata({ params }) {
   const { lang } = await params;
   const isAr = lang === 'ar';
   const url = `${SITE_URL}/${isAr ? 'ar' : 'en'}/careers`;
-  const ogImage = `${SITE_URL}/assets/images/careers/atlahub-editorial-hero.jpg`;
+  const ogImage = `${SITE_URL}/assets/images/careers/atlahub-careers-og-v2.jpg`;
 
   const title = isAr
     ? 'فرص العمل | أتلا هاب تك (Atla Hub Tech)'
     : 'Careers | Atla Hub Tech';
 
   const description = isAr
-    ? 'انضم إلى فريق أتلا هاب تك في رام الله — وظيفة Digital Marketing & Account Coordinator بدوام كامل ضمن بيئة عمل منفتحة ومريحة وتكافؤ تام للفرص.'
-    : 'Join Atla Hub Tech in Ramallah — hiring a full-time Digital Marketing & Account Coordinator in an open, comfortable, equal-opportunity workplace.';
+    ? 'فرصة عمل في أتلا هاب تك برام الله — منسّق التسويق الرقمي وحسابات العملاء بدوام كامل ضمن بيئة عمل مريحة ومنفتحة وتكافؤ تام للفرص.'
+    : 'Now hiring at Atla Hub Tech in Ramallah — Digital Marketing & Account Coordinator (Full-time) in an open, comfortable, equal-opportunity office.';
 
   return {
     title,
@@ -51,11 +55,13 @@ export async function generateMetadata({ params }) {
       images: [
         {
           url: ogImage,
+          secureUrl: ogImage,
+          type: 'image/jpeg',
           width: 1200,
-          height: 675,
+          height: 630,
           alt: isAr
-            ? 'بيئة العمل في أتلا هاب تك — فرص العمل'
-            : 'Careers at Atla Hub Tech',
+            ? 'فرص العمل في أتلا هاب تك — رام الله'
+            : 'Careers at Atla Hub Tech — Ramallah',
         },
       ],
     },

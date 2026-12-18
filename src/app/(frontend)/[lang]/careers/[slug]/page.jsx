@@ -18,9 +18,14 @@ import Navbar from '@/components/Layout/Navbar';
 import Footer from '@/components/Layout/Footer';
 import CareerApplicationForm from '@/components/Careers/CareerApplicationForm';
 import ShareRoleButton from '@/components/Careers/ShareRoleButton';
-import { getCareerJobBySlug, getCareersContent } from '@/lib/careers';
+import { getAllCareerSlugs, getCareerJobBySlug, getCareersContent } from '@/lib/careers';
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 3600;
+
+export async function generateStaticParams() {
+  const slugs = getAllCareerSlugs();
+  return ['en', 'ar'].flatMap((lang) => slugs.map((slug) => ({ lang, slug })));
+}
 
 const SITE_URL = 'https://www.atlahub.tech';
 
@@ -36,11 +41,11 @@ export async function generateMetadata({ params }) {
   }
 
   const url = `${SITE_URL}/${locale}/careers/${job.slug}`;
-  const ogImage = `${SITE_URL}${job.heroImage}`;
+  const ogImage = `${SITE_URL}/assets/images/careers/atlahub-careers-og-v2.jpg`;
   const title =
     locale === 'ar'
-      ? `${job.title} | وظائف أتلا هاب تك`
-      : `${job.title} | Careers at Atla Hub Tech`;
+      ? `فرصة عمل: ${job.title} | أتلا هاب تك`
+      : `Hiring: ${job.title} | Atla Hub Tech`;
 
   return {
     title,
@@ -62,8 +67,10 @@ export async function generateMetadata({ params }) {
       images: [
         {
           url: ogImage,
+          secureUrl: ogImage,
+          type: 'image/jpeg',
           width: 1200,
-          height: 675,
+          height: 630,
           alt: `${job.title} — Atla Hub Tech`,
         },
       ],

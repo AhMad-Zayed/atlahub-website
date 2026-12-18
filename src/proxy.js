@@ -19,12 +19,17 @@ function applyIdentityCookie(response, atlaUid) {
   return response;
 }
 
+const SOCIAL_CRAWLER_RE =
+  /facebookexternalhit|facebot|meta-externalagent|whatsapp|twitterbot|linkedinbot|telegrambot|slackbot|discordbot/i;
+
 export async function proxy(request) {
   const path = request.nextUrl.pathname;
   const langMatch = path.match(/^\/(en|ar)(?:\/|$)/);
   const currentLang = langMatch?.[1] || 'en';
+  const userAgent = request.headers.get('user-agent') || '';
+  const isSocialCrawler = SOCIAL_CRAWLER_RE.test(userAgent);
   const existingUid = request.cookies.get('atla_uid')?.value;
-  const atlaUid = existingUid || crypto.randomUUID();
+  const atlaUid = isSocialCrawler ? '' : (existingUid || crypto.randomUUID());
   const fingerprintCookie = request.cookies.get('atla_fp')?.value || '';
   const requestHeaders = new Headers(request.headers);
   requestHeaders.set('x-current-lang', currentLang);
