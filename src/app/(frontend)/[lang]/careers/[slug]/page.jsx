@@ -106,8 +106,76 @@ export default async function CareerDetailPage({ params }) {
       : `Job Application — ${job.title} (${job.referenceCode})`
   );
 
+  const escapeHtml = (str = '') =>
+    String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;');
+
+  const jobPostingJsonLd = job.isActive
+    ? {
+        '@context': 'https://schema.org/',
+        '@type': 'JobPosting',
+        title: job.title,
+        description: [
+          `<p>${escapeHtml(job.companyOverview)}</p>`,
+          ...job.jobObjective.map((p) => `<p>${escapeHtml(p)}</p>`),
+          ...job.responsibilityGroups.map(
+            (g) =>
+              `<h3>${escapeHtml(g.title)}</h3><ul>${g.items
+                .map((i) => `<li>${escapeHtml(i)}</li>`)
+                .join('')}</ul>`
+          ),
+          `<h3>${escapeHtml(ui.labels.academicQualifications)}</h3><ul>${job.academicQualifications
+            .map((i) => `<li>${escapeHtml(i)}</li>`)
+            .join('')}</ul>`,
+          `<h3>${escapeHtml(ui.labels.professionalExperience)}</h3><ul>${job.professionalExperience
+            .map((i) => `<li>${escapeHtml(i)}</li>`)
+            .join('')}</ul>`,
+          `<h3>${escapeHtml(ui.labels.competencies)}</h3><ul>${job.competencies
+            .map((i) => `<li>${escapeHtml(i)}</li>`)
+            .join('')}</ul>`,
+        ].join(''),
+        identifier: {
+          '@type': 'PropertyValue',
+          name: 'Atla Hub Tech',
+          value: job.referenceCode,
+        },
+        datePosted: job.publishedAt.slice(0, 10),
+        validThrough: job.expiresAt,
+        employmentType: 'FULL_TIME',
+        directApply: true,
+        url: `${SITE_URL}/${locale}/careers/${job.slug}`,
+        hiringOrganization: {
+          '@type': 'Organization',
+          name: 'Atla Hub Tech',
+          sameAs: SITE_URL,
+          logo: `${SITE_URL}/assets/images/AtlaHub_Tech_Logo.png`,
+        },
+        jobLocation: {
+          '@type': 'Place',
+          address: {
+            '@type': 'PostalAddress',
+            addressLocality: 'Ramallah',
+            addressRegion: 'West Bank',
+            addressCountry: 'PS',
+          },
+        },
+        applicantLocationRequirements: {
+          '@type': 'Country',
+          name: 'Palestine',
+        },
+      }
+    : null;
+
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900">
+      {jobPostingJsonLd ? (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jobPostingJsonLd) }}
+        />
+      ) : null}
       <Navbar
         lang={locale}
         navData={pageContent.nav}

@@ -1,11 +1,36 @@
+import { getCareersContent } from '@/lib/careers';
+
 const siteUrl = 'https://www.atlahub.tech';
 
 export default function sitemap() {
   const now = new Date().toISOString();
+  const { activeJobs } = getCareersContent('en');
+
+  const careerPages = activeJobs.length > 0
+    ? [
+        { url: `${siteUrl}/ar/careers`, lastModified: now, changeFrequency: 'daily', priority: 0.95 },
+        { url: `${siteUrl}/en/careers`, lastModified: now, changeFrequency: 'daily', priority: 0.95 },
+        ...activeJobs.flatMap((job) => [
+          {
+            url: `${siteUrl}/ar/careers/${job.slug}`,
+            lastModified: now,
+            changeFrequency: 'daily',
+            priority: 0.95,
+          },
+          {
+            url: `${siteUrl}/en/careers/${job.slug}`,
+            lastModified: now,
+            changeFrequency: 'daily',
+            priority: 0.95,
+          },
+        ]),
+      ]
+    : [];
 
   const staticPages = [
     { url: `${siteUrl}/en`, lastModified: now, changeFrequency: 'weekly', priority: 1.0 },
     { url: `${siteUrl}/ar`, lastModified: now, changeFrequency: 'weekly', priority: 1.0 },
+    ...careerPages,
     { url: `${siteUrl}/en/portfolio`, lastModified: now, changeFrequency: 'monthly', priority: 0.9 },
     { url: `${siteUrl}/ar/portfolio`, lastModified: now, changeFrequency: 'monthly', priority: 0.9 },
     { url: `${siteUrl}/en/portfolio/software`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
