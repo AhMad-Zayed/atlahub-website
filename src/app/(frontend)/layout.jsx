@@ -78,7 +78,10 @@ export const metadata = {
     apple: '/assets/images/AtlaHub_Tech_Logo.png',
   },
   verification: {
-    google: 'Apib7-x98H0j5cPqHWwSMm6dNU4GmODRoqxLiDzdx9I',
+    google: [
+      'Apib7-x98H0j5cPqHWwSMm6dNU4GmODRoqxLiDzdx9I',
+      'LHpB4RUJSM0U2hPtDRmiaqhCDdbWAsNAHJ_6as_h1Ds',
+    ],
   },
 };
 
