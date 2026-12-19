@@ -79,8 +79,8 @@ export default async function DashboardPage({ params }) {
   const { lang } = await params;
   const enContent = content.en || {};
   const arContent = content.ar || {};
-  const portfolioItems = await getPortfolioItems();
-  const contactMessages = await getContactMessages();
+  const portfolioItems = await getPortfolioItems().catch(() => []);
+  const contactMessages = await getContactMessages().catch(() => []);
 
   let totalSessions = 0;
   let totalEvents = 0;
@@ -162,9 +162,9 @@ export default async function DashboardPage({ params }) {
   const deleteAdminUserAction = deleteAdminUser.bind(null, lang);
   const addQalandiaPresetAction = addPortfolioPreset.bind(null, lang, 'qalandiaSocialEngineering');
   const addOpenUniversityPresetAction = addPortfolioPreset.bind(null, lang, 'alQudsEmailSpoofing');
-  const onboardingProjects = await getPipelineProjects();
-  const adminUsers = await getAdminUsers(lang);
-  const currentAdminUser = await getCurrentAdminUser(lang);
+  const onboardingProjects = await getPipelineProjects().catch(() => []);
+  const adminUsers = await getAdminUsers(lang).catch(() => []);
+  const currentAdminUser = await getCurrentAdminUser(lang).catch(() => ({ id: null, username: 'admin' }));
   const executiveStats = [
     { label: 'Total Reach', value: analyticsSummary?.totals?.total_reach || 0, color: 'text-cyan-300' },
     { label: 'Project Engagement', value: analyticsSummary?.totals?.project_engagement || 0, color: 'text-pink-300' },

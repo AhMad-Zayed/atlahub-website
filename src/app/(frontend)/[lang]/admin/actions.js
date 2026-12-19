@@ -460,13 +460,18 @@ export async function deleteProjectById(lang, prevStateOrFormData, maybeFormData
 
 export async function getAdminUsers(lang) {
   await requireAdminSession();
-  return prisma.users.findMany({
-    select: {
-      id: true,
-      username: true,
-    },
-    orderBy: { id: 'asc' },
-  });
+  try {
+    return await prisma.users.findMany({
+      select: {
+        id: true,
+        username: true,
+      },
+      orderBy: { id: 'asc' },
+    });
+  } catch (err) {
+    console.warn('getAdminUsers fallback:', err?.code || err?.message);
+    return [];
+  }
 }
 
 export async function createAdminUser(lang, formData) {
@@ -532,12 +537,17 @@ export async function getCurrentAdminUser(lang) {
     return { id: null, username: cookieUsername || null };
   }
 
-  const user = await prisma.users.findUnique({
-    where: { id: numericId },
-    select: { id: true, username: true },
-  });
+  try {
+    const user = await prisma.users.findUnique({
+      where: { id: numericId },
+      select: { id: true, username: true },
+    });
 
-  return user ? { id: user.id, username: user.username } : { id: null, username: cookieUsername || null };
+    return user ? { id: user.id, username: user.username } : { id: null, username: cookieUsername || null };
+  } catch (err) {
+    console.warn('getCurrentAdminUser fallback:', err?.code || err?.message);
+    return { id: null, username: cookieUsername || null };
+  }
 }
 
 export async function updateMyProfile(lang, prevStateOrFormData, maybeFormData) {
