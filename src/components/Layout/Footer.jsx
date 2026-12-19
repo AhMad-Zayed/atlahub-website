@@ -36,12 +36,15 @@ export default function Footer({ lang = 'en', navData, brandData, footerData }) 
 					<div>
 						<h3 className="text-lg font-bold mb-4 text-brand-blue-light">{footerData?.quickLinksTitle}</h3>
 						<ul className="space-y-2">
-							<li><Link href={`/${lang}#services`} className="text-slate-200 transition-colors duration-300 hover:text-white">{navData?.services}</Link></li>
+							<li><Link href={`/${lang}/services`} className="text-slate-200 transition-colors duration-300 hover:text-white">{navData?.services}</Link></li>
 							<li><Link href={`/${lang}/portfolio`} className="text-slate-200 transition-colors duration-300 hover:text-white">{navData?.portfolio}</Link></li>
-							<li><Link href={`/${lang}#about`} className="text-slate-200 transition-colors duration-300 hover:text-white">{navData?.about}</Link></li>
+							<li><Link href={`/${lang}/about`} className="text-slate-200 transition-colors duration-300 hover:text-white">{navData?.about}</Link></li>
+							<li><Link href={`/${lang}/contact`} className="text-slate-200 transition-colors duration-300 hover:text-white">{navData?.contact || (lang === 'ar' ? 'تواصل معنا' : 'Contact')}</Link></li>
 							{showCareers && (
 								<li><Link href={`/${lang}/careers`} className="text-slate-200 transition-colors duration-300 hover:text-white">{navData?.careers || (lang === 'ar' ? 'الوظائف' : 'Careers')}</Link></li>
 							)}
+							<li><Link href={`/${lang}/privacy`} className="text-slate-200 transition-colors duration-300 hover:text-white">{lang === 'ar' ? 'سياسة الخصوصية' : 'Privacy Policy'}</Link></li>
+							<li><Link href="/llms.txt" className="text-slate-300 text-xs font-mono transition-colors duration-300 hover:text-brand-blue-light">llms.txt (AI Guide)</Link></li>
 							<li><Link href={`/${lang}/admin/login`} className="text-slate-200 transition-colors duration-300 hover:text-brand-blue-light">{footerData?.adminPortal}</Link></li>
 						</ul>
 					</div>

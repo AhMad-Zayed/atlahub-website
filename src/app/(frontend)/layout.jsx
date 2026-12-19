@@ -25,13 +25,19 @@ export const metadata = {
     template: '%s | Atla Hub Tech',
   },
   description:
-    'Atla Hub Tech delivers elite software development, cybersecurity & forensics, digital marketing, media production, and professional training. Led by Ahmad Zayed from Jerusalem.',
+    'Atla Hub Tech led by Ahmad Zayed in Jerusalem & Ramallah: 24/7 cyber blackmail response, non-consensual image removal, hacked WhatsApp & Facebook recovery, student admissions abroad, scholarships, visa & flight bookings, software development, and Meta Omnichannel.',
   keywords: [
     'Atla Hub Tech', 'Ahmad Zayed', 'أتلا هاب تك', 'أحمد زايد',
-    'Cybersecurity Jerusalem', 'Software Development Palestine',
-    'Digital Marketing Palestine', 'Web Development Jerusalem',
-    'App Development', 'Digital Forensics', 'Training Palestine',
-    'IT Solutions Jerusalem', 'شركة برمجة القدس', 'أمن سيبراني فلسطين',
+    'Cybersecurity Jerusalem', 'Anti-Blackmail Palestine', 'Hacked WhatsApp Recovery',
+    'Hacked Facebook Recovery', 'Non-Consensual Photo Removal',
+    'مكافحة الابتزاز الإلكتروني فلسطين', 'حل مشاكل الابتزاز الإلكتروني', 'الاستفزاز الإلكتروني',
+    'نشر صور بدون موافقة', 'استرجاع واتساب مسروق', 'استرجاع فيسبوك مسروق',
+    'خدمات طلابية فلسطين', 'منح دراسية', 'قبولات جامعية خارج البلاد',
+    'خدمات الفيزا والتأشيرات', 'حجز طيران وسفر',
+    'Student Services Palestine', 'International Scholarships', 'University Admissions Abroad',
+    'Visa and Flight Booking Palestine', 'Software Development Palestine',
+    'AtlaHub Omnichannel', 'WhatsApp Business API', 'Digital Marketing Palestine',
+    'Digital Forensics', 'Training Palestine', 'شركة برمجة القدس', 'أمن سيبراني فلسطين',
   ],
   authors: [{ name: 'Ahmad Zayed', url: siteUrl }],
   creator: 'Ahmad Zayed — Atla Hub Tech',
@@ -46,6 +52,7 @@ export const metadata = {
     languages: {
       'en': `${siteUrl}/en`,
       'ar': `${siteUrl}/ar`,
+      'x-default': `${siteUrl}/en`,
     },
   },
   openGraph: {
@@ -87,17 +94,18 @@ export const metadata = {
 
 const jsonLd = {
   '@context': 'https://schema.org',
-  '@type': 'LocalBusiness',
+  '@type': ['Organization', 'LocalBusiness'],
   name: 'Atla Hub Tech',
-  alternateName: 'أتلا هاب تك',
+  alternateName: ['أتلا هاب تك', 'AtlaHub'],
   url: siteUrl,
   logo: `${siteUrl}/assets/images/AtlaHub_Tech_Logo.png`,
   image: `${siteUrl}/assets/images/AtlaHub_Tech_Logo.png`,
   description:
-    'Atla Hub Tech provides elite software development, cybersecurity, digital marketing, media production, and professional training services from Jerusalem, Palestine.',
+    'Atla Hub Tech (أتلا هاب تك) is a Jerusalem & Ramallah technology, 24/7 confidential cybersecurity & anti-blackmail/account recovery, Meta Tech Provider omnichannel software, and international student admissions, scholarships, visa & flight booking firm led by Ahmad Zayed.',
   founder: {
     '@type': 'Person',
     name: 'Ahmad Zayed',
+    alternateName: 'أحمد زايد',
     email: 'azayed@atlahub.tech',
     jobTitle: 'Founder & Lead Specialist',
   },
@@ -105,28 +113,100 @@ const jsonLd = {
     {
       '@type': 'ContactPoint',
       telephone: '+972522977790',
-      contactType: 'customer support',
-      availableLanguage: ['English', 'Arabic'],
+      contactType: 'emergency',
+      description: '24/7 confidential cybersecurity emergency, anti-blackmail, and stolen WhatsApp/Facebook recovery',
+      availableLanguage: ['Arabic', 'English'],
     },
     {
       '@type': 'ContactPoint',
       email: 'info@atlahub.tech',
       contactType: 'customer support',
+      availableLanguage: ['Arabic', 'English'],
     },
   ],
   address: {
     '@type': 'PostalAddress',
     addressLocality: 'Jerusalem',
+    addressRegion: 'Jerusalem & Ramallah',
     addressCountry: 'PS',
   },
+  areaServed: ['PS', 'JO', 'IL', 'AE', 'SA', 'Worldwide'],
   sameAs: ['https://github.com/AhMad-Zayed'],
-  serviceType: [
+  knowsAbout: [
+    'Electronic Blackmail Response (مكافحة الابتزاز الإلكتروني)',
+    'Non-Consensual Intimate Image Removal (حذف الصور غير الموافق عليها)',
+    'Hacked WhatsApp & Facebook Account Recovery (استرجاع واتساب وفيسبوك المسروق)',
+    'Digital Forensics & Incident Response',
+    'International University Admissions Abroad (القبولات الجامعية خارج البلاد)',
+    'International Scholarships & Student Services (الخدمات الطلابية والمنح الدراسية)',
+    'Visa Preparation & Flight Booking (خدمات الفيزا والسفر وحجز الطيران)',
+    'AtlaHub Omnichannel Platform (WhatsApp Business API & Meta Tech Provider)',
     'Software Development',
-    'Cybersecurity',
-    'Digital Marketing',
-    'Media Production',
-    'Professional Training',
+    'Digital Marketing & Media Production',
+    'Professional Technical Training',
   ],
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'Atla Hub Tech Services',
+    itemListElement: [
+      {
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Service',
+          name: 'Cybersecurity, Anti-Blackmail & Account Recovery (الأمن السيبراني ومكافحة الابتزاز الإلكتروني واسترجاع واتساب وفيسبوك)',
+          url: `${siteUrl}/ar/services/cybersecurity-forensics`,
+        },
+      },
+      {
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Service',
+          name: 'Student Services, Scholarships, University Admissions Abroad, Visa & Flight Booking (الخدمات الطلابية والمنح والقبولات الجامعية والفيزا وحجز الطيران)',
+          url: `${siteUrl}/ar/services/student-services-travel`,
+        },
+      },
+      {
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Service',
+          name: 'AtlaHub Omnichannel Platform (Meta Verified WhatsApp API & Unified Inbox)',
+          url: `${siteUrl}/en/services/omnichannel`,
+        },
+      },
+      {
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Service',
+          name: 'Software Development',
+          url: `${siteUrl}/en/services/software-development`,
+        },
+      },
+      {
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Service',
+          name: 'Digital Marketing & Creative',
+          url: `${siteUrl}/en/services/digital-marketing-creative`,
+        },
+      },
+      {
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Service',
+          name: 'Infrastructure & Business Email Hosting',
+          url: `${siteUrl}/en/services/infrastructure`,
+        },
+      },
+      {
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Service',
+          name: 'Professional Training & Workshops',
+          url: `${siteUrl}/en/services/training`,
+        },
+      },
+    ],
+  },
 };
 
 export default async function RootLayout({ children }) {
@@ -137,6 +217,7 @@ export default async function RootLayout({ children }) {
   return (
     <html lang={lang} dir={dir} suppressHydrationWarning>
       <head>
+        <link rel="alternate" type="text/markdown" href="/llms.txt" title="Atla Hub Tech AI Guide (llms.txt)" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

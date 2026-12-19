@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { Code, TrendingUp, ShieldAlert, Video } from 'lucide-react';
+import { Code, TrendingUp, ShieldAlert, Video, MessageSquare, Plane } from 'lucide-react';
 import { Server, GraduationCap, ArrowUpRight } from 'lucide-react';
 import { motion } from 'framer-motion';
 
@@ -13,6 +13,8 @@ const iconMap = {
   server: <Server className="w-8 h-8" />,
   academy: <GraduationCap className="w-8 h-8" />,
   training: <GraduationCap className="w-8 h-8" />,
+  'message-square': <MessageSquare className="w-8 h-8" />,
+  plane: <Plane className="w-8 h-8" />,
 };
 
 export default function Services({ data, lang = 'en' }) {
@@ -36,7 +38,7 @@ export default function Services({ data, lang = 'en' }) {
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 gap-8 md:grid-cols-2 xl:grid-cols-5">
+        <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
           {services.map((service, index) => {
             const isHighlighted = Boolean(service.featured);
             return (
@@ -44,12 +46,12 @@ export default function Services({ data, lang = 'en' }) {
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
+                transition={{ duration: 0.5, delay: index * 0.08 }}
                 key={service.id}
                 className={`
                   rounded-xl transition-all duration-300 group text-start
                   ${isHighlighted
-                    ? 'bg-gray-900 text-white shadow-2xl shadow-brand-blue/20 scale-105 border-2 border-brand-blue-light'
+                    ? 'bg-gray-900 text-white shadow-2xl shadow-brand-blue/20 border-2 border-brand-blue-light'
                     : 'bg-white hover:bg-gray-50 hover:shadow-xl border border-gray-200 hover:border-brand-blue/30'
                   }
                 `}
@@ -103,6 +105,16 @@ export default function Services({ data, lang = 'en' }) {
               </motion.div>
             );
           })}
+        </div>
+
+        <div className="mt-12 text-center">
+          <Link
+            href={`/${lang}/services`}
+            className="inline-flex items-center gap-2 rounded-full border border-brand-blue/30 bg-brand-blue/5 px-6 py-3 font-cairo text-sm font-bold text-brand-blue transition hover:bg-brand-blue hover:text-white"
+          >
+            <span>{lang === 'ar' ? 'استعراض دليل جميع الخدمات بالتفصيل' : 'Explore Complete Services Directory'}</span>
+            <ArrowUpRight className="h-4 w-4" />
+          </Link>
         </div>
       </div>
     </section>

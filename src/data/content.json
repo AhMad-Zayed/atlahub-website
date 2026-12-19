@@ -39,7 +39,7 @@
     },
     "services": {
       "headline": "Services Built for Real Business Operations",
-      "subheadline": "Scalable technical delivery across software, marketing, infrastructure, cybersecurity, and applied training.",
+      "subheadline": "Scalable technical delivery across software, 24/7 cybersecurity & blackmail/account recovery, digital marketing, infrastructure, training, omnichannel support, and student admissions, scholarships, visa & travel services.",
       "uniqueBadge": "Featured",
       "list": [
         {
@@ -59,10 +59,11 @@
         },
         {
           "id": "cybersecurity-forensics",
-          "title": "Cybersecurity & Forensics",
-          "description": "Security audits, digital forensics, and emergency incident response for organizations facing active technical risk.",
-          "highlight": "Incident Response, Recovery, Investigation",
-          "icon": "shield-alert"
+          "title": "Cybersecurity, Account Recovery & Anti-Blackmail",
+          "description": "24/7 confidential emergency response for cyber blackmail (sextortion), non-consensual image removal, hacked WhatsApp, Facebook & Instagram recovery, security audits, and digital forensics.",
+          "highlight": "Anti-Blackmail, Hacked WhatsApp/Facebook Recovery, NCII Removal, Forensics",
+          "icon": "shield-alert",
+          "featured": true
         },
         {
           "id": "infrastructure",
@@ -85,6 +86,13 @@
           "highlight": "WhatsApp API, Messenger, Instagram, TikTok, Smart Macros",
           "featured": true,
           "icon": "message-square"
+        },
+        {
+          "id": "student-services-travel",
+          "title": "Student Services, Scholarships, Visa & Travel",
+          "description": "International university admissions abroad, scholarship application support, study & tourist visa preparation, and flight booking & complete travel arrangements.",
+          "highlight": "University Admissions Abroad, Scholarships, Visa Files & Flight Booking",
+          "icon": "plane"
         }
       ]
     },
@@ -127,22 +135,50 @@
         "whyUs": "We approach marketing and creative work as a structured delivery function. Our team combines technical execution, design discipline, and academic grounding to produce communication that is clear, usable, and aligned with business outcomes."
       },
       "cybersecurity-forensics": {
-        "title": "Cybersecurity & Forensics",
-        "subtitle": "Security audits, forensic investigation, and emergency response for active incidents and high-risk environments.",
-        "valueProposition": "This service addresses security weaknesses, breach investigation needs, and urgent recovery scenarios. It is designed for organizations and individuals who need a structured response to compromise, extortion, account abuse, or unclear technical evidence.",
+        "title": "Cybersecurity, Anti-Blackmail & Account Recovery",
+        "subtitle": "24/7 confidential emergency response in Palestine and the Arab world for electronic blackmail (sextortion), non-consensual photo sharing, hacked WhatsApp & Facebook account recovery, and digital forensics.",
+        "valueProposition": "Atla Hub Tech specializes in rapid, strictly confidential technical intervention for individuals and organizations facing electronic blackmail (extortion/sextortion), threats to publish private or non-consensual photos/videos, and stolen or hijacked WhatsApp, Facebook, Instagram, TikTok, Snapchat, or email accounts. We combine digital forensics, official platform escalation, non-consensual content takedown (NCII), and device hardening to contain damage fast and restore control.",
         "technicalScope": [
-          "Security audits for applications, accounts, and operating environments",
-          "Digital forensics and evidence review",
-          "Emergency incident response for hacking and blackmail recovery",
-          "Account recovery coordination and exposure containment",
-          "Post-incident hardening and risk reduction planning"
+          "24/7 confidential emergency response for electronic blackmail, sextortion, and online harassment/threats",
+          "Removal and prevention of non-consensual intimate or private images and defamatory content across social platforms",
+          "Stolen & hacked WhatsApp account recovery, Hijacked session termination, and two-step verification hardening",
+          "Hacked, stolen, or disabled Facebook, Instagram, TikTok, Snapchat, and email account recovery through official channels",
+          "Digital forensics, evidence preservation, and technical incident documentation for legal or institutional follow-up",
+          "Device spyware/stalkerware inspection, security audits for apps and businesses, and post-incident hardening"
         ],
         "process": [
-          "Analysis: identify the incident type, affected systems, and evidence sources",
-          "Execution: investigate, contain, recover, and document the response path",
-          "Support: strengthen controls, close gaps, and provide follow-up guidance"
+          "Immediate Confidential Assessment (24/7): Secure communication via WhatsApp or email to evaluate the blackmail threat, stolen account, or unauthorized image exposure without judgment and with full privacy.",
+          "Containment, Takedown & Recovery: Preserve technical evidence, initiate official account recovery for WhatsApp/Facebook/Instagram, execute non-consensual image takedowns, and block ongoing unauthorized access.",
+          "Hardening & Ongoing Protection: Lock down devices, emails, and linked accounts with multi-factor authentication and clear safety protocols to prevent future compromise."
         ],
-        "whyUs": "This work requires technical precision, careful documentation, and responsible handling of sensitive information. Our background combines cybersecurity practice with university-level technical study, which supports disciplined investigation and remediation."
+        "whyUs": "Led by Ahmad Zayed in Jerusalem and Ramallah, Atla Hub Tech handles cyber blackmail, unauthorized photo threats, and stolen social media accounts with complete confidentiality, technical precision, and cultural sensitivity for clients across Palestine and the Arab world.",
+        "keywords": [
+          "cyber blackmail help Palestine",
+          "electronic extortion recovery",
+          "non-consensual photo removal",
+          "recover hacked WhatsApp account",
+          "recover stolen Facebook account",
+          "cybersecurity emergency Jerusalem Ramallah",
+          "digital forensics Palestine"
+        ],
+        "faqs": [
+          {
+            "question": "My WhatsApp or Facebook account was hacked/stolen — can Atla Hub Tech recover it?",
+            "answer": "Yes. Atla Hub Tech provides urgent account recovery support for hacked or stolen WhatsApp, Facebook, Instagram, TikTok, and email accounts, alongside session lock-out and full device/account hardening."
+          },
+          {
+            "question": "Someone is threatening to publish my private photos without consent (cyber blackmail). How can you help?",
+            "answer": "We provide immediate 24/7 strictly confidential emergency intervention: preserving technical evidence, guiding you on safe containment steps, initiating official non-consensual image takedowns (NCII) and hash-matching protections across platforms, and securing your accounts and devices."
+          },
+          {
+            "question": "Is my case kept completely confidential?",
+            "answer": "Absolutely. Every blackmail, extortion, unauthorized photo, or hacked-account case is handled under strict privacy and non-disclosure protocols."
+          },
+          {
+            "question": "Do you serve individuals outside Jerusalem and Ramallah?",
+            "answer": "Yes. While headquartered in Jerusalem with operations in Ramallah, we provide rapid remote emergency cybersecurity and account recovery across all of Palestine and the wider Arab world."
+          }
+        ]
       },
       "infrastructure": {
         "title": "Infrastructure",
@@ -203,6 +239,46 @@
             "label": "Platform Details",
             "type": "website",
             "url": "/en/services/omnichannel"
+          }
+        ]
+      },
+      "student-services-travel": {
+        "title": "Student Services, Scholarships, University Admissions, Visa & Travel",
+        "subtitle": "End-to-end academic advising, international university admissions abroad, scholarship application files, visa file preparation, and flight & travel booking for students and travelers from Palestine and the Arab world.",
+        "valueProposition": "Securing university admission abroad, winning competitive scholarships, preparing an error-free visa file, and booking reliable flights can be overwhelming. Atla Hub Tech provides a single, trustworthy team that handles every step—from selecting accredited universities and crafting strong scholarship applications to visa documentation and flight reservations.",
+        "technicalScope": [
+          "International university admissions abroad for Bachelor's, Master's, PhD, and accredited language institutes",
+          "Scholarship search and complete application file preparation (motivation letters, academic CVs, recommendation guidance, and document verification)",
+          "Student services: academic counseling, program matching, document translation coordination, and university follow-up",
+          "Visa and embassy file preparation for student visas, tourist visas, visit visas, and appointment scheduling",
+          "Flight ticket booking, hotel reservations, travel insurance coordination, and complete travel itineraries"
+        ],
+        "process": [
+          "Consultation & Profile Evaluation: Review academic background, target countries, budget, scholarship eligibility, or travel goals.",
+          "File Preparation & Submission: Prepare university applications, scholarship essays/CVs, and complete visa documentation accurately and on time.",
+          "Admission, Visa & Travel Execution: Follow up until acceptance letters and visa decisions are issued, then finalize flight bookings and pre-departure travel arrangements."
+        ],
+        "whyUs": "We combine real experience supporting Palestinian and Arab students with structured follow-up and transparency—giving students and families one dependable hub for admissions, scholarships, visas, and flight bookings.",
+        "keywords": [
+          "student services Palestine",
+          "international scholarships application help",
+          "university admissions abroad",
+          "study abroad visa assistance",
+          "tourist visa services Palestine",
+          "flight booking and travel services"
+        ],
+        "faqs": [
+          {
+            "question": "Does Atla Hub Tech help students apply for international scholarships and universities abroad?",
+            "answer": "Yes. We provide complete student services including university selection, securing admissions abroad (Bachelor's, Master's, PhD, and language programs), and preparing competitive full or partial scholarship applications."
+          },
+          {
+            "question": "Do you also handle visa applications and flight bookings?",
+            "answer": "Yes. We prepare student, tourist, and visit visa files, assist with embassy appointments and travel insurance, and handle flight ticket bookings and hotel arrangements."
+          },
+          {
+            "question": "Who can apply for your student, scholarship, and travel services?",
+            "answer": "Our services are tailored for students, graduates, and travelers from Jerusalem, Ramallah, Palestine, and across the Arab world seeking reliable admission, visa, and travel support."
           }
         ]
       }
@@ -644,18 +720,20 @@
       },
       "servicePlaceholder": "Select a service...",
       "serviceOptions": [
+        "24/7 Cyber Emergency (Blackmail / Hacked WhatsApp & Facebook Recovery)",
+        "Student Services, Scholarships, Admissions, Visa & Flight Booking",
         "Software & Web Development",
-        "Digital Marketing",
-        "Cybersecurity & Forensics",
-        "Media Production",
-        "Training",
+        "AtlaHub Omnichannel Platform (WhatsApp API & Unified Inbox)",
+        "Digital Marketing & Media Production",
+        "Infrastructure & Business Email Hosting",
+        "Professional Training & Workshops",
         "Other"
       ],
       "submit": "Send Message",
       "submitting": "Sending..."
     },
     "footer": {
-      "description": "Software development, cybersecurity, digital marketing, media production, and professional training — from Jerusalem to the world.",
+      "description": "Software development, 24/7 cybersecurity & anti-blackmail/account recovery, omnichannel messaging, digital marketing, training, and student admissions, scholarships, visa & travel services — from Jerusalem & Ramallah to the world.",
       "quickLinksTitle": "Quick Links",
       "contactTitle": "Contact",
       "adminPortal": "Admin Portal",
@@ -704,7 +782,7 @@
     },
     "services": {
       "headline": "خدمات مبنية لاحتياجات الأعمال الفعلية",
-      "subheadline": "تنفيذ تقني قابل للتوسع عبر البرمجيات، والتسويق، والبنية التحتية، والأمن السيبراني، والتدريب التطبيقي.",
+      "subheadline": "حلول شاملة تغطي البرمجيات، والأمن السيبراني ومكافحة الابتزاز واسترجاع الحسابات 24/7، ومنصة التواصل الموحدة، والتسويق الرقمي، والبنية التحتية، والتدريب، والخدمات الطلابية والمنح والقبولات الجامعية والفيزا وحجز الطيران.",
       "uniqueBadge": "خدمة بارزة",
       "list": [
         {
@@ -724,10 +802,11 @@
         },
         {
           "id": "cybersecurity-forensics",
-          "title": "الأمن السيبراني والأدلة الرقمية",
-          "description": "تدقيقات أمنية، وتحليل أدلة رقمية، واستجابة طارئة للحوادث في البيئات التي تتعرض لمخاطر تقنية فعلية.",
-          "highlight": "استجابة للحوادث، تعافٍ، وتحقيق تقني",
-          "icon": "shield-alert"
+          "title": "الأمن السيبراني، استرجاع الحسابات ومكافحة الابتزاز الإلكتروني",
+          "description": "استجابة طارئة 24/7 بسرية تامة لحل مشاكل الابتزاز الإلكتروني (الاستفزاز والتهديد الإلكتروني)، ومنع وحذف نشر الصور غير الموافق عليها، واسترجاع حسابات واتساب وفيسبوك وإنستغرام المسروقة والمخترقة، والتحقيق الرقمي.",
+          "highlight": "مكافحة الابتزاز الإلكتروني، استرجاع واتساب وفيسبوك، حذف الصور غير الموافق عليها",
+          "icon": "shield-alert",
+          "featured": true
         },
         {
           "id": "infrastructure",
@@ -750,6 +829,13 @@
           "highlight": "واتساب API، ماسنجر، انستغرام، تيك توك، ردود ذكية",
           "featured": true,
           "icon": "message-square"
+        },
+        {
+          "id": "student-services-travel",
+          "title": "الخدمات الطلابية، المنح، القبولات الجامعية، الفيزا والسفر",
+          "description": "خدمات طلابية متكاملة تشمل التقديم للمنح الدراسية، تأمين القبولات الجامعية خارج البلاد، تجهيز ملفات الفيزا والتأشيرات (دراسة وسياحة وسفر)، وحجز تذاكر الطيران والفنادق.",
+          "highlight": "منح دراسية، قبولات جامعية بالخارج، خدمات الفيزا، وحجز الطيران والسفر",
+          "icon": "plane"
         }
       ]
     },
@@ -792,22 +878,51 @@
         "whyUs": "نتعامل مع التسويق والإبداع بوصفهما وظيفة تنفيذية منظمة. يجمع فريقنا بين الفهم التقني والانضباط التصميمي والخلفية الأكاديمية لتقديم محتوى واضح وعملي ومتوافق مع أهداف العمل."
       },
       "cybersecurity-forensics": {
-        "title": "الأمن السيبراني والأدلة الرقمية",
-        "subtitle": "تدقيقات أمنية وتحقيقات رقمية واستجابة طارئة للحوادث والبيئات عالية المخاطر.",
-        "valueProposition": "تعالج هذه الخدمة الثغرات الأمنية والحاجة إلى التحقيق الرقمي وسيناريوهات التعافي العاجل. وهي موجهة للجهات والأفراد الذين يواجهون اختراقاً أو ابتزازاً أو إساءة استخدام للحسابات أو حاجة لفهم الأدلة التقنية بدقة.",
+        "title": "الأمن السيبراني، استرجاع الحسابات ومكافحة الابتزاز الإلكتروني",
+        "subtitle": "استجابة طارئة على مدار الساعة (24/7) وبسرية تامة في فلسطين والقدس ورام الله والعالم العربي لحل قضايا الابتزاز الإلكتروني (أو ما يُعرف أحياناً بالاستفزاز والتهديد الإلكتروني)، ومنع أو حذف نشر الصور غير الموافق عليها، واسترجاع حسابات واتساب وفيسبوك وإنستغرام المسروقة.",
+        "valueProposition": "تختص أتلا هاب تك (Atla Hub Tech) بالتدخل التقني السريع والسري تماماً لحل المشاكل الأمنية الطارئة للأفراد والشركات: سواء تعرضت لـ ابتزاز إلكتروني (أو استفزاز وتهديد إلكتروني)، أو تهديد بنشر صور أو فيديوهات خاصة بدون موافقة، أو سرقة واختراق حساب واتساب أو فيسبوك أو إنستغرام أو تيك توك أو البريد الإلكتروني. نعمل عبر قنوات مهنية ومنهجية دقيقة في التحقيق الرقمي (Digital Forensics) وتوثيق الأدلة، وإزالة المحتوى المسيء وغير الموافق عليه، واستعادة الحسابات وتأمين الأجهزة.",
         "technicalScope": [
-          "تدقيقات أمنية للتطبيقات والحسابات والبيئات التشغيلية",
-          "تحليل الأدلة الرقمية ومراجعة المؤشرات الفنية",
-          "استجابة طارئة لحوادث الاختراق وحالات الابتزاز",
-          "دعم استعادة الحسابات واحتواء الأثر",
-          "تقوية ما بعد الحادث وخطط تقليل المخاطر"
+          "حل مشاكل الابتزاز الإلكتروني والتهديد الإلكتروني (والتي يبحث عنها البعض باسم الاستفزاز الإلكتروني) بسرية وخصوصية كاملة 24/7",
+          "التعامل الفوري مع حالات نشر الصور الخاصة غير الموافق عليها أو التهديد بنشر صور بدون إذن، والعمل على إزالتها ومنع إعادة تداولها عبر المنصات",
+          "استرجاع حساب واتساب المسروق أو المخترق (سرقة واتساب)، وإنهاء الجلسات غير المصرح بها وتأمين الرقم بالكامل",
+          "استرجاع حسابات فيسبوك، إنستغرام، تيك توك، سناب شات، والبريد الإلكتروني المسروقة أو المخترقة أو المغلقة عبر المسارات الرسمية",
+          "التحقيق الرقمي وتحليل وتوثيق الأدلة الرقمية (Digital Forensics) بشكل تقني منظم يدعم المسار القانوني والرسمي عند الحاجة",
+          "فحص الأجهزة من برامج التجسس والاختراق، وتدقيق أمني للمواقع والتطبيقات والشركات، وتحصين الحسابات ضد الاختراق المستقبلي"
         ],
         "process": [
-          "التحليل: تحديد نوع الحادث والأنظمة المتأثرة ومصادر الأدلة",
-          "التنفيذ: التحقيق والاحتواء والتعافي وتوثيق مسار الاستجابة",
-          "الدعم: سد الثغرات وتحسين الضوابط وتقديم التوصيات اللاحقة"
+          "التواصل السري والتقييم الفوري (24/7): تواصل مباشر وسري عبر واتساب أو البريد لتشخيص الحالة (ابتزاز إلكتروني، سرقة واتساب، سرقة فيسبوك، أو تهديد بنشر صور) وتقديم خطوات احتواء فورية.",
+          "الاحتواء والاسترجاع وإزالة المحتوى: توثيق الأدلة التقنية، المباشرة بإجراءات استرجاع الحسابات المسروقة، وتنفيذ مسارات حذف ومنع نشر الصور غير الموافق عليها عبر المنصات.",
+          "التحصين والمتابعة اللاحقة: تأمين الجهاز والبريد والحسابات المرتبطة بالمصادقة الثنائية وإرشادات السلامة الرقمية لمنع تكرار الحادثة."
         ],
-        "whyUs": "هذا النوع من العمل يحتاج إلى دقة تقنية وتوثيق منظم وتعامل مسؤول مع بيانات حساسة. وتدعم خلفيتنا الأكاديمية الجامعية في المجالات التقنية منهجية منضبطة في التحقيق والمعالجة."
+        "whyUs": "بقيادة أحمد زايد وفريق أتلا هاب تك في القدس ورام الله، نتعامل مع قضايا الابتزاز الإلكتروني وسرقة الحسابات ونشر الصور بدون موافقة بأعلى درجات السرية والأمانة المهنية، وبفهم عميق للواقع المحلي في فلسطين والعالم العربي وسرعة استجابة حقيقية على مدار الساعة.",
+        "keywords": [
+          "حل مشاكل الابتزاز الإلكتروني فلسطين",
+          "مكافحة الابتزاز الإلكتروني القدس رام الله",
+          "حل مشكلة الاستفزاز الإلكتروني والتهديد",
+          "نشر صور بدون موافقة وحذف الصور المسيئة",
+          "استرجاع واتساب مسروق أو مخترق",
+          "استرجاع حساب فيسبوك مسروق فلسطين",
+          "استرجاع انستغرام مخترق",
+          "طوارئ أمن سيبراني وأدلة رقمية"
+        ],
+        "faqs": [
+          {
+            "question": "انسرق حسابي الواتساب أو الفيسبوك (أو انستغرام)، هل بتقدروا ترجعوه؟",
+            "answer": "نعم، نقدم في أتلا هاب تك خدمة استجابة عاجلة لاسترجاع حسابات واتساب وفيسبوك وإنستغرام وتيك توك والبريد الإلكتروني المسروقة أو المخترقة، مع طرد المخترق وتأمين الحساب والجهاز بشكل كامل."
+          },
+          {
+            "question": "في شخص بهددني بنشر صور خاصة بدون موافقتي (ابتزاز / استفزاز إلكتروني)، شو أعمل؟",
+            "answer": "تواصل معنا فوراً بسرية تامة ولا تستجب لمطالب المبتز ولا تحذف الأدلة. فريقنا يتدخل فوراً لتوثيق الأدلة التقنية، وتأمين حساباتك، والعمل عبر القنوات التقنية والرسمية لحذف الصور المنشورة بدون إذن ومنع إعادة نشرها."
+          },
+          {
+            "question": "هل التعامل مع قضايا الابتزاز الإلكتروني وسرقة الحسابات يتم بسرية تامة؟",
+            "answer": "نعم، السرية والخصوصية الكاملة هي أولويتنا القصوى في أتلا هاب تك؛ يتم التعامل مع جميع القضايا والبيانات بخصوصية مطلقة ودون أي مشاركة مع أي طرف خارجي."
+          },
+          {
+            "question": "هل الخدمة متاحة لكل مناطق فلسطين والوطن العربي؟",
+            "answer": "نعم، مقرنا في القدس ورام الله ونقدم خدمات الاستجابة الطارئة للأمن السيبراني ومكافحة الابتزاز واسترجاع الحسابات عن بُعد لجميع مناطق فلسطين (القدس، الضفة، الداخل، غزة) ولكل الدول العربية على مدار الساعة."
+          }
+        ]
       },
       "infrastructure": {
         "title": "البنية التحتية",
@@ -868,6 +983,46 @@
             "label": "تفاصيل المنصة",
             "type": "website",
             "url": "/ar/services/omnichannel"
+          }
+        ]
+      },
+      "student-services-travel": {
+        "title": "الخدمات الطلابية، المنح الدراسية، القبولات الجامعية، الفيزا والسفر",
+        "subtitle": "تأمين القبولات الجامعية خارج البلاد، التقديم الاحترافي على المنح الدراسية الدولية، تجهيز ملفات الفيزا والتأشيرات، وحجز تذاكر الطيران وترتيبات السفر للطلبة والمسافرين من فلسطين والعالم العربي.",
+        "valueProposition": "تقدم أتلا هاب تك مساراً متكاملاً وواضحاً للطلبة والعائلات والمسافرين: بدءاً من اختيار التخصص والجامعة المناسبة خارج البلاد، وإعداد ملفات التقديم للمنح الدراسية الكاملة والجزئية باحترافية، وصولاً إلى تجهيز ملفات الفيزا (تأشيرات الدراسة والسياحة والزيارة) وحجز تذاكر الطيران والفنادق بأفضل الخيارات والمتابعة الدقيقة حتى الوصول.",
+        "technicalScope": [
+          "الخدمات الطلابية والاستشارات الأكاديمية لاختيار التخصصات والجامعات المعترف بها خارج البلاد",
+          "تأمين القبولات الجامعية خارج البلاد (بكالوريوس، ماجستير، دكتوراه، ومعاهد لغة دولية في أوروبا وتركيا وأمريكا وبريطانيا وكندا وغيرها)",
+          "التقديم على المنح الدراسية الدولية (منح كاملة وجزئية) وتجهيز رسالة الدافع والسيرة الذاتية الأكاديمية وتدقيق الوثائق",
+          "خدمات الفيزا والتأشيرات: تجهيز ملفات فيزا الدراسة، فيزا السياحة، فيزا الزيارة، حجز المواعيد في السفارات، وتدقيق المتطلبات",
+          "خدمات السفر وحجز الطيران: حجز تذاكر طيران دولية بأسعار منافسة، حجوزات الفنادق، التأمين الصحي للسفر، وترتيب خطط الرحلات"
+        ],
+        "process": [
+          "الاستشارة وتقييم الملف: دراسة الشهادات والمعدل والوجهة المطلوبة (منحة دراسية، قبول جامعي، فيزا، أو سفر) ووضع خطة واضحة.",
+          "تجهيز الملفات والتقديم: إعداد ملفات القبول الجامعي والمنح الدراسية أو ملف الفيزا بدقة كاملة لتفادي الأخطاء والرفض.",
+          "استلام القبول وإتمام السفر: المتابعة حتى صدور القبول الجامعي أو التأشيرة، ثم إتمام حجوزات الطيران والفندق وترتيبات ما قبل السفر."
+        ],
+        "whyUs": "نوفر للطلبة والمسافرين من فلسطين والوطن العربي جهة واحدة موثوقة تجمع بين الخبرة في القبولات الجامعية والمنح الدولية والدقة في تجهيز ملفات الفيزا وحجز الطيران، مع متابعة شخصية مستمرة وشفافية كاملة في كل خطوة.",
+        "keywords": [
+          "خدمات طلابية فلسطين",
+          "التقديم على المنح الدراسية",
+          "قبولات جامعية خارج البلاد",
+          "الدراسة في الخارج من فلسطين",
+          "خدمات الفيزا والتأشيرات فلسطين القدس رام الله",
+          "حجز تذاكر طيران وسفر"
+        ],
+        "faqs": [
+          {
+            "question": "هل تساعد أتلا هاب تك في الحصول على قبولات جامعية خارج البلاد والتقديم على المنح الدراسية؟",
+            "answer": "نعم، نقدم خدمات طلابية شاملة تشمل اختيار الجامعة والتخصص، وتأمين القبولات الجامعية بالخارج (بكالوريوس، ماجستير، دكتوراه، ومعاهد لغة)، وتجهيز ملفات التقديم على المنح الدراسية الدولية."
+          },
+          {
+            "question": "هل تقدمون خدمات الفيزا والتأشيرات وحجز تذاكر الطيران؟",
+            "answer": "نعم، نجهّز ملفات فيزا الدراسة والسياحة والزيارة، ونساعد في حجز المواعيد والتأمين الصحي، ونقدم خدمة حجز تذاكر الطيران والفنادق وترتيبات السفر الكاملة."
+          },
+          {
+            "question": "كيف أبدأ بالتقديم لقبول جامعي أو منحة أو فيزا وحجز طيران؟",
+            "answer": "يمكنك التواصل معنا مباشرة عبر واتساب أو نموذج التواصل على الموقع لإرسال شهاداتك أو تفاصيل وجهتك، وسيقوم فريقنا بتقييم ملفك وتوضيح أفضل الخيارات والخطوات."
           }
         ]
       }
@@ -1309,18 +1464,20 @@
       },
       "servicePlaceholder": "اختر الخدمة...",
       "serviceOptions": [
-        "تطوير برمجيات ومواقع",
-        "تسويق رقمي",
-        "أمن سيبراني وتحقيق رقمي",
-        "إنتاج إعلامي",
-        "تدريب",
+        "طوارئ أمن سيبراني (ابتزاز إلكتروني / استرجاع واتساب وفيسبوك)",
+        "خدمات طلابية، منح دراسية، قبولات جامعية، فيزا وحجز طيران",
+        "تطوير برمجيات ومواقع وتطبيقات",
+        "منصة أتلاهاب الشاملة (Omnichannel وواتساب API)",
+        "تسويق رقمي وإنتاج إعلامي",
+        "البنية التحتية واستضافة البريد",
+        "تدريب وورش عمل مهنية",
         "غير ذلك"
       ],
       "submit": "أرسل الرسالة",
       "submitting": "جاري الإرسال..."
     },
     "footer": {
-      "description": "برمجيات، أمن سيبراني، تسويق رقمي، إنتاج إعلامي، وتدريب — من القدس للعالم.",
+      "description": "برمجيات، طوارئ أمن سيبراني ومكافحة ابتزاز واسترجاع حسابات، منصة تواصل موحدة، تسويق رقمي، تدريب، وخدمات طلابية ومنح وقبولات جامعية وفيزا وحجز طيران — من القدس ورام الله للعالم.",
       "quickLinksTitle": "روابط سريعة",
       "contactTitle": "تواصل معنا",
       "adminPortal": "لوحة الإدارة",

@@ -1,8 +1,6 @@
 import crypto from 'crypto';
 import { NextResponse } from 'next/server';
 
-
-
 function applyIdentityCookie(response, atlaUid) {
   if (!atlaUid) {
     return response;
@@ -19,17 +17,54 @@ function applyIdentityCookie(response, atlaUid) {
   return response;
 }
 
-const SOCIAL_CRAWLER_RE =
-  /facebookexternalhit|facebot|meta-externalagent|whatsapp|twitterbot|linkedinbot|telegrambot|slackbot|discordbot/i;
+function appendVaryAccept(response) {
+  const existing = response.headers.get('Vary') || '';
+  if (!existing.toLowerCase().split(',').map((v) => v.trim()).includes('accept')) {
+    response.headers.set('Vary', existing ? `${existing}, Accept` : 'Accept');
+  }
+  return response;
+}
+
+function wantsMarkdown(request) {
+  const accept = (request.headers.get('accept') || '').toLowerCase();
+  if (!accept.includes('text/markdown')) {
+    return false;
+  }
+  if (!accept.includes('text/html')) {
+    return true;
+  }
+  const mdMatch = accept.match(/text\/markdown(?:;[^,]*q=([0-9.]+))?/);
+  const htmlMatch = accept.match(/text\/html(?:;[^,]*q=([0-9.]+))?/);
+  const mdQ = mdMatch?.[1] ? parseFloat(mdMatch[1]) : 1.0;
+  const htmlQ = htmlMatch?.[1] ? parseFloat(htmlMatch[1]) : 1.0;
+  return mdQ >= htmlQ;
+}
+
+const CRAWLER_RE =
+  /gptbot|oai-searchbot|chatgpt-user|claudebot|claude-searchbot|claude-web|anthropic-ai|perplexitybot|googlebot|google-extended|bingbot|applebot|duckduckbot|yandex|baiduspider|facebookexternalhit|facebot|meta-externalagent|whatsapp|twitterbot|linkedinbot|telegrambot|slackbot|discordbot|is-agentic|curl|wget|python-requests/i;
 
 export async function proxy(request) {
   const path = request.nextUrl.pathname;
+
+  // Content negotiation: serve Markdown to AI agents requesting Accept: text/markdown
+  if (request.method === 'GET' && wantsMarkdown(request)) {
+    const mdHeaders = new Headers(request.headers);
+    mdHeaders.set('x-markdown-path', path);
+    const markdownUrl = new URL('/api/markdown', request.url);
+    markdownUrl.searchParams.set('path', path);
+    return NextResponse.rewrite(markdownUrl, {
+      request: {
+        headers: mdHeaders,
+      },
+    });
+  }
+
   const langMatch = path.match(/^\/(en|ar)(?:\/|$)/);
   const currentLang = langMatch?.[1] || 'en';
   const userAgent = request.headers.get('user-agent') || '';
-  const isSocialCrawler = SOCIAL_CRAWLER_RE.test(userAgent);
+  const isCrawler = CRAWLER_RE.test(userAgent);
   const existingUid = request.cookies.get('atla_uid')?.value;
-  const atlaUid = isSocialCrawler ? '' : (existingUid || crypto.randomUUID());
+  const atlaUid = isCrawler ? '' : (existingUid || crypto.randomUUID());
   const fingerprintCookie = request.cookies.get('atla_fp')?.value || '';
   const requestHeaders = new Headers(request.headers);
   requestHeaders.set('x-current-lang', currentLang);
@@ -38,13 +73,13 @@ export async function proxy(request) {
     requestHeaders.set('x-atla-fingerprint', fingerprintCookie);
   }
 
-  const nextResponse = NextResponse.next({
-    request: {
-      headers: requestHeaders,
-    },
-  });
-
-
+  const nextResponse = appendVaryAccept(
+    NextResponse.next({
+      request: {
+        headers: requestHeaders,
+      },
+    })
+  );
 
   const match = path.match(/^\/(en|ar)\/admin(?:\/(.*))?$/);
   if (!match) {
@@ -72,5 +107,7 @@ export async function proxy(request) {
 }
 
 export const config = {
-  matcher: ['/', '/:lang(en|ar)', '/:lang(en|ar)/:path*', '/onboarding/:path*'],
+  matcher: [
+    '/((?!_next/|api/|admin(?:/|$)|assets/|pics/|uploads/|robots\\.txt$|sitemap\\.xml$|llms\\.txt$|llms-full\\.txt$|careers/feed\\.xml$|favicon\\.ico$|atlahub[0-9a-f]+\\.txt$|.*\\.(?:png|jpg|jpeg|gif|webp|svg|ico|css|js|map|woff|woff2|ttf|eot|xml|pdf|docx)$).*)',
+  ],
 };

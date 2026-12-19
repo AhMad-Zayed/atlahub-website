@@ -17,10 +17,11 @@ export default function Navbar({ lang = 'en', navData, brandData, hasActiveCaree
   }, []);
 
   const navLinks = [
-    { href: `/${lang}#services`, label: navData?.services },
+    { href: `/${lang}/services`, label: navData?.services },
     { href: `/${lang}/portfolio`, label: navData?.portfolio },
     { href: `/${lang}/careers`, label: navData?.careers || (lang === 'ar' ? 'الوظائف' : 'Careers'), badge: hasActiveCareers },
-    { href: `/${lang}#about`, label: navData?.about },
+    { href: `/${lang}/about`, label: navData?.about },
+    { href: `/${lang}/contact`, label: navData?.contact || (lang === 'ar' ? 'تواصل معنا' : 'Contact') },
   ];
 
   const toggleLang = () => {

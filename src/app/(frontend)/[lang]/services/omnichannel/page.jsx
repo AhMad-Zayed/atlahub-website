@@ -4,12 +4,36 @@ import Link from 'next/link';
 export async function generateMetadata({ params }) {
   const { lang } = await params;
   const isAr = lang === 'ar';
-  
+  const siteUrl = 'https://www.atlahub.tech';
+
   return {
     title: isAr ? 'منصة أتلاهاب الشاملة | Omnichannel' : 'AtlaHub Omnichannel Platform',
     description: isAr 
-      ? 'قدم دعماً استثنائياً لعملائك من مساحة عمل واحدة متكاملة. توقف عن التنقل بين التبويبات واجمع كل القنوات في مكان واحد.' 
-      : 'Deliver Exceptional Customer Support from One Unified Workspace. Connect WhatsApp, Instagram, Messenger, and Email into a single collaborative inbox.',
+      ? 'قدم دعماً استثنائياً لعملائك من مساحة عمل واحدة متكاملة. مزود تقنيات معتمد من ميتا لربط واتساب API وانستغرام وماسنجر وتيك توك والبريد الإلكتروني.' 
+      : 'Deliver Exceptional Customer Support from One Unified Workspace. Verified Meta Tech Provider connecting WhatsApp Business API, Instagram, Messenger, TikTok, and Email into a single collaborative inbox.',
+    alternates: {
+      canonical: `${siteUrl}/${lang}/services/omnichannel`,
+      languages: {
+        en: `${siteUrl}/en/services/omnichannel`,
+        ar: `${siteUrl}/ar/services/omnichannel`,
+      },
+    },
+    openGraph: {
+      type: 'website',
+      url: `${siteUrl}/${lang}/services/omnichannel`,
+      title: isAr ? 'منصة أتلاهاب الشاملة | Omnichannel' : 'AtlaHub Omnichannel Platform',
+      description: isAr
+        ? 'صندوق وارد موحد يربط واتساب API وانستغرام وماسنجر وتيك توك مع أتمتة وذكاء اصطناعي.'
+        : 'Unified team inbox connecting WhatsApp API, Instagram, Messenger, TikTok, and Email with AI and automation.',
+      images: [
+        {
+          url: `${siteUrl}/assets/images/AtlaHub_Tech_Logo.png`,
+          width: 1200,
+          height: 630,
+          alt: 'AtlaHub Omnichannel Platform',
+        },
+      ],
+    },
   };
 }
 

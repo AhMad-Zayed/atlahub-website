@@ -4,9 +4,53 @@ import content from '@/data/content.json';
 import { ArrowUpRight } from 'lucide-react';
 import { getPortfolioCategoriesForService } from '@/components/Portfolio/portfolioSectors';
 import { getMergedPortfolio } from '@/lib/portfolio-content';
+import { SITE_URL, SUPPORTED_LANGS } from '@/lib/ai-knowledge';
+
+export async function generateMetadata({ params }) {
+  const { lang, id } = await params;
+  const locale = SUPPORTED_LANGS.has(lang) ? lang : 'en';
+  const pageContent = content[locale] || content.en;
+  const serviceOverview = pageContent.services?.list?.find((item) => item.id === id);
+  const serviceDetail = pageContent.serviceDetails?.[id];
+
+  if (!serviceOverview || !serviceDetail) {
+    return { title: 'Service Not Found | Atla Hub Tech' };
+  }
+
+  return {
+    title: serviceDetail.title,
+    description: serviceDetail.subtitle || serviceOverview.description,
+    keywords: serviceDetail.keywords || undefined,
+    alternates: {
+      canonical: `${SITE_URL}/${locale}/services/${id}`,
+      languages: {
+        en: `${SITE_URL}/en/services/${id}`,
+        ar: `${SITE_URL}/ar/services/${id}`,
+        'x-default': `${SITE_URL}/en/services/${id}`,
+      },
+    },
+    openGraph: {
+      type: 'website',
+      url: `${SITE_URL}/${locale}/services/${id}`,
+      title: `${serviceDetail.title} | Atla Hub Tech`,
+      description: serviceDetail.subtitle || serviceOverview.description,
+      images: [
+        {
+          url: `${SITE_URL}/assets/images/AtlaHub_Tech_Logo.png`,
+          width: 1200,
+          height: 630,
+          alt: serviceDetail.title,
+        },
+      ],
+    },
+  };
+}
 
 export default async function ServiceDetailPage({ params }) {
   const { lang, id } = await params;
+  if (!SUPPORTED_LANGS.has(lang)) {
+    notFound();
+  }
   const pageContent = content[lang] || content.en;
   const portfolio = await getMergedPortfolio(pageContent.portfolio);
   const serviceOverview = pageContent.services?.list?.find((item) => item.id === id);
@@ -33,15 +77,58 @@ export default async function ServiceDetailPage({ params }) {
     notFound();
   }
 
+  const serviceJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: serviceDetail.title,
+    description: serviceDetail.valueProposition || serviceDetail.subtitle,
+    serviceType: serviceOverview.title,
+    url: `${SITE_URL}/${lang}/services/${id}`,
+    areaServed: ['Palestine', 'Jerusalem', 'Ramallah', 'Middle East', 'Worldwide'],
+    provider: {
+      '@type': 'Organization',
+      name: 'Atla Hub Tech',
+      alternateName: 'أتلا هاب تك',
+      url: SITE_URL,
+      telephone: '+972522977790',
+      email: 'info@atlahub.tech',
+    },
+  };
+
+  const faqJsonLd = serviceDetail.faqs?.length
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: serviceDetail.faqs.map((faq) => ({
+          '@type': 'Question',
+          name: faq.question,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: faq.answer,
+          },
+        })),
+      }
+    : null;
+
   return (
     <section className="min-h-screen bg-gray-950 text-white">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }}
+      />
+      {faqJsonLd ? (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+        />
+      ) : null}
       <div className="border-b border-white/10 bg-white/[0.02]">
         <div className="container mx-auto px-6 py-20">
           <Link
-            href={`/${lang}#services`}
+            href={`/${lang}/services`}
             className="inline-flex items-center gap-2 text-sm font-bold text-brand-blue-light transition-colors hover:text-white"
           >
-            <span>{lang === 'ar' ? 'العودة إلى الخدمات' : 'Back to Services'}</span>
+            <span>{lang === 'ar' ? 'العودة إلى دليل الخدمات' : 'Back to Services Directory'}</span>
           </Link>
 
           <div className="mt-10 max-w-4xl">
@@ -111,13 +198,60 @@ export default async function ServiceDetailPage({ params }) {
 
             <section className="rounded-3xl border border-brand-blue/20 bg-brand-blue/10 p-8">
               <p className="text-sm uppercase tracking-[0.25em] text-brand-blue-light">
-                {lang === 'ar' ? 'الخدمة المختارة' : 'Selected Service'}
+                {lang === 'ar' ? 'تواصل مباشر وسريع' : 'Direct Consultation & Support'}
               </p>
               <h3 className="mt-3 font-cairo text-2xl font-bold">{serviceOverview.title}</h3>
               <p className="mt-4 leading-7 text-gray-200">{serviceOverview.description}</p>
+              <div className="mt-6 flex flex-wrap gap-3">
+                <a
+                  href="https://wa.me/972522977790"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-brand-blue to-brand-blue-light px-5 py-3 font-cairo text-sm font-bold text-white transition hover:opacity-95"
+                >
+                  <span>
+                    {id === 'cybersecurity-forensics'
+                      ? lang === 'ar'
+                        ? 'واتساب طوارئ سري 24/7'
+                        : '24/7 Confidential WhatsApp'
+                      : lang === 'ar'
+                        ? 'تواصل عبر واتساب الآن'
+                        : 'Chat on WhatsApp'}
+                  </span>
+                  <ArrowUpRight className="h-4 w-4" />
+                </a>
+                <Link
+                  href={`/${lang}/contact`}
+                  className="inline-flex items-center gap-2 rounded-lg border border-white/20 bg-white/5 px-5 py-3 font-cairo text-sm font-bold text-white transition hover:bg-white/10"
+                >
+                  <span>{lang === 'ar' ? 'نموذج التواصل' : 'Contact Form'}</span>
+                </Link>
+              </div>
             </section>
           </div>
         </div>
+
+        {serviceDetail.faqs?.length ? (
+          <section className="mt-16 border-t border-white/10 pt-16 text-start">
+            <p className="text-sm uppercase tracking-[0.3em] text-brand-blue-light">
+              {lang === 'ar' ? 'الأسئلة الشائعة' : 'Frequently Asked Questions'}
+            </p>
+            <h2 className="mt-4 font-cairo text-3xl font-bold md:text-4xl">
+              {lang === 'ar' ? 'إجابات سريعة حول هذه الخدمة' : 'Common Questions About This Service'}
+            </h2>
+            <div className="mt-8 grid gap-6 md:grid-cols-2">
+              {serviceDetail.faqs.map((faq) => (
+                <article
+                  key={faq.question}
+                  className="rounded-2xl border border-white/10 bg-white/[0.03] p-6"
+                >
+                  <h3 className="font-cairo text-lg font-bold text-white">{faq.question}</h3>
+                  <p className="mt-3 font-tajawal text-sm leading-7 text-slate-300">{faq.answer}</p>
+                </article>
+              ))}
+            </div>
+          </section>
+        ) : null}
 
         {featuredCategories.length ? (
           <section className="mt-16 border-t border-white/10 pt-16">

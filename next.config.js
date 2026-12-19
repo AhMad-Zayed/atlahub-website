@@ -3,7 +3,16 @@ const { withPayload } = require('@payloadcms/next/withPayload');
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   output: 'standalone',
-  // Next.js handles images automatically, but we might want to specify domains if requested later
+  async headers() {
+    return [
+      {
+        source: '/((?!_next/static|_next/image|assets|pics|uploads).*)',
+        headers: [
+          { key: 'Vary', value: 'Accept' },
+        ],
+      },
+    ];
+  },
 };
 
 module.exports = withPayload(nextConfig);
