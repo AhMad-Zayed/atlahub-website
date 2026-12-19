@@ -9,6 +9,7 @@ import Founder from '@/components/Sections/Founder';
 import Clients from '@/components/Sections/Clients';
 import Academy from '@/components/Sections/Academy';
 import WhyUs from '@/components/Sections/WhyUs';
+import Careers, { CareersAnnouncementBar } from '@/components/Sections/Careers';
 import Contact from '@/components/Sections/Contact';
 import { getMergedPortfolio } from '@/lib/portfolio-content';
 import { getCareersContent } from '@/lib/careers';
@@ -65,7 +66,8 @@ export default async function Home({ params }) {
   const { lang } = await params;
   const pageContent = content[lang] || content.en;
   const portfolio = await getMergedPortfolio(pageContent.portfolio);
-  const { hasActiveJobs } = getCareersContent(lang);
+  const careers = getCareersContent(lang);
+  const { hasActiveJobs } = careers;
 
   return (
     <>
@@ -76,6 +78,7 @@ export default async function Home({ params }) {
         hasActiveCareers={hasActiveJobs}
       />
       <Hero data={pageContent.hero} />
+      <CareersAnnouncementBar careersData={careers} lang={lang} />
       <Services data={pageContent.services} lang={lang} />
       <Process data={pageContent.process} />
       <Portfolio data={portfolio} lang={lang} />
@@ -83,6 +86,7 @@ export default async function Home({ params }) {
       <Clients data={pageContent.clients} lang={lang} />
       <Academy data={pageContent.training} />
       <WhyUs data={pageContent.whyUs} />
+      <Careers careersData={careers} lang={lang} />
       <Contact data={pageContent.contact} />
       <Footer lang={lang} navData={pageContent.nav} brandData={pageContent.brand} footerData={pageContent.footer} />
     </>
