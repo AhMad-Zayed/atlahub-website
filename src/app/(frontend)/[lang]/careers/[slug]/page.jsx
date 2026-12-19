@@ -50,11 +50,36 @@ export async function generateMetadata({ params }) {
   return {
     title,
     description: job.summary,
+    keywords:
+      locale === 'ar'
+        ? [
+            'وظائف رام الله',
+            'وظائف تسويق رقمي رام الله',
+            'وظائف شاغرة فلسطين',
+            'مسؤول تسويق رقمي رام الله',
+            'إدارة حسابات عملاء رام الله',
+            'وظائف سوشال ميديا فلسطين',
+            'وظائف تسويق بالذكاء الاصطناعي فلسطين',
+            'Atla Hub Tech',
+            'أتلا هاب تك',
+          ]
+        : [
+            'Digital Marketing Jobs Ramallah',
+            'Account Specialist Jobs Palestine',
+            'Marketing Jobs West Bank',
+            'Social Media Jobs Ramallah',
+            'AI Video Marketing Jobs Palestine',
+            'Ramallah Vacancies 2026',
+            'Atla Hub Tech Careers',
+          ],
     alternates: {
       canonical: url,
       languages: {
         en: `${SITE_URL}/en/careers/${job.slug}`,
         ar: `${SITE_URL}/ar/careers/${job.slug}`,
+      },
+      types: {
+        'application/xml': `${SITE_URL}/careers/feed.xml`,
       },
     },
     openGraph: {
