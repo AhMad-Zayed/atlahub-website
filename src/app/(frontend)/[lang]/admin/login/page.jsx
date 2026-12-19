@@ -16,8 +16,10 @@ function SubmitButton() {
   );
 }
 
-export default function LoginPage({ params }) {
+export default function LoginPage({ params, searchParams }) {
   const { lang } = use(params);
+  const resolvedSearch = searchParams ? use(searchParams) : {};
+  const nextPath = typeof resolvedSearch?.next === 'string' ? resolvedSearch.next : '';
   const loginAction = handleLogin.bind(null, lang);
   const [state, formAction, isPending] = useActionState(loginAction, AUTH_INITIAL_STATE);
 
@@ -37,6 +39,7 @@ export default function LoginPage({ params }) {
         </div>
 
         <form className="mt-8 space-y-5" action={formAction}>
+          {nextPath ? <input type="hidden" name="next" value={nextPath} /> : null}
           <div>
             <label htmlFor="username" className="mb-2 block font-tajawal text-sm font-medium text-slate-700">
               Username

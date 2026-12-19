@@ -59,7 +59,9 @@ export async function proxy(request) {
   const session = request.cookies.get('admin_session')?.value;
 
   if (isDashboardRoute && session !== 'authenticated') {
-    return applyIdentityCookie(NextResponse.redirect(new URL(`/${lang}/admin/login`, request.url)), atlaUid);
+    const loginUrl = new URL(`/${lang}/admin/login`, request.url);
+    loginUrl.searchParams.set('next', path);
+    return applyIdentityCookie(NextResponse.redirect(loginUrl), atlaUid);
   }
 
   if (isLoginRoute && session === 'authenticated') {

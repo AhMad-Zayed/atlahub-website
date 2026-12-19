@@ -82,35 +82,47 @@ export default async function DashboardPage({ params }) {
   const portfolioItems = await getPortfolioItems();
   const contactMessages = await getContactMessages();
 
-  const totalSessions = await prisma.session.count();
-  const totalEvents = await prisma.event.count();
-  
-  const leads = await prisma.event.count({
-    where: { type: { contains: 'lead', mode: 'insensitive' } },
-  });
-  
-  const projectEngagement = await prisma.event.count({
-    where: { target: { contains: 'project', mode: 'insensitive' } },
-  });
-  
-  const trendsByEvent = await prisma.event.groupBy({
-    by: ['type'],
-    _count: {
-      id: true,
-    },
-  });
+  let totalSessions = 0;
+  let totalEvents = 0;
+  let leads = 0;
+  let projectEngagement = 0;
+  let trendsByEvent = [];
+  let recentEvents = [];
+  let recentSessions = [];
 
-  const recentEvents = await prisma.event.findMany({
-    orderBy: { timestamp: 'desc' },
-    take: 20,
-    include: { session: true }
-  });
+  try {
+    totalSessions = await prisma.session.count();
+    totalEvents = await prisma.event.count();
 
-  const recentSessions = await prisma.session.findMany({
-    orderBy: { startTime: 'desc' },
-    take: 15,
-    include: { events: true }
-  });
+    leads = await prisma.event.count({
+      where: { type: { contains: 'lead', mode: 'insensitive' } },
+    });
+
+    projectEngagement = await prisma.event.count({
+      where: { target: { contains: 'project', mode: 'insensitive' } },
+    });
+
+    trendsByEvent = await prisma.event.groupBy({
+      by: ['type'],
+      _count: {
+        id: true,
+      },
+    });
+
+    recentEvents = await prisma.event.findMany({
+      orderBy: { timestamp: 'desc' },
+      take: 20,
+      include: { session: true },
+    });
+
+    recentSessions = await prisma.session.findMany({
+      orderBy: { startTime: 'desc' },
+      take: 15,
+      include: { events: true },
+    });
+  } catch (analyticsError) {
+    console.warn('Dashboard analytics query fallback:', analyticsError?.code || analyticsError?.message);
+  }
 
   const analyticsSummary = {
     totals: {

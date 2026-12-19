@@ -10,22 +10,19 @@ function sanitizePassword(value) {
 }
 
 function getAllowedCredentials() {
-  const primaryUser = process.env.ADMIN_USER || 'ahmad';
-  const primaryPass = process.env.ADMIN_PASS || 'ahmad123';
+  if (process.env.ADMIN_USER && process.env.ADMIN_PASS) {
+    return [
+      {
+        username: process.env.ADMIN_USER.trim(),
+        password: process.env.ADMIN_PASS,
+      },
+    ];
+  }
 
-  const credentialPairs = [
-    { username: primaryUser, password: primaryPass },
+  return [
     { username: 'ahmad', password: 'ahmad123' },
     { username: 'admin', password: 'admin123' },
   ];
-
-  const seen = new Set();
-  return credentialPairs.filter((item) => {
-    const key = `${item.username}::${item.password}`;
-    if (seen.has(key)) return false;
-    seen.add(key);
-    return true;
-  });
 }
 
 export async function hashPassword(password) {
@@ -43,27 +40,33 @@ export async function verifyUserCredentials(usernameInput, passwordInput) {
     };
   }
 
-  const existingUser = await prisma.users.findUnique({
-    where: { username },
-  });
+  // Safely check legacy Prisma `users` table if its `username` column exists
+  try {
+    const existingUser = await prisma.users.findUnique({
+      where: { username },
+    });
 
-  if (existingUser) {
-    const isValidPassword = await bcrypt.compare(password, existingUser.password);
-    if (!isValidPassword) {
+    if (existingUser) {
+      const isValidPassword = await bcrypt.compare(password, existingUser.password);
+      if (!isValidPassword) {
+        return {
+          success: false,
+          error: 'Invalid username or password.',
+        };
+      }
+
       return {
-        success: false,
-        error: 'Invalid username or password.',
+        success: true,
+        error: null,
+        user: {
+          id: existingUser.id,
+          username: existingUser.username,
+        },
       };
     }
-
-    return {
-      success: true,
-      error: null,
-      user: {
-        id: existingUser.id,
-        username: existingUser.username,
-      },
-    };
+  } catch (dbError) {
+    // Payload CMS may own the `users` table with `email` instead of `username` (Prisma P2022)
+    console.warn('Legacy prisma.users lookup skipped:', dbError?.code || dbError?.message);
   }
 
   const isValidFallback = getAllowedCredentials().some(

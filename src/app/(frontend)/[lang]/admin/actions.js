@@ -146,7 +146,11 @@ export async function handleLogin(lang, _prevState, formData) {
       secure: process.env.NODE_ENV === 'production',
       path: '/',
     });
-    redirect(`/${lang}/admin/dashboard`);
+    const rawNext = String(formData.get('next') || '').trim();
+    const safeNext = /^\/(en|ar)\/admin\/dashboard(\/[a-zA-Z0-9_-]+)*$/.test(rawNext)
+      ? rawNext
+      : `/${lang}/admin/dashboard`;
+    redirect(safeNext);
   }
 
   return result;
