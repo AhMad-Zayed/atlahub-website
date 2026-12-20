@@ -131,7 +131,11 @@ const jsonLd = {
     addressCountry: 'PS',
   },
   areaServed: ['PS', 'JO', 'IL', 'AE', 'SA', 'Worldwide'],
-  sameAs: ['https://github.com/AhMad-Zayed'],
+  sameAs: [
+    'https://www.linkedin.com/company/atlahub-tech',
+    'https://www.facebook.com/AtlaHub',
+    'https://github.com/AhMad-Zayed',
+  ],
   knowsAbout: [
     'Electronic Blackmail Response (مكافحة الابتزاز الإلكتروني)',
     'Non-Consensual Intimate Image Removal (حذف الصور غير الموافق عليها)',
@@ -148,9 +152,13 @@ const jsonLd = {
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
     name: 'Atla Hub Tech Services',
+    url: `${siteUrl}/en/pricing`,
     itemListElement: [
       {
         '@type': 'Offer',
+        price: '0',
+        priceCurrency: 'USD',
+        description: 'Free confidential initial cyber-emergency assessment; full incident response packages start from $150 USD.',
         itemOffered: {
           '@type': 'Service',
           name: 'Cybersecurity, Anti-Blackmail & Account Recovery (الأمن السيبراني ومكافحة الابتزاز الإلكتروني واسترجاع واتساب وفيسبوك)',
@@ -159,6 +167,9 @@ const jsonLd = {
       },
       {
         '@type': 'Offer',
+        price: '100',
+        priceCurrency: 'USD',
+        description: 'Starting package for international university admissions, scholarships, visa file preparation, and flight booking.',
         itemOffered: {
           '@type': 'Service',
           name: 'Student Services, Scholarships, University Admissions Abroad, Visa & Flight Booking (الخدمات الطلابية والمنح والقبولات الجامعية والفيزا وحجز الطيران)',
@@ -167,6 +178,9 @@ const jsonLd = {
       },
       {
         '@type': 'Offer',
+        price: '49',
+        priceCurrency: 'USD',
+        description: 'Monthly starting plan for AtlaHub Omnichannel unified team inbox (WhatsApp API, Instagram, Messenger, TikTok, Email).',
         itemOffered: {
           '@type': 'Service',
           name: 'AtlaHub Omnichannel Platform (Meta Verified WhatsApp API & Unified Inbox)',
@@ -175,6 +189,9 @@ const jsonLd = {
       },
       {
         '@type': 'Offer',
+        price: '800',
+        priceCurrency: 'USD',
+        description: 'Starting estimate for custom websites, web applications, and mobile/enterprise software engineering.',
         itemOffered: {
           '@type': 'Service',
           name: 'Software Development',
@@ -183,6 +200,9 @@ const jsonLd = {
       },
       {
         '@type': 'Offer',
+        price: '500',
+        priceCurrency: 'USD',
+        description: 'Monthly starting retainer for digital marketing, social media campaigns, paid ads, and creative video production.',
         itemOffered: {
           '@type': 'Service',
           name: 'Digital Marketing & Creative',
@@ -191,6 +211,9 @@ const jsonLd = {
       },
       {
         '@type': 'Offer',
+        price: '120',
+        priceCurrency: 'USD',
+        description: 'Annual starting package for business email hosting, private domains, and e-commerce store infrastructure.',
         itemOffered: {
           '@type': 'Service',
           name: 'Infrastructure & Business Email Hosting',
@@ -199,6 +222,9 @@ const jsonLd = {
       },
       {
         '@type': 'Offer',
+        price: '250',
+        priceCurrency: 'USD',
+        description: 'Starting package for applied technical training workshops, ToT programs, cybersecurity & AI tracks.',
         itemOffered: {
           '@type': 'Service',
           name: 'Professional Training & Workshops',

@@ -65,6 +65,11 @@ export default async function AboutPage({ params }) {
       name: 'Atla Hub Tech',
       alternateName: 'أتلا هاب تك',
       url: SITE_URL,
+      sameAs: [
+        'https://www.linkedin.com/company/atlahub-tech',
+        'https://www.facebook.com/AtlaHub',
+        'https://github.com/AhMad-Zayed',
+      ],
       founder: {
         '@type': 'Person',
         name: 'Ahmad Zayed',

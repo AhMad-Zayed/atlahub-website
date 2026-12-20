@@ -61,12 +61,15 @@ export default function sitemap() {
     { url: `${siteUrl}/ar/about`, lastModified: now, changeFrequency: 'monthly', priority: 0.9 },
     { url: `${siteUrl}/en/contact`, lastModified: now, changeFrequency: 'monthly', priority: 0.9 },
     { url: `${siteUrl}/ar/contact`, lastModified: now, changeFrequency: 'monthly', priority: 0.9 },
+    { url: `${siteUrl}/en/pricing`, lastModified: now, changeFrequency: 'monthly', priority: 0.9 },
+    { url: `${siteUrl}/ar/pricing`, lastModified: now, changeFrequency: 'monthly', priority: 0.9 },
     { url: `${siteUrl}/en/privacy`, lastModified: now, changeFrequency: 'yearly', priority: 0.6 },
     { url: `${siteUrl}/ar/privacy`, lastModified: now, changeFrequency: 'yearly', priority: 0.6 },
     { url: `${siteUrl}/en/terms`, lastModified: now, changeFrequency: 'yearly', priority: 0.5 },
     { url: `${siteUrl}/ar/terms`, lastModified: now, changeFrequency: 'yearly', priority: 0.5 },
     { url: `${siteUrl}/llms.txt`, lastModified: now, changeFrequency: 'weekly', priority: 0.85 },
     { url: `${siteUrl}/llms-full.txt`, lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
+    { url: `${siteUrl}/AGENTS.md`, lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
   ];
 
   return [

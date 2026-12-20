@@ -66,6 +66,11 @@ export default async function ContactPage({ params }) {
       name: 'Atla Hub Tech',
       telephone: '+972522977790',
       email: 'info@atlahub.tech',
+      sameAs: [
+        'https://www.linkedin.com/company/atlahub-tech',
+        'https://www.facebook.com/AtlaHub',
+        'https://github.com/AhMad-Zayed',
+      ],
       address: {
         '@type': 'PostalAddress',
         addressLocality: 'Jerusalem / Ramallah',

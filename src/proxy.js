@@ -108,6 +108,6 @@ export async function proxy(request) {
 
 export const config = {
   matcher: [
-    '/((?!_next/|api/|admin(?:/|$)|assets/|pics/|uploads/|robots\\.txt$|sitemap\\.xml$|llms\\.txt$|llms-full\\.txt$|careers/feed\\.xml$|favicon\\.ico$|atlahub[0-9a-f]+\\.txt$|.*\\.(?:png|jpg|jpeg|gif|webp|svg|ico|css|js|map|woff|woff2|ttf|eot|xml|pdf|docx)$).*)',
+    '/((?!_next/|api/|admin(?:/|$)|assets/|pics/|uploads/|robots\\.txt$|sitemap\\.xml$|llms\\.txt$|llms-full\\.txt$|AGENTS\\.md$|careers/feed\\.xml$|favicon\\.ico$|atlahub[0-9a-f]+\\.txt$|.*\\.(?:png|jpg|jpeg|gif|webp|svg|ico|css|js|map|woff|woff2|ttf|eot|xml|pdf|docx)$).*)',
   ],
 };

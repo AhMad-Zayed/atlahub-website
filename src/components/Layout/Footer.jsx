@@ -37,6 +37,7 @@ export default function Footer({ lang = 'en', navData, brandData, footerData }) 
 						<h3 className="text-lg font-bold mb-4 text-brand-blue-light">{footerData?.quickLinksTitle}</h3>
 						<ul className="space-y-2">
 							<li><Link href={`/${lang}/services`} className="text-slate-200 transition-colors duration-300 hover:text-white">{navData?.services}</Link></li>
+							<li><Link href={`/${lang}/pricing`} className="text-slate-200 transition-colors duration-300 hover:text-white">{lang === 'ar' ? 'الأسعار والباقات' : 'Pricing & Packages'}</Link></li>
 							<li><Link href={`/${lang}/portfolio`} className="text-slate-200 transition-colors duration-300 hover:text-white">{navData?.portfolio}</Link></li>
 							<li><Link href={`/${lang}/about`} className="text-slate-200 transition-colors duration-300 hover:text-white">{navData?.about}</Link></li>
 							<li><Link href={`/${lang}/contact`} className="text-slate-200 transition-colors duration-300 hover:text-white">{navData?.contact || (lang === 'ar' ? 'تواصل معنا' : 'Contact')}</Link></li>
@@ -67,6 +68,34 @@ export default function Footer({ lang = 'en', navData, brandData, footerData }) 
 									className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-brand-blue to-brand-blue-light px-4 py-2 font-tajawal text-sm font-semibold text-white transition hover:opacity-90"
 								>
 									WhatsApp
+								</a>
+							</li>
+							<li className="flex flex-wrap items-center gap-3 pt-2 text-xs text-slate-300">
+								<a
+									href="https://www.linkedin.com/company/atlahub-tech"
+									target="_blank"
+									rel="noopener noreferrer"
+									className="hover:text-brand-blue-light transition-colors"
+								>
+									LinkedIn
+								</a>
+								<span aria-hidden="true">·</span>
+								<a
+									href="https://www.facebook.com/AtlaHub"
+									target="_blank"
+									rel="noopener noreferrer"
+									className="hover:text-brand-blue-light transition-colors"
+								>
+									Facebook
+								</a>
+								<span aria-hidden="true">·</span>
+								<a
+									href="https://github.com/AhMad-Zayed"
+									target="_blank"
+									rel="noopener noreferrer"
+									className="hover:text-brand-blue-light transition-colors"
+								>
+									GitHub
 								</a>
 							</li>
 						</ul>
