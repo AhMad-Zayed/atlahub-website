@@ -18,10 +18,10 @@ export async function generateMetadata({ params }) {
   const isAr = lang === 'ar';
 
   return {
-    title: isAr ? 'تواصل معنا وطوارئ الأمن السيبراني 24/7' : 'Contact Us & 24/7 Cybersecurity Emergency',
+    title: isAr ? 'تواصل مع أتلا هاب تك (AtlaHub) 24/7' : 'Contact AtlaHub (24/7 Hotline)',
     description: isAr
-      ? 'تواصل مع أتلا هاب تك (Atla Hub Tech) في القدس ورام الله على مدار الساعة لطوارئ الابتزاز الإلكتروني واسترجاع واتساب وفيسبوك، وللخدمات الطلابية والمنح والفيزا وحجز الطيران والمشاريع التقنية.'
-      : 'Contact Atla Hub Tech in Jerusalem & Ramallah 24/7 for confidential cyber blackmail and hacked WhatsApp/Facebook recovery, student admissions, scholarships, visa & flight bookings, and software projects.',
+      ? 'تواصل مع أتلا هاب تك (AtlaHub Tech / AtlaHub) على مدار الساعة لطوارئ الابتزاز الإلكتروني واسترجاع واتساب وفيسبوك، وللخدمات الطلابية والمنح والفيزا وحجز الطيران والمشاريع التقنية.'
+      : 'Contact AtlaHub Tech (AtlaHub / AtlaHubTech) 24/7 for confidential individual cyber blackmail & hacked WhatsApp/Facebook recovery, student admissions, visas & flights, and software projects.',
     alternates: {
       canonical: `${SITE_URL}/${lang}/contact`,
       languages: {

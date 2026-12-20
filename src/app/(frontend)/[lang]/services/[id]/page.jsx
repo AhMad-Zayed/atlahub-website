@@ -2,8 +2,11 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import content from '@/data/content.json';
 import { ArrowUpRight } from 'lucide-react';
+import Navbar from '@/components/Layout/Navbar';
+import Footer from '@/components/Layout/Footer';
 import { getPortfolioCategoriesForService } from '@/components/Portfolio/portfolioSectors';
 import { getMergedPortfolio } from '@/lib/portfolio-content';
+import { getCareersContent } from '@/lib/careers';
 import { SITE_URL, SUPPORTED_LANGS } from '@/lib/ai-knowledge';
 
 export async function generateMetadata({ params }) {
@@ -17,8 +20,27 @@ export async function generateMetadata({ params }) {
     return { title: 'Service Not Found | Atla Hub Tech' };
   }
 
+  const shortTitles = {
+    en: {
+      'cybersecurity-forensics': 'Cybersecurity, Anti-Blackmail & Recovery',
+      'student-services-travel': 'Student Admissions, Scholarships, Visa & Flights',
+      'software-development': 'Software, Web & Mobile Development',
+      'digital-marketing-creative': 'Digital Marketing & Media Production',
+      infrastructure: 'Business Email & Infrastructure Hosting',
+      training: 'Applied Tech & Cybersecurity Training',
+    },
+    ar: {
+      'cybersecurity-forensics': 'الأمن السيبراني ومكافحة الابتزاز واسترجاع الحسابات',
+      'student-services-travel': 'الخدمات الطلابية، المنح، القبولات، الفيزا والطيران',
+      'software-development': 'تطوير البرمجيات والمواقع والتطبيقات',
+      'digital-marketing-creative': 'التسويق الرقمي والإنتاج الإبداعي',
+      infrastructure: 'البنية التحتية واستضافة البريد',
+      training: 'التدريب المهني والأمن السيبراني',
+    },
+  };
+
   return {
-    title: serviceDetail.title,
+    title: shortTitles[locale]?.[id] || serviceDetail.title,
     description: serviceDetail.subtitle || serviceOverview.description,
     keywords: serviceDetail.keywords || undefined,
     alternates: {
@@ -77,6 +99,8 @@ export default async function ServiceDetailPage({ params }) {
     notFound();
   }
 
+  const careers = getCareersContent(lang);
+
   const serviceJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Service',
@@ -111,18 +135,25 @@ export default async function ServiceDetailPage({ params }) {
     : null;
 
   return (
-    <section className="min-h-screen bg-gray-950 text-white">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }}
+    <div className="min-h-screen bg-gray-950 text-white">
+      <Navbar
+        lang={lang}
+        navData={pageContent.nav}
+        brandData={pageContent.brand}
+        hasActiveCareers={careers.hasActiveJobs}
       />
-      {faqJsonLd ? (
+      <section className="pt-20">
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }}
         />
-      ) : null}
-      <div className="border-b border-white/10 bg-white/[0.02]">
+        {faqJsonLd ? (
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+          />
+        ) : null}
+        <div className="border-b border-white/10 bg-white/[0.02]">
         <div className="container mx-auto px-6 py-20">
           <Link
             href={`/${lang}/services`}
@@ -361,6 +392,13 @@ export default async function ServiceDetailPage({ params }) {
           </section>
         ) : null}
       </div>
-    </section>
+      </section>
+      <Footer
+        lang={lang}
+        navData={pageContent.nav}
+        brandData={pageContent.brand}
+        footerData={pageContent.footer}
+      />
+    </div>
   );
 }

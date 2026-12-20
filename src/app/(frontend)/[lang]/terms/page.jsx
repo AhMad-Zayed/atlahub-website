@@ -4,11 +4,42 @@ export async function generateStaticParams() {
   return [{ lang: 'en' }, { lang: 'ar' }];
 }
 
-export async function generateMetadata() {
+export async function generateMetadata({ params }) {
+  const { lang } = await params;
+  const isAr = lang === 'ar';
+  const siteUrl = 'https://www.atlahub.tech';
+  const url = `${siteUrl}/${isAr ? 'ar' : 'en'}/terms`;
+  const title = isAr ? 'شروط الاستخدام' : 'Terms of Service';
+  const description = isAr
+    ? 'شروط الاستخدام والخدمة لموقع ومنصات وخدمات شركة أتلا هاب تك (AtlaHub Tech).'
+    : 'Read the AtlaHub Tech (AtlaHub) Terms of Service governing our website, AtlaHub Omnichannel SaaS platform, API usage, and professional services.';
+
   return {
-    title: 'Terms of Service | Atla Hub Tech',
-    description:
-      'Read the Atla Hub Tech Terms of Service. Understand your rights and responsibilities as an AtlaHub SaaS subscriber, API usage limits, and subscription terms.',
+    title,
+    description,
+    alternates: {
+      canonical: url,
+      languages: {
+        en: `${siteUrl}/en/terms`,
+        ar: `${siteUrl}/ar/terms`,
+        'x-default': `${siteUrl}/en/terms`,
+      },
+    },
+    openGraph: {
+      type: 'website',
+      url,
+      siteName: 'AtlaHub Tech',
+      title: `${title} | AtlaHub Tech`,
+      description,
+      images: [
+        {
+          url: `${siteUrl}/assets/images/AtlaHub_Tech_Logo.png`,
+          width: 1200,
+          height: 630,
+          alt: 'AtlaHub Tech Terms of Service',
+        },
+      ],
+    },
   };
 }
 

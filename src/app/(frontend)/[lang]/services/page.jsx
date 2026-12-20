@@ -28,8 +28,8 @@ export async function generateMetadata({ params }) {
 
   return {
     title: isAr
-      ? 'جميع الخدمات | أمن سيبراني، ابتزاز إلكتروني، خدمات طلابية، منح، فيزا، وبرمجيات'
-      : 'All Services | Cybersecurity, Anti-Blackmail, Student Admissions, Visa, Flights & Software',
+      ? 'خدمات أتلا هاب تك (AtlaHub)'
+      : 'Services Directory (Cyber, Travel, Software)',
     description: isAr
       ? 'دليل خدمات أتلا هاب تك: مكافحة الابتزاز الإلكتروني واسترجاع واتساب وفيسبوك 24/7، الخدمات الطلابية والمنح والقبولات الجامعية والفيزا وحجز الطيران، تطوير البرمجيات، منصة Omnichannel، التسويق، والتدريب.'
       : 'Explore all Atla Hub Tech services: 24/7 cyber blackmail & hacked WhatsApp/Facebook recovery, student admissions abroad, scholarships, visa & flight booking, software development, Meta Omnichannel, marketing, and training.',

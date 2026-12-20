@@ -4,11 +4,42 @@ export async function generateStaticParams() {
   return [{ lang: 'en' }, { lang: 'ar' }];
 }
 
-export async function generateMetadata() {
+export async function generateMetadata({ params }) {
+  const { lang } = await params;
+  const isAr = lang === 'ar';
+  const siteUrl = 'https://www.atlahub.tech';
+  const url = `${siteUrl}/${isAr ? 'ar' : 'en'}/privacy`;
+  const title = isAr ? 'سياسة الخصوصية' : 'Privacy Policy';
+  const description = isAr
+    ? 'سياسة الخصوصية وحماية البيانات في شركة أتلا هاب تك (AtlaHub Tech) ومنصة التواصل الموحدة وتكاملات Meta و TikTok.'
+    : 'Read the AtlaHub Tech (AtlaHub) Privacy Policy. Learn how we collect, use, and protect your data across our website, cyber emergency services, and Meta/TikTok integrations.';
+
   return {
-    title: 'Privacy Policy | Atla Hub Tech',
-    description:
-      'Read the Atla Hub Tech Privacy Policy. Learn how we collect, use, and protect your data, including our use of cookies and third-party integrations with Meta and TikTok.',
+    title,
+    description,
+    alternates: {
+      canonical: url,
+      languages: {
+        en: `${siteUrl}/en/privacy`,
+        ar: `${siteUrl}/ar/privacy`,
+        'x-default': `${siteUrl}/en/privacy`,
+      },
+    },
+    openGraph: {
+      type: 'website',
+      url,
+      siteName: 'AtlaHub Tech',
+      title: `${title} | AtlaHub Tech`,
+      description,
+      images: [
+        {
+          url: `${siteUrl}/assets/images/AtlaHub_Tech_Logo.png`,
+          width: 1200,
+          height: 630,
+          alt: 'AtlaHub Tech Privacy Policy',
+        },
+      ],
+    },
   };
 }
 

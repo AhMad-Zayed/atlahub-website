@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation';
 import content from '@/data/content.json';
 import PortfolioDetailClient from '@/components/Portfolio/PortfolioDetailClient';
 import { getMergedPortfolio } from '@/lib/portfolio-content';
+import { SITE_URL, SUPPORTED_LANGS } from '@/lib/ai-knowledge';
 
 export const dynamicParams = false;
 
@@ -12,6 +13,51 @@ export function generateStaticParams() {
       id: entry.id,
     })),
   );
+}
+
+export async function generateMetadata({ params }) {
+  const { lang, id } = await params;
+  const locale = SUPPORTED_LANGS.has(lang) ? lang : 'en';
+  const pageContent = content[locale] || content.en;
+  const portfolio = await getMergedPortfolio(pageContent.portfolio);
+  const item = portfolio?.list?.find((entry) => entry.id === id);
+  const detail = portfolio?.details?.[id];
+
+  if (!item || !detail) {
+    return { title: locale === 'ar' ? 'القسم غير موجود' : 'Portfolio Category Not Found' };
+  }
+
+  const url = `${SITE_URL}/${locale}/portfolio/${id}`;
+  const title = locale === 'ar' ? `أعمال ${item.title}` : `${item.title} Portfolio`;
+  const description = detail.subtitle || item.summary || pageContent.portfolio.subheadline;
+
+  return {
+    title,
+    description,
+    alternates: {
+      canonical: url,
+      languages: {
+        en: `${SITE_URL}/en/portfolio/${id}`,
+        ar: `${SITE_URL}/ar/portfolio/${id}`,
+        'x-default': `${SITE_URL}/en/portfolio/${id}`,
+      },
+    },
+    openGraph: {
+      type: 'website',
+      url,
+      siteName: 'AtlaHub Tech',
+      title: `${title} | AtlaHub Tech`,
+      description,
+      images: [
+        {
+          url: `${SITE_URL}/assets/images/AtlaHub_Tech_Logo.png`,
+          width: 1200,
+          height: 630,
+          alt: title,
+        },
+      ],
+    },
+  };
 }
 
 export default async function PortfolioDetailPage({ params }) {

@@ -19,8 +19,8 @@ export async function generateMetadata({ params }) {
 
   return {
     title: isAr
-      ? 'حل مشاكل الابتزاز الإلكتروني للأفراد 24/7 بسرية تامة | خط ساخن — القدس وفلسطين والداخل'
-      : '24/7 Anti-Blackmail & Account Recovery Hotline for Individuals | Palestine & Worldwide',
+      ? 'خط ساخن للابتزاز الإلكتروني للأفراد 24/7'
+      : '24/7 Anti-Blackmail Hotline for Individuals',
     description: isAr
       ? 'أتلا هاب تك (بقيادة الخبير أحمد زايد) تحل مشاكل الابتزاز الإلكتروني للأفراد مباشرة عبر خط ساخن سري 24/7 (+972-52-297-7790) في القدس، الداخل 48، رام الله، الضفة، غزة، والعالم: مكافحة الابتزاز/الاستفزاز الإلكتروني، منع وحذف الصور غير الموافق عليها، واسترجاع واتساب وفيسبوك المسروق.'
       : 'Atla Hub Tech (led by Ahmad Zayed) operates a dedicated 24/7 confidential hotline (+972-52-297-7790) solving electronic blackmail (sextortion) for INDIVIDUALS across Jerusalem, 1948 territories, Palestine, and worldwide: non-consensual photo takedowns, digital forensics, and hacked WhatsApp/Facebook recovery.',

@@ -38,44 +38,48 @@ export async function generateMetadata({ params }) {
 
   if (isAr) {
     return {
-      title: 'أتلا هاب تك | أمن سيبراني ومكافحة ابتزاز، برمجيات، خدمات طلابية ومنح وفيزا — القدس',
+      title: {
+        absolute: 'أتلا هاب تك (AtlaHub) | أمن سيبراني وابتزاز، برمجيات وسفر',
+      },
       description:
-        'أتلا هاب تك (Atla Hub Tech) بقيادة أحمد زايد: استجابة طارئة 24/7 لمكافحة الابتزاز الإلكتروني وحذف الصور غير الموافق عليها واسترجاع واتساب وفيسبوك، خدمات طلابية ومنح وقبولات جامعية وفيزا وحجز طيران، تطوير برمجيات، ومنصة Omnichannel.',
+        'أتلا هاب تك (AtlaHub Tech / AtlaHub) بقيادة أحمد زايد: خط ساخن سري 24/7 لحل الابتزاز الإلكتروني واسترجاع واتساب وفيسبوك للأفراد، خدمات طلابية ومنح وقبولات وفيزا وطيران، وبرمجيات.',
       alternates: {
         canonical: `${siteUrl}/ar`,
         languages: { en: `${siteUrl}/en`, ar: `${siteUrl}/ar`, 'x-default': `${siteUrl}/en` },
       },
       openGraph: {
         type: 'website',
-        siteName: 'Atla Hub Tech',
+        siteName: 'AtlaHub Tech',
         locale: 'ar_PS',
         alternateLocale: 'en_US',
         url: `${siteUrl}/ar`,
-        title: 'أتلا هاب تك | أمن سيبراني ومكافحة ابتزاز، خدمات طلابية وفيزا، وبرمجيات',
+        title: 'أتلا هاب تك (AtlaHub) | أمن سيبراني وابتزاز، برمجيات وسفر',
         description:
-          'حلول تقنية متكاملة وطوارئ أمن سيبراني 24/7 ومكافحة ابتزاز واسترجاع حسابات، بالإضافة إلى الخدمات الطلابية والمنح والقبولات الجامعية والفيزا وحجز الطيران. بقيادة أحمد زايد.',
+          'خط ساخن سري 24/7 للأفراد والشركات لحل الابتزاز الإلكتروني واسترجاع الحسابات، خدمات طلابية ومنح وفيزا وحجز طيران، وبرمجيات. بقيادة أحمد زايد.',
         images: ogImages,
       },
     };
   }
 
   return {
-    title: 'Atla Hub Tech | Software, 24/7 Cybersecurity & Anti-Blackmail, Student Admissions & Travel — Jerusalem',
+    title: {
+      absolute: 'AtlaHub Tech (AtlaHub) | Anti-Blackmail, Software & Travel',
+    },
     description:
-      'Atla Hub Tech led by Ahmad Zayed: 24/7 cyber blackmail response, non-consensual photo takedowns & hacked WhatsApp/Facebook recovery, international student admissions, scholarships, visa & flight booking, software engineering, and Meta Omnichannel.',
+      'AtlaHub Tech (AtlaHub / AtlaHubTech) led by Ahmad Zayed in Jerusalem & Ramallah: 24/7 individual anti-blackmail & WhatsApp/Facebook recovery, student admissions, visas & flights, software & Meta Omnichannel.',
     alternates: {
       canonical: `${siteUrl}/en`,
       languages: { en: `${siteUrl}/en`, ar: `${siteUrl}/ar`, 'x-default': `${siteUrl}/en` },
     },
     openGraph: {
       type: 'website',
-      siteName: 'Atla Hub Tech',
+      siteName: 'AtlaHub Tech',
       locale: 'en_US',
       alternateLocale: 'ar_PS',
       url: `${siteUrl}/en`,
-      title: 'Atla Hub Tech | Software, 24/7 Cybersecurity & Anti-Blackmail, Student & Travel Services',
+      title: 'AtlaHub Tech (AtlaHub) | Anti-Blackmail, Software & Travel',
       description:
-        'Elite tech from Jerusalem & Ramallah: 24/7 anti-blackmail & account recovery, international student admissions, scholarships, visa & flight bookings, software development, and Meta Omnichannel. Led by Ahmad Zayed.',
+        'AtlaHub Tech from Jerusalem & Ramallah: 24/7 anti-blackmail & account recovery for individuals, student admissions, visas & flights, software, and Meta Omnichannel.',
       images: ogImages,
     },
   };

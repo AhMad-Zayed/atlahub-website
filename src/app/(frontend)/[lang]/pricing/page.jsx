@@ -17,7 +17,7 @@ export async function generateMetadata({ params }) {
   const isAr = lang === 'ar';
 
   return {
-    title: isAr ? 'الأسعار والباقات | أتلا هاب تك' : 'Pricing & Starting Packages | Atla Hub Tech',
+    title: isAr ? 'الأسعار والباقات' : 'Pricing & Starting Packages',
     description: isAr
       ? 'الأسعار الاسترشادية وباقات خدمات أتلا هاب تك: تقييم أولي مجاني لطوارئ الأمن السيبراني والابتزاز، باقات الخدمات الطلابية والمنح والفيزا، منصة Omnichannel، تطوير البرمجيات، والتسويق الرقمي.'
       : 'Transparent starting prices and packages for Atla Hub Tech services: free confidential cyber emergency triage, student admissions & visa packages, AtlaHub Omnichannel, software engineering, and digital marketing.',

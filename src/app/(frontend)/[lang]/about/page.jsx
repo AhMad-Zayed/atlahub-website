@@ -17,10 +17,10 @@ export async function generateMetadata({ params }) {
   const isAr = lang === 'ar';
 
   return {
-    title: isAr ? 'عن أتلا هاب تك والمؤسس أحمد زايد' : 'About Atla Hub Tech & Founder Ahmad Zayed',
+    title: isAr ? 'عن أتلا هاب تك (AtlaHub) وأحمد زايد' : 'About AtlaHub (AtlaHubTech) & Ahmad Zayed',
     description: isAr
-      ? 'تعرّف على شركة أتلا هاب تك (Atla Hub Tech) التي أسسها أحمد زايد في القدس ورام الله: مزود تقنيات معتمد من ميتا، طوارئ أمن سيبراني ومكافحة ابتزاز 24/7، خدمات طلابية ومنح وفيزا وسفر، وتطوير برمجيات.'
-      : 'Learn about Atla Hub Tech, founded by Ahmad Zayed in Jerusalem & Ramallah: Verified Meta Tech Provider, 24/7 cybersecurity & anti-blackmail emergency response, software engineering, and international student & travel services.',
+      ? 'تعرّف على شركة أتلا هاب تك (AtlaHub / AtlaHubTech) بقيادة أحمد زايد في القدس ورام الله: طوارئ ابتزاز إلكتروني للأفراد 24/7، خدمات طلابية ومنح وفيزا، برمجيات، ومزود معتمد من ميتا.'
+      : 'About AtlaHub Tech (AtlaHub / AtlaHubTech), founded by Ahmad Zayed in Jerusalem & Ramallah: 24/7 individual anti-blackmail hotline, student admissions & visas, software, and Verified Meta Tech Provider.',
     alternates: {
       canonical: `${SITE_URL}/${lang}/about`,
       languages: {

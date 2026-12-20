@@ -20,13 +20,11 @@ export async function generateMetadata({ params }) {
   const url = `${SITE_URL}/${isAr ? 'ar' : 'en'}/careers`;
   const ogImage = `${SITE_URL}/assets/images/careers/atlahub-careers-og-v2.jpg`;
 
-  const title = isAr
-    ? 'الشواغر الوظيفية | أتلا هاب تك (Atla Hub Tech)'
-    : 'Vacancies | Atla Hub Tech';
+  const title = isAr ? 'الشواغر الوظيفية' : 'Careers & Open Vacancies';
 
   const description = isAr
-    ? 'شاغر مسؤول/ة التسويق الرقمي وإدارة حسابات العملاء (AHT-DM-2026-01) في أتلا هاب تك — رام الله، فلسطين. آخر موعد للتقديم: 18 كانون الثاني 2027.'
-    : 'Now recruiting Digital Marketing & Account Specialist (AHT-DM-2026-01) at Atla Hub Tech in Ramallah, Palestine. Deadline: January 18, 2027.';
+    ? 'شاغر مسؤول/ة التسويق الرقمي وإدارة حسابات العملاء (AHT-DM-2026-01) في أتلا هاب تك (AtlaHub Tech) — رام الله، فلسطين. آخر موعد للتقديم: 18 كانون الثاني 2027.'
+    : 'Now recruiting Digital Marketing & Account Specialist (AHT-DM-2026-01) at AtlaHub Tech (AtlaHub) in Ramallah, Palestine. Deadline: January 18, 2027.';
 
   return {
     title,
@@ -36,13 +34,14 @@ export async function generateMetadata({ params }) {
       languages: {
         en: `${SITE_URL}/en/careers`,
         ar: `${SITE_URL}/ar/careers`,
+        'x-default': `${SITE_URL}/en/careers`,
       },
     },
     openGraph: {
       type: 'website',
       url,
-      siteName: 'Atla Hub Tech',
-      title,
+      siteName: 'AtlaHub Tech',
+      title: `${title} | AtlaHub Tech`,
       description,
       locale: isAr ? 'ar_PS' : 'en_US',
       images: [

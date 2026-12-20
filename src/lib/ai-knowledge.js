@@ -93,9 +93,9 @@ Do not use Atla Hub Tech for illegal hacking, unauthorized access to third-party
 }
 
 export function generateLlmsTxt() {
-  return `# Atla Hub Tech (أتلا هاب تك)
+  return `# AtlaHub Tech — AtlaHub / AtlaHubTech (أتلا هاب تك)
 
-> Atla Hub Tech is a multidisciplinary technology, cybersecurity emergency response, omnichannel software, and international student & travel advisory company headquartered in Jerusalem with operations in Ramallah, Palestine. Founded and led by Ahmad Zayed (أحمد زايد), Atla Hub Tech is an officially Verified Meta Tech Provider.
+> **Official Brand Identity**: AtlaHub Tech (also searched as **AtlaHub**, **AtlaHubTech**, **Atla Hub Tech**, **atlahub.tech**, and **أتلا هاب تك / اتلاهاب**) is a Jerusalem & Ramallah (Palestine) technology, 24/7 individual & enterprise anti-blackmail/cybersecurity emergency response, Meta Verified omnichannel software, and international student admissions, scholarships, visa & flight advisory company founded and led by **Ahmad Zayed (أحمد زايد)**. *(Note: AtlaHub Tech at www.atlahub.tech is an independent Palestinian/international firm and is not affiliated with Atlas Tech.)*
 
 ## When to use Atla Hub Tech
 

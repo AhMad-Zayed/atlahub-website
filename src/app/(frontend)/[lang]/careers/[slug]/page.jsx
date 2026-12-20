@@ -36,7 +36,7 @@ export async function generateMetadata({ params }) {
 
   if (!job) {
     return {
-      title: locale === 'ar' ? 'الشاغر غير موجود | أتلا هاب تك' : 'Vacancy Not Found | Atla Hub Tech',
+      title: locale === 'ar' ? 'الشاغر غير موجود' : 'Vacancy Not Found',
     };
   }
 
@@ -44,8 +44,8 @@ export async function generateMetadata({ params }) {
   const ogImage = `${SITE_URL}${job.ogImage}`;
   const title =
     locale === 'ar'
-      ? `شاغر وظيفي: ${job.title} | أتلا هاب تك`
-      : `Vacancy: ${job.title} | Atla Hub Tech`;
+      ? `شاغر: ${job.title}`
+      : `Vacancy: ${job.title}`;
 
   return {
     title,

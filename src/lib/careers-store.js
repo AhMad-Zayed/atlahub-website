@@ -319,7 +319,7 @@ export async function saveCareerApplicationWithCv(payload, cvFile) {
     savedToDisk = await persistToDisk(record, cvBuffer);
   } catch (diskError) {
     errors.push(`Disk: ${diskError?.message || diskError}`);
-    if (diskError?.code !== 'EROFS' && diskError?.code !== 'EACCES') {
+    if (diskError?.code !== 'EROFS' && diskError?.code !== 'EACCES' && diskError?.code !== 'ENOENT') {
       console.error('Career application disk persistence failed:', diskError);
     }
   }
