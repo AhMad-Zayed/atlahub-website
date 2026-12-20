@@ -4,6 +4,7 @@ import { Cairo, Tajawal } from 'next/font/google';
 import AnalyticsTracker from '@/components/Analytics/AnalyticsTracker';
 import CookieConsent from '@/components/Analytics/CookieConsent';
 import ToasterProvider from '@/components/UI/ToasterProvider';
+import FloatingWhatsApp from '@/components/UI/FloatingWhatsApp';
 
 const cairo = Cairo({
   subsets: ['latin', 'arabic'],
@@ -264,6 +265,7 @@ export default async function RootLayout({ children }) {
         <CookieConsent />
         <ToasterProvider />
         <main>{children}</main>
+        <FloatingWhatsApp lang={lang} />
       </body>
     </html>
   );

@@ -59,10 +59,19 @@ export async function proxy(request) {
     });
   }
 
-  const langMatch = path.match(/^\/(en|ar)(?:\/|$)/);
-  const currentLang = langMatch?.[1] || 'en';
   const userAgent = request.headers.get('user-agent') || '';
   const isCrawler = CRAWLER_RE.test(userAgent);
+
+  // Route Arabic-speaking human visitors on "/" directly to "/ar"
+  if (path === '/' && !isCrawler) {
+    const acceptLang = (request.headers.get('accept-language') || '').trim();
+    if (/^ar\b/i.test(acceptLang)) {
+      return NextResponse.redirect(new URL('/ar', request.url), 307);
+    }
+  }
+
+  const langMatch = path.match(/^\/(en|ar)(?:\/|$)/);
+  const currentLang = langMatch?.[1] || 'en';
   const existingUid = request.cookies.get('atla_uid')?.value;
   const atlaUid = isCrawler ? '' : (existingUid || crypto.randomUUID());
   const fingerprintCookie = request.cookies.get('atla_fp')?.value || '';

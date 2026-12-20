@@ -14,7 +14,7 @@ export async function POST(request) {
       );
     }
 
-    await saveContactMessage({ name, email, phone, service, message });
+    const saved = await saveContactMessage({ name, email, phone, service, message, page_path });
     await dispatchLeadEvent(
       {
         event_name: 'ContactLead',
@@ -29,7 +29,15 @@ export async function POST(request) {
       request.headers,
     );
 
-    return NextResponse.json({ message: 'Contact request received successfully' }, { status: 201 });
+    return NextResponse.json(
+      {
+        message: 'Contact request received successfully',
+        id: saved.id,
+        savedToDb: saved.savedToDb,
+        emailed: saved.emailed,
+      },
+      { status: 201 }
+    );
 
   } catch (error) {
     console.error('Failed to save contact:', error);
