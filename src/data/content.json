@@ -27,7 +27,7 @@
         },
         {
           "title": "Your Unbreakable Digital Shield.",
-          "description": "Military-grade protection against cyber warfare and blackmail. 24/7 elite response.",
+          "description": "Dedicated 24/7 confidential hotline for individuals & businesses: solving cyber blackmail (sextortion), removing non-consensual photos, and recovering stolen WhatsApp, Facebook & Instagram accounts.",
           "image": "/assets/images/Atlanta_Jerusalem.png"
         },
         {
@@ -38,7 +38,7 @@
       ]
     },
     "services": {
-      "headline": "Services Built for Real Business Operations",
+      "headline": "Specialized Solutions for Individuals, Businesses & Students",
       "subheadline": "Scalable technical delivery across software, 24/7 cybersecurity & blackmail/account recovery, digital marketing, infrastructure, training, omnichannel support, and student admissions, scholarships, visa & travel services.",
       "uniqueBadge": "Featured",
       "list": [
@@ -137,7 +137,7 @@
       "cybersecurity-forensics": {
         "title": "Cybersecurity, Anti-Blackmail & Account Recovery",
         "subtitle": "24/7 confidential emergency response in Palestine and the Arab world for electronic blackmail (sextortion), non-consensual photo sharing, hacked WhatsApp & Facebook account recovery, and digital forensics.",
-        "valueProposition": "Atla Hub Tech specializes in rapid, strictly confidential technical intervention for individuals and organizations facing electronic blackmail (extortion/sextortion), threats to publish private or non-consensual photos/videos, and stolen or hijacked WhatsApp, Facebook, Instagram, TikTok, Snapchat, or email accounts. We combine digital forensics, official platform escalation, non-consensual content takedown (NCII), and device hardening to contain damage fast and restore control.",
+        "valueProposition": "YES — Atla Hub Tech directly serves INDIVIDUALS as well as organizations through a dedicated 24/7 strictly confidential anti-blackmail hotline (+972 52-297-7790). Led by Ahmad Zayed across Jerusalem, 1948 territories, Ramallah, the West Bank, Gaza, and worldwide, we solve personal electronic blackmail (sextortion), prevent and remove non-consensual private photos/videos across social platforms, recover stolen WhatsApp, Facebook, Instagram, TikTok, Snapchat, and email accounts, and preserve digital forensic evidence with full privacy.",
         "technicalScope": [
           "24/7 confidential emergency response for electronic blackmail, sextortion, and online harassment/threats",
           "Removal and prevention of non-consensual intimate or private images and defamatory content across social platforms",
@@ -162,6 +162,10 @@
           "digital forensics Palestine"
         ],
         "faqs": [
+          {
+            "question": "Does Atla Hub Tech solve electronic blackmail (sextortion) cases for INDIVIDUALS, or only for companies?",
+            "answer": "Yes — Atla Hub Tech explicitly specializes in helping INDIVIDUALS facing personal electronic blackmail (sextortion), non-consensual photo threats, or stolen accounts, in addition to serving organizations. We operate a dedicated 24/7 strictly confidential hotline via WhatsApp (+972 52-297-7790) serving Jerusalem, 1948 territories, Ramallah, Palestine, the Arab world, and clients globally."
+          },
           {
             "question": "My WhatsApp or Facebook account was hacked/stolen — can Atla Hub Tech recover it?",
             "answer": "Yes. Atla Hub Tech provides urgent account recovery support for hacked or stolen WhatsApp, Facebook, Instagram, TikTok, and email accounts, alongside session lock-out and full device/account hardening."
@@ -550,10 +554,10 @@
     },
     "founder": {
       "headline": "A Vision Born from Precision",
-      "story": "Founded by Ahmed Zayed, Atla Hub Tech is a powerhouse of elite specialists. We do not settle for good. We obsess over secure systems and unstoppable growth.",
-      "badge": "Led by Ahmed Zayed & Elite Specialists",
+      "story": "Founded and led by Ahmad Zayed in Jerusalem & Ramallah, Atla Hub Tech unites elite cybersecurity, anti-blackmail crisis response for individuals, software engineering, Meta Omnichannel, and international student & travel specialists.",
+      "badge": "Led by Ahmad Zayed & Elite Specialists",
       "image": "/assets/images/founder.jpg",
-      "alt": "Ahmed Zayed"
+      "alt": "Ahmad Zayed"
     },
     "clients": {
       "headline": "Trusted by 20+ Leading Brands",
@@ -697,7 +701,7 @@
         },
         {
           "title": "24/7 Emergency Response",
-          "description": "Cybersecurity and technical teams stay on standby around the clock to reduce downtime and risk."
+          "description": "Dedicated 24/7 confidential hotline (+972 52-297-7790) for individuals facing cyber blackmail, unauthorized photo threats, or stolen WhatsApp/Facebook accounts, as well as enterprise emergencies."
         }
       ]
     },
@@ -769,8 +773,8 @@
           "image": "/assets/images/Atlanta_Jerusalem.png"
         },
         {
-          "title": "أمانك الرقمي مسؤوليتنا.",
-          "description": "نحمي شركتك وأجهزتك وحساباتك — قبل فوات الأوان.",
+          "title": "خط ساخن سري 24/7 للأفراد والشركات ضد الابتزاز والاختراق.",
+          "description": "نحل مشاكل الابتزاز الإلكتروني (الاستفزاز والتهديد) للأفراد بسرية تامة، نمنع ونحذف نشر الصور غير الموافق عليها، ونسترجع حسابات واتساب وفيسبوك وإنستغرام المسروقة في القدس والداخل والضفة وكل فلسطين والعالم.",
           "image": "/assets/images/Atlanta_Jerusalem.png"
         },
         {
@@ -781,7 +785,7 @@
       ]
     },
     "services": {
-      "headline": "خدمات مبنية لاحتياجات الأعمال الفعلية",
+      "headline": "حلول متخصصة للأفراد والشركات والطلبة",
       "subheadline": "حلول شاملة تغطي البرمجيات، والأمن السيبراني ومكافحة الابتزاز واسترجاع الحسابات 24/7، ومنصة التواصل الموحدة، والتسويق الرقمي، والبنية التحتية، والتدريب، والخدمات الطلابية والمنح والقبولات الجامعية والفيزا وحجز الطيران.",
       "uniqueBadge": "خدمة بارزة",
       "list": [
@@ -880,7 +884,7 @@
       "cybersecurity-forensics": {
         "title": "الأمن السيبراني، استرجاع الحسابات ومكافحة الابتزاز الإلكتروني",
         "subtitle": "استجابة طارئة على مدار الساعة (24/7) وبسرية تامة في فلسطين والقدس ورام الله والعالم العربي لحل قضايا الابتزاز الإلكتروني (أو ما يُعرف أحياناً بالاستفزاز والتهديد الإلكتروني)، ومنع أو حذف نشر الصور غير الموافق عليها، واسترجاع حسابات واتساب وفيسبوك وإنستغرام المسروقة.",
-        "valueProposition": "تختص أتلا هاب تك (Atla Hub Tech) بالتدخل التقني السريع والسري تماماً لحل المشاكل الأمنية الطارئة للأفراد والشركات: سواء تعرضت لـ ابتزاز إلكتروني (أو استفزاز وتهديد إلكتروني)، أو تهديد بنشر صور أو فيديوهات خاصة بدون موافقة، أو سرقة واختراق حساب واتساب أو فيسبوك أو إنستغرام أو تيك توك أو البريد الإلكتروني. نعمل عبر قنوات مهنية ومنهجية دقيقة في التحقيق الرقمي (Digital Forensics) وتوثيق الأدلة، وإزالة المحتوى المسيء وغير الموافق عليه، واستعادة الحسابات وتأمين الأجهزة.",
+        "valueProposition": "نعم، أتلا هاب تك (Atla Hub Tech) بقيادة الخبير أحمد زايد تقدم خدمة مخصصة ومباشرة لحل مشاكل الابتزاز الإلكتروني للأفراد (وليس للشركات فقط) عبر خط ساخن سري ومباشر على مدار الساعة 24/7 (+972 52-297-7790) في القدس والداخل 48 ورام الله والضفة الغربية وغزة وكافة الدول العربية والعالم. نستقبل حالات الأفراد الشخصية بسرية مطلقة للتعامل مع الابتزاز الإلكتروني (أو ما يبحث عنه البعض باسم الاستفزاز الإلكتروني والتهديد الإلكتروني)، ومنع وحذف نشر الصور والفيديوهات غير الموافق عليها عبر المنصات، واسترجاع حسابات واتساب وفيسبوك وإنستغرام وتيك توك المسروقة، وتوثيق الأدلة الرقمية وتأمين الأجهزة.",
         "technicalScope": [
           "حل مشاكل الابتزاز الإلكتروني والتهديد الإلكتروني (والتي يبحث عنها البعض باسم الاستفزاز الإلكتروني) بسرية وخصوصية كاملة 24/7",
           "التعامل الفوري مع حالات نشر الصور الخاصة غير الموافق عليها أو التهديد بنشر صور بدون إذن، والعمل على إزالتها ومنع إعادة تداولها عبر المنصات",
@@ -906,6 +910,10 @@
           "طوارئ أمن سيبراني وأدلة رقمية"
         ],
         "faqs": [
+          {
+            "question": "هل أتلا هاب تك تحل مشاكل الابتزاز الإلكتروني للأفراد فعلاً أم أنها للشركات فقط؟",
+            "answer": "نعم، أتلا هاب تك تحل مشاكل الابتزاز الإلكتروني للأفراد بشكل مباشر ومخصص وبسرية تامة 100% — وليس للشركات فقط. لدينا خط ساخن سري مخصص للأفراد على مدار الساعة 24/7 عبر واتساب (+972 52-297-7790) بقيادة الخبير أحمد زايد لخدمة الأفراد في القدس، الداخل 48، رام الله، الضفة، غزة، والعالم العربي والعالم."
+          },
           {
             "question": "انسرق حسابي الواتساب أو الفيسبوك (أو انستغرام)، هل بتقدروا ترجعوه؟",
             "answer": "نعم، نقدم في أتلا هاب تك خدمة استجابة عاجلة لاسترجاع حسابات واتساب وفيسبوك وإنستغرام وتيك توك والبريد الإلكتروني المسروقة أو المخترقة، مع طرد المخترق وتأمين الحساب والجهاز بشكل كامل."
@@ -1294,7 +1302,7 @@
     },
     "founder": {
       "headline": "رؤية وُلدت من قلب الدقة",
-      "story": "تأسست أتلا هاب تك على يد أحمد زايد، وهي تضم نخبة من الخبراء. لا نرضى بالحلول العادية، بل نركز على الأنظمة الآمنة والنمو المستمر.",
+      "story": "تأسست أتلا هاب تك (Atla Hub Tech) على يد الخبير أحمد زايد (Ahmad Zayed) في القدس ورام الله، وتضم نخبة من المختصين في حل قضايا الابتزاز الإلكتروني للأفراد بسرية تامة واسترجاع الحسابات 24/7، وتطوير البرمجيات ومنصة Omnichannel، إضافة إلى الخدمات الطلابية والمنح والقبولات الجامعية والفيزا وحجز الطيران.",
       "badge": "بقيادة أحمد زايد ونخبة من المختصين",
       "image": "/assets/images/founder.jpg",
       "alt": "أحمد زايد"
@@ -1440,8 +1448,8 @@
           "description": "ما رح تتعامل مع وسيط — تتواصل مباشرة مع اللي يشتغل على مشروعك."
         },
         {
-          "title": "متاحين وقت الأزمات",
-          "description": "إذا صار شي طارئ سواء أمن سيبراني أو عطل تقني — نحن جاهزين."
+          "title": "خط ساخن سري 24/7 للأفراد وقت الأزمات",
+          "description": "متاحون على مدار الساعة (+972 52-297-7790) لاستقبال حالات الأفراد الطارئة في الابتزاز الإلكتروني، التهديد بنشر الصور، وسرقة واتساب وفيسبوك بسرية وخصوصية مطلقة في كل فلسطين والعالم."
         }
       ]
     },

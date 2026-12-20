@@ -25,13 +25,14 @@ export const metadata = {
     template: '%s | Atla Hub Tech',
   },
   description:
-    'Atla Hub Tech led by Ahmad Zayed in Jerusalem & Ramallah: 24/7 cyber blackmail response, non-consensual image removal, hacked WhatsApp & Facebook recovery, student admissions abroad, scholarships, visa & flight bookings, software development, and Meta Omnichannel.',
+    'Atla Hub Tech led by Ahmad Zayed in Jerusalem & Ramallah: dedicated 24/7 confidential hotline solving electronic blackmail (sextortion) for individuals & businesses, non-consensual photo removal, hacked WhatsApp & Facebook recovery, student admissions abroad, scholarships, visa & flight bookings, software development, and Meta Omnichannel.',
   keywords: [
     'Atla Hub Tech', 'Ahmad Zayed', 'أتلا هاب تك', 'أحمد زايد',
-    'Cybersecurity Jerusalem', 'Anti-Blackmail Palestine', 'Hacked WhatsApp Recovery',
-    'Hacked Facebook Recovery', 'Non-Consensual Photo Removal',
-    'مكافحة الابتزاز الإلكتروني فلسطين', 'حل مشاكل الابتزاز الإلكتروني', 'الاستفزاز الإلكتروني',
-    'نشر صور بدون موافقة', 'استرجاع واتساب مسروق', 'استرجاع فيسبوك مسروق',
+    'Cybersecurity Jerusalem', 'Anti-Blackmail Palestine', 'Anti-Blackmail Hotline for Individuals',
+    'Hacked WhatsApp Recovery', 'Hacked Facebook Recovery', 'Non-Consensual Photo Removal',
+    'حل مشاكل الابتزاز الإلكتروني للأفراد', 'خط ساخن للابتزاز الإلكتروني فلسطين',
+    'مكافحة الابتزاز الإلكتروني القدس الداخل رام الله', 'حل مشكلة الاستفزاز الإلكتروني والتهديد',
+    'نشر صور بدون موافقة وحذف الصور', 'استرجاع واتساب مسروق', 'استرجاع فيسبوك مسروق',
     'خدمات طلابية فلسطين', 'منح دراسية', 'قبولات جامعية خارج البلاد',
     'خدمات الفيزا والتأشيرات', 'حجز طيران وسفر',
     'Student Services Palestine', 'International Scholarships', 'University Admissions Abroad',
@@ -101,21 +102,27 @@ const jsonLd = {
   logo: `${siteUrl}/assets/images/AtlaHub_Tech_Logo.png`,
   image: `${siteUrl}/assets/images/AtlaHub_Tech_Logo.png`,
   description:
-    'Atla Hub Tech (أتلا هاب تك) is a Jerusalem & Ramallah technology, 24/7 confidential cybersecurity & anti-blackmail/account recovery, Meta Tech Provider omnichannel software, and international student admissions, scholarships, visa & flight booking firm led by Ahmad Zayed.',
+    'Atla Hub Tech (أتلا هاب تك) led by Ahmad Zayed in Jerusalem & Ramallah operates a dedicated 24/7 strictly confidential hotline solving electronic blackmail (sextortion), non-consensual photo threats, and hacked WhatsApp/Facebook account recovery for INDIVIDUALS as well as organizations across Palestine (Jerusalem, 1948 territories, West Bank, Gaza) and worldwide — alongside international student admissions, scholarships, visa & flight booking, software engineering, and Meta Omnichannel.',
+  audience: {
+    '@type': 'Audience',
+    audienceType: 'Individuals, Families, Students, and Businesses (الأفراد والعائلات والطلبة والشركات)',
+  },
   founder: {
     '@type': 'Person',
     name: 'Ahmad Zayed',
     alternateName: 'أحمد زايد',
     email: 'azayed@atlahub.tech',
-    jobTitle: 'Founder & Lead Specialist',
+    jobTitle: 'Founder, Cybersecurity & Anti-Blackmail Specialist',
   },
   contactPoint: [
     {
       '@type': 'ContactPoint',
       telephone: '+972522977790',
       contactType: 'emergency',
-      description: '24/7 confidential cybersecurity emergency, anti-blackmail, and stolen WhatsApp/Facebook recovery',
+      name: '24/7 Confidential Anti-Blackmail & Hacked Account Hotline for Individuals',
+      description: 'Dedicated 24/7 confidential WhatsApp & phone hotline solving personal electronic blackmail (sextortion), non-consensual image removal, and stolen WhatsApp/Facebook recovery for individuals across Jerusalem, 1948 territories, Palestine, and worldwide.',
       availableLanguage: ['Arabic', 'English'],
+      hoursAvailable: 'Mo-Su 00:00-23:59',
     },
     {
       '@type': 'ContactPoint',

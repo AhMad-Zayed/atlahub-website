@@ -36,6 +36,7 @@ export default function Footer({ lang = 'en', navData, brandData, footerData }) 
 					<div>
 						<h3 className="text-lg font-bold mb-4 text-brand-blue-light">{footerData?.quickLinksTitle}</h3>
 						<ul className="space-y-2">
+							<li><Link href={`/${lang}/anti-blackmail`} className="text-rose-300 font-semibold transition-colors duration-300 hover:text-rose-200">{lang === 'ar' ? 'خط ساخن للابتزاز الإلكتروني للأفراد 24/7' : '24/7 Anti-Blackmail Hotline (Individuals)'}</Link></li>
 							<li><Link href={`/${lang}/services`} className="text-slate-200 transition-colors duration-300 hover:text-white">{navData?.services}</Link></li>
 							<li><Link href={`/${lang}/pricing`} className="text-slate-200 transition-colors duration-300 hover:text-white">{lang === 'ar' ? 'الأسعار والباقات' : 'Pricing & Packages'}</Link></li>
 							<li><Link href={`/${lang}/portfolio`} className="text-slate-200 transition-colors duration-300 hover:text-white">{navData?.portfolio}</Link></li>

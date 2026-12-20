@@ -38,6 +38,8 @@ export default function sitemap() {
   ];
 
   const servicePages = [
+    { url: `${siteUrl}/ar/anti-blackmail`, lastModified: now, changeFrequency: 'weekly', priority: 1.0 },
+    { url: `${siteUrl}/en/anti-blackmail`, lastModified: now, changeFrequency: 'weekly', priority: 1.0 },
     { url: `${siteUrl}/en/services`, lastModified: now, changeFrequency: 'weekly', priority: 0.95 },
     { url: `${siteUrl}/ar/services`, lastModified: now, changeFrequency: 'weekly', priority: 0.95 },
     ...serviceIds.flatMap((id) => [
