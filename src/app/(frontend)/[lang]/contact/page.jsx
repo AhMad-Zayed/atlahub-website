@@ -101,6 +101,12 @@ export default async function ContactPage({ params }) {
             <h1 className="mt-4 font-cairo text-4xl font-bold leading-tight md:text-6xl">
               {isAr ? 'تواصل مع فريق أتلا هاب تك مباشرة' : 'Contact Atla Hub Tech Directly'}
             </h1>
+            <div className="mt-5 flex flex-wrap gap-3">
+              <a href="#contact" className="rounded-full bg-cyan-300 px-5 py-3 font-bold text-slate-950">{isAr ? 'أرسل طلبك' : 'Send an inquiry'}</a>
+              <a href="tel:+972522977790" className="rounded-full border border-white/40 px-5 py-3 font-bold text-white">
+                {isAr ? 'اتصل بنا' : 'Call us'} <bdi dir="ltr">+972 52-297-7790</bdi>
+              </a>
+            </div>
             <p className="mt-5 font-tajawal text-lg leading-8 text-slate-300">
               {isAr
                 ? 'سواء كنت بحاجة لتدخل عاجل وسري في قضية ابتزاز إلكتروني أو سرقة واتساب/فيسبوك، أو ترغب بالتقديم لمنحة دراسية وقبول جامعي وفيزا وحجز طيران، أو تبحث عن شريك لتطوير مشروعك التقني — نحن هنا على مدار الساعة.'

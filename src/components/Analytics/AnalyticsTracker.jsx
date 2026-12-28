@@ -1,10 +1,16 @@
 'use client';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { intent, track } from '@/lib/acquisition.mjs';
 
 export default function AnalyticsTracker() {
   const pathname = usePathname();
+  const [qa,setQA] = useState('');
+  useEffect(() => {
+    const confirm = event => setQA(event.detail);
+    window.addEventListener('atla_qa_event',confirm);
+    return () => window.removeEventListener('atla_qa_event',confirm);
+  }, []);
   useEffect(() => {
     const view = () => track('page_view');
     function click(event) {
@@ -21,5 +27,5 @@ export default function AnalyticsTracker() {
       window.removeEventListener('atla_consent_accepted',view);
     };
   }, [pathname]);
-  return null;
+  return qa ? <output className="pointer-events-none fixed start-2 bottom-1 z-40 bg-slate-950 p-1 text-xs text-white">QA · event saved · {qa}</output> : null;
 }

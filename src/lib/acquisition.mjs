@@ -84,5 +84,9 @@ export function track(type, service) {
   const id = services.includes(service) ? service : path.split('/')[3];
   const body = {type,path,visit,service:services.includes(id) ? id : ''};
   fetch('/api/analytics/track',{method:'POST',headers:{'Content-Type':'application/json'},
-    body:JSON.stringify(body),keepalive:true}).catch(()=>{});
+    body:JSON.stringify(body),keepalive:true}).then(response=>{
+      if (visit.source === 'atlahub-test' && response?.status === 201) {
+        window.dispatchEvent(new CustomEvent('atla_qa_event',{detail:type}));
+      }
+    }).catch(()=>{});
 }
