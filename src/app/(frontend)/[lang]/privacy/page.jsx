@@ -170,6 +170,9 @@ export default async function PrivacyPolicyPage({ params }) {
         <p>{lang === 'ar'
           ? 'بموافقتك نسجل مصدر الزيارة والحملة وصفحة الدخول والبلد والمدينة التقريبية ونوع الجهاز والصفحات ونقرات التواصل. نربط هذه البيانات بطلب التواصل. يمكنك الرفض أو تغيير قرارك من إعدادات الخصوصية أسفل الصفحة.'
           : 'With your permission we record campaign, source, landing page, approximate city and country, device information, pages and contact actions. We link these details to your inquiry. You can decline or change your choice under Privacy settings in the footer.'}</p>
+        <p>{lang === 'ar'
+          ? 'يمكنك الموافقة بشكل منفصل على مشاركة بيانات الاستخدام مع Google Analytics، مثل زيارات الصفحات وتفاعلات الموقع ومصدر الحملة وإتمام الطلب. لا نرسل نص الطلب أو معلومات الاتصال ضمن حدث الطلب. يمكنك سحب موافقتك من إعدادات الخصوصية.'
+          : 'A separate optional choice lets Google Analytics measure page views, site interactions, traffic sources and completed inquiries. Our inquiry event excludes contact details and message text. Change your choice in Privacy settings.'}</p>
         <p>Our website remembers your preference in a cookie. The visit identifier in tab storage expires after 30 minutes of inactivity. Account login cookies are separate.</p>
       </section>
 

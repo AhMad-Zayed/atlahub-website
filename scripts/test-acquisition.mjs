@@ -65,3 +65,30 @@ test('each service has a price, localized topic and a form choice',()=>{
     }
   }
 });
+
+test('GA4 requires a separate opt-in, excludes private pages and sends no inquiry details', async()=>{
+  const {mayMeasure, syncGoogle, googleAction, measurementId} = await import('../src/lib/google-measurement.mjs');
+  for (const url of ['https://preview.example.org/ar',root+'/client',root+'/anti-blackmail',root+'/careers',
+    root+'/contact?service=cybersecurity-forensics',root+'?email=joe@example.com',root+'?utm_source=a@b.com']) {
+    assert.equal(mayMeasure(url),false);
+  }
+  assert.equal(mayMeasure(root+'?utm_source=instagram'),true);
+  let loaded=0;
+  globalThis.location = new URL(root);
+  globalThis.window = {};
+  globalThis.document = {cookie:'atla_consent=accepted',referrer:'',createElement:()=>({}),head:{appendChild(){loaded++;}}};
+  syncGoogle();
+  assert.equal(loaded,0);
+  document.cookie += '; atla_ga=accepted';
+  syncGoogle();
+  syncGoogle();
+  assert.equal(loaded,1);
+  googleAction('generate_lead','training');
+  assert.deepEqual(window.dataLayer.at(-1)[2],{send_to:measurementId,service_category:'training'});
+  const count=window.dataLayer.length;
+  googleAction('whatsapp_click','cybersecurity-forensics');
+  document.cookie='atla_consent=rejected';
+  syncGoogle();
+  googleAction('phone_click');
+  assert.equal(window.dataLayer.length,count);
+});

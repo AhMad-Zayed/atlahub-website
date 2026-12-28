@@ -2,14 +2,16 @@
 import { useState, useEffect } from 'react';
 import { usePathname } from 'next/navigation';
 import { allowed, forgetVisit, publicPath } from '@/lib/acquisition.mjs';
+import { googleAllowed } from '@/lib/google-measurement.mjs';
 import { motion, AnimatePresence } from 'framer-motion';
 
 export default function CookieConsent() {
   const [show, setShow] = useState(false);
+  const [google,setGoogle] = useState(false);
   const path = usePathname();
   const ar = path?.startsWith('/ar');
   useEffect(() => {
-    const open = () => setShow(true);
+    const open = () => { setGoogle(googleAllowed()); setShow(true); };
     window.addEventListener('atla_preferences',open);
     return () => window.removeEventListener('atla_preferences',open);
   }, []);
@@ -25,6 +27,8 @@ export default function CookieConsent() {
     const previous = allowed();
     if (verdict !== "accepted") forgetVisit();
     document.cookie = `atla_consent=${verdict}; path=/; max-age=${60 * 60 * 24 * 365}; samesite=lax`;
+    document.cookie = 'atla_ga=' + (verdict === 'accepted' && google ? 'accepted' : 'rejected') + '; path=/; max-age=31536000; samesite=lax';
+    window.dispatchEvent(new Event('atla_google_change'));
     setShow(false);
     
     if (!previous && verdict === 'accepted') {
@@ -49,8 +53,13 @@ export default function CookieConsent() {
                 <p className="mt-1 font-tajawal text-sm leading-6 text-slate-300">
                   {ar ? 'هل تسمح بقياس الزيارات ومصدر الحملة ونقرات التواصل وربطها بطلبك؟ يمكنك التواصل حتى لو رفضت.' : 'May we measure visits, campaigns and contact clicks and link them to your inquiry? You can contact us either way.'}
                 </p>
+                <label className="mt-3 flex cursor-pointer items-start gap-2 text-sm leading-6 text-slate-200">
+                  <input type="checkbox" className="mt-1 h-4 w-4 shrink-0 accent-cyan-400" checked={google} onChange={event=>setGoogle(event.target.checked)} />
+                  {ar ? 'اختياري، أوافق أيضاً على مشاركة بيانات استخدام الموقع مع Google Analytics لقياس الزيارات والطلبات.' : 'Optional. Also share site usage with Google Analytics to measure traffic and inquiries.'}
+                </label>
+                <a className="text-xs text-cyan-200 underline" href={ar ? '/ar/privacy#cookies' : '/en/privacy#cookies'}>{ar ? 'الخصوصية' : 'Privacy'}</a>
               </div>
-              <div className="flex shrink-0 flex-row gap-3 md:flex-row">
+              <div className="flex shrink-0 flex-wrap gap-3 md:flex-col">
                 <button
                   onClick={() => handleConsent('rejected')}
                   className="rounded-full border border-white/10 bg-white/[0.04] px-5 py-2.5 font-tajawal text-sm font-semibold text-slate-300 transition hover:bg-white/10 hover:text-white"
