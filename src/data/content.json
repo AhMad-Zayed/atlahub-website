@@ -17,12 +17,12 @@
       "langAr": "AR"
     },
     "hero": {
-      "ctaPrimary": "Start Your Project",
-      "ctaSecondary": "View Results",
+      "ctaPrimary": "Request a quote",
+      "ctaSecondary": "See our work",
       "slides": [
         {
-          "title": "Jerusalem Vision, Global Domination.",
-          "description": "Deploy elite tech solutions worldwide. We engineer your growth from Jerusalem to Atlanta.",
+          "title": "Help customers find you and get in touch",
+          "description": "We build websites and online stores, run local campaigns and connect customers to your team on WhatsApp.",
           "image": "/assets/images/Atlanta_Jerusalem.png"
         },
         {
@@ -764,12 +764,12 @@
       "langAr": "عر"
     },
     "hero": {
-      "ctaPrimary": "ابدأ مشروعك",
+      "ctaPrimary": "اطلب عرض سعر",
       "ctaSecondary": "شاهد أعمالنا",
       "slides": [
         {
-          "title": "من القدس، للعالم.",
-          "description": "نبني حلولاً تقنية حقيقية تخدم أعمالك وتحل مشاكلك الفعلية.",
+          "title": "من أول بحث حتى أول طلب",
+          "description": "نصمّم موقعاً يشرح خدماتك ويُسهّل طلب عرض سعر، ونربط حملاتك بمحادثات العملاء على واتساب.",
           "image": "/assets/images/Atlanta_Jerusalem.png"
         },
         {

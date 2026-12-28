@@ -1,72 +1,47 @@
-'use strict';
-'use client';
-
-import Link from 'next/link';
 import Image from 'next/image';
-import { Swiper, SwiperSlide } from 'swiper/react';
-import { Pagination, Autoplay, EffectFade } from 'swiper/modules';
+import Link from 'next/link';
+import { ArrowUpRight, Code, TrendingUp, MessageSquare } from 'lucide-react';
 
-import 'swiper/css';
-import 'swiper/css/pagination';
-import 'swiper/css/effect-fade';
+const paths = [
+  ['software-development', Code, 'موقع أو متجر', 'Website or store', 'اعرض خدماتك واستقبل الطلبات', 'Show your work and take orders'],
+  ['digital-marketing-creative', TrendingUp, 'تسويق رقمي', 'Digital marketing', 'حوّل اهتمام الجمهور إلى استفسارات', 'Turn interest into inquiries'],
+  ['omnichannel', MessageSquare, 'إدارة رسائل العملاء', 'Customer inbox', 'اجمع محادثات فريقك في مكان واحد', 'Keep team conversations together'],
+];
 
-export default function HeroSlider({ data }) {
-  const slides = data?.slides || [];
+export default function HomeHero({data,lang}) {
+  const ar = lang === 'ar';
   return (
-    <section className="relative h-screen w-full bg-brand-dark overflow-hidden" id="hero" data-analytics-section="hero">
-      <div className="absolute inset-0 z-0 bg-tech-pattern" />
-
-      <Swiper
-        modules={[Pagination, Autoplay, EffectFade]}
-        effect={'fade'}
-        speed={1000}
-        loop={true}
-        autoplay={{
-          delay: 5000,
-          disableOnInteraction: false,
-        }}
-        pagination={{
-          clickable: true,
-          renderBullet: (index, className) => {
-            return `<span class="${className} !bg-brand-azure shadow-[0_0_10px_rgba(0,123,255,0.8)]"></span>`;
-          },
-        }}
-        className="h-full w-full"
-      >
-        {slides.map((slide, index) => {
-          const HeadingTag = index === 0 ? 'h1' : 'h2';
-          return (
-            <SwiperSlide key={index} className="relative h-full w-full">
-              <Image
-                src={slide.image}
-                alt={slide.title}
-                fill
-                className="object-cover"
-                priority={index === 0}
-              />
-              <div className="absolute inset-0 bg-brand-dark/70 mix-blend-multiply" />
-              <div className="absolute inset-0 flex flex-col justify-center items-center text-center px-6 md:px-20">
-                <div className="text-white max-w-3xl transition-opacity duration-700">
-                  <HeadingTag className="font-cairo text-4xl sm:text-5xl md:text-6xl font-extrabold mb-5 leading-tight md:leading-[1.25]">
-                    {slide.title}
-                  </HeadingTag>
-                  <p className="font-tajawal text-base sm:text-xl md:text-2xl text-blue-100 mb-8 leading-relaxed">
-                    {slide.description}
-                  </p>
-                  <div className="flex flex-wrap justify-center gap-4">
-                    <Link href="#contact" className="inline-flex items-center justify-center font-tajawal font-bold bg-brand-azure text-white px-8 py-3 rounded-full shadow-[0_0_20px_rgba(0,123,255,0.5)] hover:shadow-[0_0_35px_rgba(0,123,255,0.8)] hover:-translate-y-1 transition-all duration-300">
-                      {data?.ctaPrimary}
-                    </Link>
-                    <Link href="#portfolio" className="inline-flex items-center justify-center font-tajawal font-bold border border-white/20 bg-white/5 backdrop-blur-md text-white px-8 py-3 rounded-full hover:bg-white/10 hover:border-white/40 hover:shadow-[0_0_20px_rgba(255,255,255,0.1)] transition-all duration-300">
-                      {data?.ctaSecondary}
-                    </Link>
-                  </div>
-                </div>
-              </div>
-            </SwiperSlide>
-          );
-        })}
-      </Swiper>
+    <section className="relative isolate overflow-hidden bg-slate-950 text-white" id="hero">
+      <Image src={data.slides[0].image} alt="" fill priority sizes="100vw" className="object-cover opacity-30" />
+      <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/50 to-slate-950/60" />
+      <div className="container relative mx-auto max-w-6xl px-5 pb-12 pt-32 md:pb-16 md:pt-44">
+        <p className="mb-5 flex items-center gap-3 text-sm font-bold text-cyan-200">
+          <span className="h-px w-10 bg-cyan-300" />{ar ? 'أتلا هاب تك  ·  رام الله والقدس' : 'AtlaHub Tech  ·  Ramallah & Jerusalem'}
+        </p>
+        <h1 className="max-w-4xl font-cairo text-4xl font-extrabold leading-[1.35] tracking-tight md:text-6xl md:leading-[1.25]">{data.slides[0].title}</h1>
+        <p className="mt-5 max-w-2xl text-lg leading-8 text-slate-200 md:text-xl">{data.slides[0].description}</p>
+        <div className="mt-7 flex flex-wrap gap-3 font-bold">
+          <Link href="#contact" className="rounded-full bg-cyan-300 px-6 py-3 text-slate-950 hover:bg-cyan-200">{data.ctaPrimary}</Link>
+          <Link href="#portfolio" className="rounded-full border border-white/40 px-6 py-3 hover:bg-white/10">{data.ctaSecondary}</Link>
+        </div>
+        <nav aria-label={ar ? 'حلول الشركات' : 'Business services'} className="mt-10 grid gap-3 md:grid-cols-3">
+          {paths.map(([id,Icon,titleAr,title,lineAr,line]) => (
+            <Link key={id} href={`/${lang}/services/${id}`} className="flex items-center gap-3 rounded-2xl border border-white/20 bg-slate-900/90 p-4 hover:border-cyan-300">
+              <Icon className="h-6 w-6 shrink-0 text-cyan-300" />
+              <span className="flex-1"><strong className="text-lg">{ar ? titleAr : title}</strong>
+                <span className="block text-sm text-slate-300">{ar ? lineAr : line}</span>
+              </span>
+              <ArrowUpRight className="h-5 w-5 text-cyan-200 rtl:-scale-x-100" />
+            </Link>
+          ))}
+        </nav>
+        <div className="mt-6 flex flex-wrap gap-x-6 gap-y-3 text-sm font-bold text-slate-200">
+          <Link href={`/${lang}/services/student-services-travel`}>{ar ? 'الدراسة والسفر' : 'Study and travel'}</Link>
+          <Link href={`/${lang}/pricing`}>{ar ? 'الأسعار والباقات' : 'Pricing'}</Link>
+          <Link className="text-rose-200" href={`/${lang}/anti-blackmail`}>{ar ? 'طوارئ الحسابات والابتزاز' : 'Urgent account support'}</Link>
+          <Link href={`/${lang}/services`}>{ar ? 'كل الخدمات' : 'All services'}</Link>
+        </div>
+      </div>
     </section>
   );
 }

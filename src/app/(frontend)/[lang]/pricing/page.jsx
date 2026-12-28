@@ -1,3 +1,4 @@
+import { chatLink } from '@/lib/offers.mjs';
 import Link from 'next/link';
 import { ArrowUpRight, CheckCircle2, ShieldAlert } from 'lucide-react';
 import content from '@/data/content.json';
@@ -297,7 +298,7 @@ export default async function PricingPage({ params }) {
 
                 <div className="mt-8 flex flex-wrap gap-3">
                   <a
-                    href="https://wa.me/972522977790"
+                    data-service={pkg.id} href={chatLink(pkg.id, isAr)}
                     target="_blank"
                     rel="noreferrer"
                     className="inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-brand-blue to-brand-blue-light px-5 py-2.5 font-cairo text-sm font-bold text-white transition hover:opacity-95"
