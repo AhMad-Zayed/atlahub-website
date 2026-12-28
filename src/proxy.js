@@ -62,18 +62,19 @@ export async function proxy(request) {
   const userAgent = request.headers.get('user-agent') || '';
   const isCrawler = CRAWLER_RE.test(userAgent);
 
-  // Route Arabic-speaking human visitors on "/" directly to "/ar"
-  if (path === '/' && !isCrawler) {
-    const acceptLang = (request.headers.get('accept-language') || '').trim();
-    if (/^ar\b/i.test(acceptLang)) {
-      return NextResponse.redirect(new URL('/ar', request.url), 307);
-    }
+  if (path === '/' && ['GET','HEAD'].includes(request.method)) {
+    const url = request.nextUrl.clone();
+    url.pathname = !isCrawler && /^ar\b/i.test(request.headers.get('accept-language') || '') ? '/ar' : '/en';
+    const response = NextResponse.redirect(url,307);
+    response.headers.set('Cache-Control','private, no-store');
+    response.headers.set('Vary','Accept-Language, Accept');
+    return response;
   }
 
   const langMatch = path.match(/^\/(en|ar)(?:\/|$)/);
   const currentLang = langMatch?.[1] || 'en';
   const existingUid = request.cookies.get('atla_uid')?.value;
-  const atlaUid = isCrawler ? '' : (existingUid || crypto.randomUUID());
+  const atlaUid = isCrawler || request.cookies.get('atla_consent')?.value !== 'accepted' ? '' : (existingUid || crypto.randomUUID());
   const fingerprintCookie = request.cookies.get('atla_fp')?.value || '';
   const requestHeaders = new Headers(request.headers);
   requestHeaders.set('x-current-lang', currentLang);
