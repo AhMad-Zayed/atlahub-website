@@ -5,6 +5,7 @@ import { allowed, forgetVisit, publicPath } from '@/lib/acquisition.mjs';
 import { motion, AnimatePresence } from 'framer-motion';
 
 export default function CookieConsent() {
+  const [show, setShow] = useState(false);
   const path = usePathname();
   const ar = path?.startsWith('/ar');
   useEffect(() => {
@@ -12,15 +13,13 @@ export default function CookieConsent() {
     window.addEventListener('atla_preferences',open);
     return () => window.removeEventListener('atla_preferences',open);
   }, []);
-  const [show, setShow] = useState(false);
-
   useEffect(() => {
     const consent = document.cookie.split('; ').find(row => row.startsWith('atla_consent='));
-    if (!consent) {
+    if (!consent && publicPath(path)) {
       const timer = setTimeout(() => setShow(true), 1500);
       return () => clearTimeout(timer);
     }
-  }, []);
+  }, [path]);
 
   const handleConsent = (verdict) => {
     const previous = allowed();
@@ -35,7 +34,7 @@ export default function CookieConsent() {
 
   return (
     <AnimatePresence>
-      {show && publicPath(path) && (
+      {show && (publicPath(path) || path?.endsWith('/anti-blackmail') || path?.endsWith('/services/cybersecurity-forensics')) && (
         <motion.div
           initial={{ y: 100, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}

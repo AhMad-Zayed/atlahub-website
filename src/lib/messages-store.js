@@ -105,14 +105,20 @@ async function sendLeadEmail(record) {
       auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS },
     });
 
-    await transporter.sendMail({
-      from: fromEmail,
-      to: toEmail,
-      replyTo: record.email || undefined,
-      subject,
-      text,
-    });
-    return true;
+    try {
+      await transporter.sendMail({
+        from: fromEmail,
+        to: toEmail,
+        replyTo: record.email || undefined,
+        subject,
+        text,
+      });
+      return true;
+    } catch (error) {
+      // Switch provider only on a definitive failure before delivery.
+      if (!process.env.RESEND_API_KEY || !['EAUTH','EDNS','ECONNECTION'].includes(error?.code)) throw error;
+      console.warn('SMTP unavailable, using configured fallback', error.code);
+    }
   }
 
   if (process.env.RESEND_API_KEY) {
@@ -134,8 +140,7 @@ async function sendLeadEmail(record) {
       }),
     });
     if (!response.ok) {
-      const errText = await response.text().catch(() => '');
-      throw new Error(`Resend API ${response.status}: ${errText}`);
+      throw Object.assign(new Error('Notification rejected'),{code:'RESEND_' + response.status});
     }
     return true;
   }
@@ -221,6 +226,7 @@ export async function saveContactMessage(payload) {
   try {
     emailed = await sendLeadEmail(nextMessage);
     if (emailed) mailStatus = 'accepted';
+    else console.warn('Contact email notification unconfigured');
   } catch (error) {
     mailStatus = 'failed';
     console.error('Email notification failed', error?.code);
