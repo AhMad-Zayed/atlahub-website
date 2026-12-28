@@ -1,7 +1,8 @@
+import { contactSmtp } from '@/lib/notification-mail.mjs';
 import CampaignTools from './CampaignTools';
 
 export default function AcquisitionReport({ traffic, inquiries }) {
-  const smtp = Boolean(process.env.SMTP_HOST && process.env.SMTP_USER && process.env.SMTP_PASS);
+  const smtp = Boolean(contactSmtp(process.env));
   const resend = Boolean(process.env.RESEND_API_KEY);
   const bySource = new Map();
   for (const row of [...(traffic?.channels || []), ...(inquiries || [])]) {
@@ -13,7 +14,7 @@ export default function AcquisitionReport({ traffic, inquiries }) {
       <h2 className="text-xl font-bold">Acquisition · last 30 days</h2>
       <p className="mt-2 text-sm leading-6 text-slate-300">Visits and clicks require consent. Inquiries count saved forms, including unattributed requests. A WhatsApp or phone click only opens the app. Test campaigns are excluded from totals.</p>
       <p className="mt-3 rounded-xl bg-white/5 p-3 text-sm">
-        {smtp || resend ? 'Email settings present. Check the status beside each saved message. Accepted means the mail service took the message. Inbox delivery is separate.' : 'Email notifications are off. Configure SMTP or Resend in Vercel. Check the Lead Inbox for saved requests.'}
+        {smtp || resend ? 'Inquiry email settings present. Check the status beside each saved message. Accepted means the mail service took the message. Inbox delivery is separate.' : 'Inquiry email is off. Configure the contact mailbox or Resend in Vercel. Check the Lead Inbox for saved requests.'}
       </p>
       {!traffic && <p role="alert" className="text-amber-300">Traffic storage unavailable. Check the database connection and permissions.</p>}
       {!inquiries && <p role="alert" className="text-amber-300">Inquiry counts unavailable. Check inbox storage and email.</p>}

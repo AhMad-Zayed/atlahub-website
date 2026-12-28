@@ -1,3 +1,4 @@
+import { contactSmtp } from './notification-mail.mjs';
 import { promises as fs } from 'fs';
 import path from 'path';
 import nodemailer from 'nodemailer';
@@ -92,17 +93,12 @@ async function sendLeadEmail(record) {
   const subject = `[AtlaHub Lead] ${record.service} — ${record.name}`;
   const text = buildLeadEmailText(record);
 
-  if (process.env.SMTP_HOST && process.env.SMTP_USER && process.env.SMTP_PASS) {
-    const port = Number(process.env.SMTP_PORT || 465);
-    const secure = process.env.SMTP_SECURE ? process.env.SMTP_SECURE === 'true' : port === 465;
-    const fromEmail = process.env.CONTACT_FROM_EMAIL || `Atla Hub Tech Website <${process.env.SMTP_USER}>`;
-
+  const smtp = contactSmtp(process.env);
+  if (smtp) {
+    const fromEmail = process.env.CONTACT_FROM_EMAIL || `Atla Hub Tech Website <${smtp.auth.user}>`;
     const transporter = nodemailer.createTransport({
+      ...smtp,
       connectionTimeout: 6000, greetingTimeout: 6000, socketTimeout: 10000,
-      host: process.env.SMTP_HOST,
-      port,
-      secure,
-      auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS },
     });
 
     try {

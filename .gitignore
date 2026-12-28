@@ -4,3 +4,8 @@ node_modules
 .env.local
 .DS_Store
 *.log
+
+# Local application records and CVs
+/src/data/private-careers/
+/src/data/career-applications.json
+/public/uploads/careers/
