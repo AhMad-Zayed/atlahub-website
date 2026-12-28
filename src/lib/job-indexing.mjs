@@ -76,8 +76,12 @@ async function notify(fetcher, target, token) {
   const previous = await request(fetcher, API + '/metadata?url=' + encodeURIComponent(target.url), { headers });
   if (previous.ok) {
     const data = await previous.json();
-    const last = Date.parse(data.latestUpdate?.notifyTime);
-    if (last >= target.changed && !(Date.parse(data.latestRemove?.notifyTime) > last)) {
+    // The REST schema uses camelCase and Google's usage guide shows snake_case.
+    const update = data.latestUpdate ?? data.latest_update;
+    const removal = data.latestRemove ?? data.latest_remove;
+    const last = Date.parse(update?.notifyTime ?? update?.notify_time);
+    const removed = Date.parse(removal?.notifyTime ?? removal?.notify_time);
+    if (last >= target.changed && !(removed > last)) {
       return 'unchanged';
     }
   } else if (previous.status !== 404) {

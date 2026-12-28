@@ -83,3 +83,13 @@ test('avoids publishing after failed metadata checks, noindex, or missing job ma
     assert.ok(rows.every(r => r.status === (config.metadata ? 'metadata_error_429' : 'live_check_failed')));
   }
 });
+
+test('recognizes the alternate timestamp format in the Google usage guide', async () => {
+  const metadata = { latest_update: { notify_time: '2026-12-20T00:00:00.123456789Z' } };
+  const { fetcher, sent } = mock({ metadata });
+  await syncJobs([job], account, fetcher, now);
+  assert.equal(sent.length, 0);
+  metadata.latest_remove = { notify_time: '2026-12-23T00:00:00Z' };
+  await syncJobs([job], account, fetcher, now);
+  assert.equal(sent.length, 2);
+});
