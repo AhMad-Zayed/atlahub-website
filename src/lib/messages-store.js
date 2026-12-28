@@ -5,7 +5,9 @@ import prisma from '@/lib/prisma';
 
 const MESSAGES_FILE_PATH = path.join(process.cwd(), 'src/data/messages.json');
 
+let columnsReady = false;
 async function ensureContactTable() {
+  if (columnsReady) return;
   await prisma.$executeRawUnsafe(`
     CREATE TABLE IF NOT EXISTS contact_messages (
       id VARCHAR(64) PRIMARY KEY,
@@ -18,6 +20,15 @@ async function ensureContactTable() {
       created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
     )
   `);
+  try {
+    await prisma.$executeRawUnsafe(`
+      ALTER TABLE contact_messages ADD COLUMN IF NOT EXISTS attribution JSONB,
+        ADD COLUMN IF NOT EXISTS mail_status VARCHAR(24)
+    `);
+    columnsReady = true;
+  } catch (error) {
+    console.warn('Using original inbox schema', error?.code);
+  }
 }
 
 async function persistMessageToPostgres(record) {
@@ -26,6 +37,14 @@ async function persistMessageToPostgres(record) {
   }
 
   await ensureContactTable();
+  if (columnsReady) {
+    await prisma.$executeRaw`
+      INSERT INTO contact_messages (id, name, email, phone, service, message, page_path, created_at, attribution, mail_status)
+      VALUES (${record.id}, ${record.name}, ${record.email}, ${record.phone || null}, ${record.service},
+        ${record.message}, ${record.page_path}, ${record.created_at}::timestamptz,
+        ${JSON.stringify(record.attribution)}::jsonb, 'pending')`;
+    return true;
+  }
   await prisma.$executeRawUnsafe(
     `
       INSERT INTO contact_messages (id, name, email, phone, service, message, page_path, created_at)
@@ -60,6 +79,7 @@ function buildLeadEmailText(record) {
     '--------------------------------------------------------------------',
     'الرسالة / Message:',
     record.message,
+    record.attribution ? ['Campaign',record.attribution.source,record.attribution.medium,record.attribution.campaign,record.attribution.landing].filter(Boolean).join(' · ') : null,
     '--------------------------------------------------------------------',
     'لوحة الإدارة / Admin Portal: https://www.atlahub.tech/ar/admin/dashboard',
   ]
@@ -78,6 +98,7 @@ async function sendLeadEmail(record) {
     const fromEmail = process.env.CONTACT_FROM_EMAIL || `Atla Hub Tech Website <${process.env.SMTP_USER}>`;
 
     const transporter = nodemailer.createTransport({
+      connectionTimeout: 6000, greetingTimeout: 6000, socketTimeout: 10000,
       host: process.env.SMTP_HOST,
       port,
       secure,
@@ -87,7 +108,7 @@ async function sendLeadEmail(record) {
     await transporter.sendMail({
       from: fromEmail,
       to: toEmail,
-      replyTo: record.email,
+      replyTo: record.email || undefined,
       subject,
       text,
     });
@@ -98,6 +119,7 @@ async function sendLeadEmail(record) {
     const fromEmail = process.env.CONTACT_FROM_EMAIL || 'Atla Hub Tech <onboarding@resend.dev>';
     const recipients = toEmail.split(',').map((s) => s.trim()).filter(Boolean);
     const response = await fetch('https://api.resend.com/emails', {
+      signal: AbortSignal.timeout(10000),
       method: 'POST',
       headers: {
         Authorization: `Bearer ${process.env.RESEND_API_KEY}`,
@@ -106,7 +128,7 @@ async function sendLeadEmail(record) {
       body: JSON.stringify({
         from: fromEmail,
         to: recipients,
-        reply_to: record.email,
+        reply_to: record.email || undefined,
         subject,
         text,
       }),
@@ -153,11 +175,12 @@ export async function getContactMessages() {
       await ensureContactTable();
       const rows = await prisma.$queryRawUnsafe(`
         SELECT id, name, email, phone, service, message, page_path, created_at
-        FROM contact_messages
+          , to_jsonb(c)->'attribution' AS attribution, to_jsonb(c)->>'mail_status' AS mail_status
+        FROM contact_messages c
         ORDER BY created_at DESC
         LIMIT 200
       `);
-      if (Array.isArray(rows) && rows.length > 0) {
+      if (Array.isArray(rows)) {
         return rows.map((row) => ({
           ...row,
           phone: row.phone || '',
@@ -165,7 +188,7 @@ export async function getContactMessages() {
         }));
       }
     } catch (dbError) {
-      console.error('Failed to read contact messages from Postgres:', dbError);
+      throw dbError;
     }
   }
 
@@ -176,6 +199,7 @@ export async function getContactMessages() {
 export async function saveContactMessage(payload) {
   const nextMessage = {
     id: `msg_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+    attribution: payload.attribution || null,
     name: String(payload.name || '').trim(),
     email: String(payload.email || '').trim(),
     phone: String(payload.phone || '').trim(),
@@ -188,35 +212,30 @@ export async function saveContactMessage(payload) {
   let savedToDb = false;
   let savedToDisk = false;
   let emailed = false;
-  const errors = [];
-
   try {
     savedToDb = await persistMessageToPostgres(nextMessage);
-  } catch (dbError) {
-    errors.push(`DB: ${dbError?.message || dbError}`);
-    console.error('Contact message Postgres persistence failed:', dbError);
+  } catch (error) {
+    console.error('Inbox storage failed', error?.code);
   }
-
+  let mailStatus = 'unconfigured';
   try {
     emailed = await sendLeadEmail(nextMessage);
-  } catch (mailError) {
-    errors.push(`Email: ${mailError?.message || mailError}`);
-    console.error('Contact message email notification failed:', mailError);
+    if (emailed) mailStatus = 'accepted';
+  } catch (error) {
+    mailStatus = 'failed';
+    console.error('Email notification failed', error?.code);
   }
-
-  try {
-    savedToDisk = await writeDiskMessage(nextMessage);
-  } catch (diskError) {
-    // Expected on Vercel read-only filesystem (EROFS)
-    if (diskError?.code !== 'EROFS' && diskError?.code !== 'EACCES') {
-      errors.push(`Disk: ${diskError?.message || diskError}`);
-      console.error('Contact message disk persistence failed:', diskError);
+  if (savedToDb && columnsReady) {
+    try {
+      await prisma.$executeRaw`UPDATE contact_messages SET mail_status = ${mailStatus} WHERE id = ${nextMessage.id}`;
+    } catch (error) {
+      console.warn('Notification status unavailable', error?.code);
     }
   }
-
-  if (!savedToDb && !emailed && !savedToDisk) {
-    throw new Error(`Failed to persist or deliver contact message (${errors.join('; ')})`);
+  if (!savedToDb && process.env.NODE_ENV === 'development') {
+    savedToDisk = await writeDiskMessage(nextMessage).catch(()=>false);
   }
+  if (!savedToDb && !emailed && !savedToDisk) throw new Error('No durable delivery channel');
 
   return {
     ...nextMessage,

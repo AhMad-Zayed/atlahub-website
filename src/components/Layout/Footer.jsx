@@ -1,3 +1,4 @@
+import { PrivacyChoices } from '@/components/Analytics/CookieConsent';
 import Link from 'next/link';
 import Image from 'next/image';
 import logo from '@/assets/images/AtlaHub_Tech_Logo.png';
@@ -46,6 +47,7 @@ export default function Footer({ lang = 'en', navData, brandData, footerData }) 
 								<li><Link href={`/${lang}/careers`} className="text-slate-200 transition-colors duration-300 hover:text-white">{navData?.careers || (lang === 'ar' ? 'الوظائف' : 'Careers')}</Link></li>
 							)}
 							<li><Link href={`/${lang}/privacy`} className="text-slate-200 transition-colors duration-300 hover:text-white">{lang === 'ar' ? 'سياسة الخصوصية' : 'Privacy Policy'}</Link></li>
+							<li><PrivacyChoices ar={lang==='ar'} /></li>
 							<li><Link href="/llms.txt" className="text-slate-300 text-xs font-mono transition-colors duration-300 hover:text-brand-blue-light">llms.txt (AI Guide)</Link></li>
 							<li><Link href={`/${lang}/admin/login`} className="text-slate-200 transition-colors duration-300 hover:text-brand-blue-light">{footerData?.adminPortal}</Link></li>
 						</ul>
@@ -79,15 +81,6 @@ export default function Footer({ lang = 'en', navData, brandData, footerData }) 
 									className="hover:text-brand-blue-light transition-colors"
 								>
 									LinkedIn
-								</a>
-								<span aria-hidden="true">·</span>
-								<a
-									href="https://www.facebook.com/AtlaHub"
-									target="_blank"
-									rel="noopener noreferrer"
-									className="hover:text-brand-blue-light transition-colors"
-								>
-									Facebook
 								</a>
 								<span aria-hidden="true">·</span>
 								<a

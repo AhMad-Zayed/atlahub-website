@@ -1,14 +1,8 @@
 import { NextResponse } from 'next/server';
-import { headers } from 'next/headers';
 import { UAParser } from 'ua-parser-js';
 import crypto from 'crypto';
 import prisma from '@/lib/prisma';
-import { trackBehaviorEvent } from '@/lib/analytics-store';
-
-function sha256Hex(value) {
-  const salt = process.env.JWT_SECRET || 'fallback-salt';
-  return crypto.createHash('sha256').update(String(value || '') + salt).digest('hex');
-}
+import { cleanVisit, actions, services, publicPath } from '@/lib/acquisition.mjs';
 
 let tableEnsured = false;
 
@@ -33,50 +27,28 @@ async function ensureAnalyticsTable() {
 }
 
 export async function POST(request) {
+  if (request.cookies.get('atla_consent')?.value !== 'accepted' || request.headers.get('sec-fetch-site') === 'cross-site') {
+    return new Response(null, {status:204});
+  }
+  const body = Number(request.headers.get('content-length')) > 4096 ? null : await request.json().catch(()=>null);
+  const visit = cleanVisit(body?.visit);
+  const path = publicPath(body?.path);
+  if (!path || !visit || !actions.includes(body?.type) || body.service === services[0]) {
+    return NextResponse.json({ok:false}, {status:400});
+  }
   try {
-    const body = await request.json().catch(() => ({}));
-    const reqHeaders = await headers();
-
-    const rawUa = reqHeaders.get('user-agent') || '';
-    const parser = new UAParser(rawUa);
-    const result = parser.getResult();
-
-    const country = reqHeaders.get('x-vercel-ip-country') || body.metadata?.country || 'unknown';
-    const city = reqHeaders.get('x-vercel-ip-city') || body.metadata?.city || 'unknown';
-    const rawIp = reqHeaders.get('x-forwarded-for') || reqHeaders.get('x-real-ip') || '127.0.0.1';
-    const ipHash = sha256Hex(rawIp);
-    const eventId = `evt_${Date.now()}_${crypto.randomBytes(3).toString('hex')}`;
-
-    if (process.env.DATABASE_URL) {
-      try {
-        await ensureAnalyticsTable();
-        await prisma.$executeRawUnsafe(
-          `
-            INSERT INTO site_analytics_events (id, ip_hash, country, city, device, os, browser, event_type, page_path, metadata)
-            VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10::jsonb)
-          `,
-          eventId,
-          ipHash,
-          country,
-          city,
-          result.device.type || 'desktop',
-          result.os.name || 'unknown',
-          result.browser.name || 'unknown',
-          String(body.type || 'page_view').slice(0, 64),
-          String(body.path || body.page_path || '/').slice(0, 255),
-          JSON.stringify(body || {})
-        );
-        return NextResponse.json({ ok: true, id: eventId }, { status: 201 });
-      } catch (dbErr) {
-        // Fallback silently to memory store so visitor browsers never get 500 errors
-        console.warn('Analytics DB write fallback:', dbErr?.message || dbErr);
-      }
-    }
-
-    const fallback = await trackBehaviorEvent(body, reqHeaders);
-    return NextResponse.json({ ok: true, id: fallback.event_id || eventId }, { status: 201 });
-  } catch (error) {
-    console.warn('Analytics tracking skipped:', error?.message || error);
-    return NextResponse.json({ ok: false }, { status: 202 });
+    const country = request.headers.get('x-vercel-ip-country')?.slice(0,2) || 'unknown';
+    const city = request.headers.get('x-vercel-ip-city')?.slice(0,128) || 'unknown';
+    const ua = new UAParser(request.headers.get('user-agent') || '').getResult();
+    const metadata = JSON.stringify({visit,service:services.includes(body.service) ? body.service : ''});
+    await ensureAnalyticsTable();
+    await prisma.$executeRaw`
+      INSERT INTO site_analytics_events (id, ip_hash, country, city, device, os, browser, event_type, page_path, metadata)
+      VALUES (${crypto.randomUUID()}, '', ${country}, ${city}, ${ua.device.type || 'desktop'},
+        ${ua.os.name || 'unknown'}, ${ua.browser.name || 'unknown'}, ${body.type}, ${path}, ${metadata}::jsonb)`;
+    return NextResponse.json({ok:true}, {status:201});
+  } catch (err) {
+    console.warn('Traffic storage unavailable',err?.code);
+    return NextResponse.json({ok:false},{status:503});
   }
 }
