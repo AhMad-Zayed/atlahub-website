@@ -1,3 +1,4 @@
+import { offers, chatLink } from '@/lib/offers.mjs';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import content from '@/data/content.json';
@@ -77,6 +78,8 @@ export default async function ServiceDetailPage({ params }) {
   const portfolio = await getMergedPortfolio(pageContent.portfolio);
   const serviceOverview = pageContent.services?.list?.find((item) => item.id === id);
   const serviceDetail = pageContent.serviceDetails?.[id];
+  const ar = lang === 'ar';
+  const formUrl = `/${lang}/contact?service=${id}#contact`;
   const isTrainingService = id === 'training';
   const categoryIds = getPortfolioCategoriesForService(id, portfolio);
   const featuredCategories = categoryIds
@@ -172,6 +175,17 @@ export default async function ServiceDetailPage({ params }) {
             <p className="mt-6 max-w-3xl text-lg leading-8 text-slate-200">
               {serviceDetail.subtitle}
             </p>
+            <div className="mt-6 max-w-2xl border-s-2 border-cyan-300 ps-4">
+              <p className="leading-7 text-slate-100">{offers[id][ar ? 0 : 1]}</p>
+              <div className="mt-5 flex flex-wrap gap-3 font-bold">
+                <Link href={formUrl} data-service={id} className="rounded-full bg-cyan-300 px-5 py-3 text-slate-950 hover:bg-cyan-200">
+                  {id === 'cybersecurity-forensics' ? (ar ? 'اطلب تواصلاً خاصاً' : 'Request a private reply') : (ar ? 'اطلب عرض سعر' : 'Request a quote')}
+                </Link>
+                <a href={chatLink(id, ar)} data-service={id} target="_blank" rel="noreferrer" className="rounded-full border border-emerald-300 px-5 py-3 text-emerald-200 hover:bg-emerald-950">
+                  {ar ? 'اسأل على واتساب' : 'Ask on WhatsApp'}
+                </a>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -235,7 +249,7 @@ export default async function ServiceDetailPage({ params }) {
               <p className="mt-4 leading-7 text-gray-200">{serviceOverview.description}</p>
               <div className="mt-6 flex flex-wrap gap-3">
                 <a
-                  href="https://wa.me/972522977790"
+                  data-service={id} href={chatLink(id, ar)}
                   target="_blank"
                   rel="noreferrer"
                   className="inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-brand-blue to-brand-blue-light px-5 py-3 font-cairo text-sm font-bold text-white transition hover:opacity-95"
@@ -252,7 +266,7 @@ export default async function ServiceDetailPage({ params }) {
                   <ArrowUpRight className="h-4 w-4" />
                 </a>
                 <Link
-                  href={`/${lang}/contact`}
+                  data-service={id} href={formUrl}
                   className="inline-flex items-center gap-2 rounded-lg border border-white/20 bg-white/5 px-5 py-3 font-cairo text-sm font-bold text-white transition hover:bg-white/10"
                 >
                   <span>{lang === 'ar' ? 'نموذج التواصل' : 'Contact Form'}</span>

@@ -1,49 +1,21 @@
 import { NextResponse } from 'next/server';
 import { saveContactMessage } from '@/lib/messages-store';
-import { dispatchLeadEvent } from '@/lib/analytics-store';
+import { contactInput } from '@/lib/contact-input.mjs';
 
 export async function POST(request) {
+  if (request.headers.get('sec-fetch-site') === 'cross-site' ||
+      !request.headers.get('content-type')?.includes('application/json') ||
+      Number(request.headers.get('content-length')) > 32768) {
+    return NextResponse.json({message:'Invalid request'}, {status:400});
+  }
+  const data = await request.json().catch(()=>null);
+  const input = contactInput(data, request.cookies.get('atla_consent')?.value === 'accepted');
+  if (!input) return NextResponse.json({message:'Check your contact details.'}, {status:400});
   try {
-    const { name, email, phone, service, message, fingerprint, page_path } = await request.json();
-
-    // Basic validation
-    if (!name || !email || !service || !message) {
-      return NextResponse.json(
-        { message: 'Missing required fields' },
-        { status: 400 }
-      );
-    }
-
-    const saved = await saveContactMessage({ name, email, phone, service, message, page_path });
-    await dispatchLeadEvent(
-      {
-        event_name: 'ContactLead',
-        fingerprint: String(fingerprint || ''),
-        page_path: String(page_path || '/'),
-        payload: {
-          service,
-          has_phone: Boolean(phone),
-          email_domain: String(email || '').split('@')[1] || '',
-        },
-      },
-      request.headers,
-    );
-
-    return NextResponse.json(
-      {
-        message: 'Contact request received successfully',
-        id: saved.id,
-        savedToDb: saved.savedToDb,
-        emailed: saved.emailed,
-      },
-      { status: 201 }
-    );
-
+    const {id,savedToDb,emailed,attribution} = await saveContactMessage(input);
+    return NextResponse.json({id,savedToDb,emailed,attributed:!!attribution}, {status:201});
   } catch (error) {
-    console.error('Failed to save contact:', error);
-    return NextResponse.json(
-      { message: 'Internal Server Error' },
-      { status: 500 }
-    );
+    console.error('Failed to accept inquiry', error?.code);
+    return NextResponse.json({message:'Please try WhatsApp or email.'},{status:503});
   }
 }

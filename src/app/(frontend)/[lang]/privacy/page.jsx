@@ -68,7 +68,7 @@ export default async function PrivacyPolicyPage({ params }) {
     <LegalLayout
       title="Privacy Policy"
       subtitle="We are committed to protecting your privacy. This policy explains how we collect, use, and safeguard your information."
-      lastUpdated="July 22, 2026"
+      lastUpdated="December 28, 2026"
       sections={SECTIONS}
       lang={lang}
     >
@@ -146,7 +146,7 @@ export default async function PrivacyPolicyPage({ params }) {
           <li><strong>Security & Fraud Prevention:</strong> To detect, investigate, and prevent fraudulent activity, abuse, and unauthorized access.</li>
           <li><strong>Communications:</strong> To send transactional emails (confirmations, invoices, password resets), product updates, and — with your consent — marketing communications.</li>
           <li><strong>Legal Compliance:</strong> To comply with applicable laws, regulations, legal processes, and law enforcement requests.</li>
-          <li><strong>Analytics & Reporting:</strong> To generate aggregated, anonymized insights about usage trends. Such data cannot be used to identify you personally.</li>
+          <li><strong>Analytics & Reporting:</strong> To measure usage and connect consented campaign information to submitted inquiries.</li>
         </ul>
       </section>
 
@@ -167,20 +167,10 @@ export default async function PrivacyPolicyPage({ params }) {
 
       <section id="cookies">
         <h2>5. Cookies & Tracking Technologies</h2>
-        <h3>5.1 Types of Cookies We Use</h3>
-        <ul>
-          <li><strong>Strictly Necessary Cookies:</strong> Required for the Service to function (e.g., session authentication). These cannot be disabled.</li>
-          <li><strong>Performance & Analytics Cookies:</strong> Help us understand how users interact with the Service (e.g., Google Analytics). Data is aggregated and anonymized where possible.</li>
-          <li><strong>Functional Cookies:</strong> Remember your preferences (e.g., language, timezone) to improve your experience.</li>
-          <li><strong>Marketing & Retargeting Cookies:</strong> Used on our marketing website to deliver relevant advertisements. These may include cookies set by Meta (Facebook Pixel) and TikTok (TikTok Pixel). See Section 6 for details.</li>
-        </ul>
-        <h3>5.2 Cookie Management</h3>
-        <p>
-          When you first visit our marketing website, we display a cookie consent banner. You can
-          accept or decline non-essential cookies at any time through your browser settings or our
-          Cookie Preference Center. Disabling certain cookies may affect the functionality of the
-          Service.
-        </p>
+        <p>{lang === 'ar'
+          ? 'بموافقتك نسجل مصدر الزيارة والحملة وصفحة الدخول والبلد والمدينة التقريبية ونوع الجهاز والصفحات ونقرات التواصل. نربط هذه البيانات بطلب التواصل. يمكنك الرفض أو تغيير قرارك من إعدادات الخصوصية أسفل الصفحة.'
+          : 'With your permission we record campaign, source, landing page, approximate city and country, device information, pages and contact actions. We link these details to your inquiry. You can decline or change your choice under Privacy settings in the footer.'}</p>
+        <p>Our website remembers your preference in a cookie. The visit identifier in tab storage expires after 30 minutes of inactivity. Account login cookies are separate.</p>
       </section>
 
       <hr />

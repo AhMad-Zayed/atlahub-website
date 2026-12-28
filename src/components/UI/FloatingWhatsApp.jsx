@@ -1,8 +1,9 @@
 'use client';
 
+import { chatLink } from '@/lib/offers.mjs';
 import { useState } from 'react';
 import { usePathname } from 'next/navigation';
-import { MessageCircle, X, ShieldAlert, Plane, Code } from 'lucide-react';
+import { MessageCircle, X, ShieldAlert, Plane, Code, TrendingUp, MessageSquare, GraduationCap, Server } from 'lucide-react';
 
 export default function FloatingWhatsApp({ lang = 'en' }) {
   const pathname = usePathname() || '';
@@ -14,49 +15,16 @@ export default function FloatingWhatsApp({ lang = 'en' }) {
   }
 
   const isAr = pathname.startsWith('/ar') || lang === 'ar';
-  const whatsappNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '972522977790';
-
-  const quickActions = isAr
-    ? [
-        {
-          icon: ShieldAlert,
-          accent: 'text-rose-400 bg-rose-500/15',
-          title: 'طوارئ ابتزاز إلكتروني / سرقة حساب (سري 24/7)',
-          msg: 'مرحباً أتلا هاب تك، لدي حالة طارئة وسرية (ابتزاز إلكتروني أو سرقة واتساب/فيسبوك) وأحتاج مساعدة فورية.',
-        },
-        {
-          icon: Plane,
-          accent: 'text-sky-400 bg-sky-500/15',
-          title: 'خدمات طلابية، منح، قبولات جامعية، فيزا وحجز طيران',
-          msg: 'مرحباً أتلا هاب تك، أريد الاستفسار عن الخدمات الطلابية والمنح والقبولات الجامعية والفيزا وحجز الطيران.',
-        },
-        {
-          icon: Code,
-          accent: 'text-emerald-400 bg-emerald-500/15',
-          title: 'برمجيات، منصة Omnichannel، تسويق أو تدريب',
-          msg: 'مرحباً أتلا هاب تك، أريد الاستفسار عن خدمات البرمجة / منصة التواصل الموحدة / التسويق الرقمي.',
-        },
-      ]
-    : [
-        {
-          icon: ShieldAlert,
-          accent: 'text-rose-400 bg-rose-500/15',
-          title: '24/7 Cyber Blackmail / Hacked Account Emergency',
-          msg: 'Hello Atla Hub Tech, I have an urgent confidential cybersecurity emergency (blackmail or stolen WhatsApp/Facebook) and need immediate help.',
-        },
-        {
-          icon: Plane,
-          accent: 'text-sky-400 bg-sky-500/15',
-          title: 'Student Admissions, Scholarships, Visa & Flights',
-          msg: 'Hello Atla Hub Tech, I would like to inquire about international university admissions, scholarships, visa services, and flight booking.',
-        },
-        {
-          icon: Code,
-          accent: 'text-emerald-400 bg-emerald-500/15',
-          title: 'Software, Meta Omnichannel, Marketing or Training',
-          msg: 'Hello Atla Hub Tech, I would like to discuss a software, Omnichannel WhatsApp API, digital marketing, or training inquiry.',
-        },
-      ];
+  const quickActions = [
+    ['software-development', Code, 'المواقع والمتاجر والتطبيقات', 'Websites, stores and apps'],
+    ['digital-marketing-creative', TrendingUp, 'التسويق الرقمي والمحتوى', 'Digital marketing and content'],
+    ['student-services-travel', Plane, 'الدراسة والسفر', 'Study and travel'],
+    ['omnichannel', MessageSquare, 'منصة المحادثات', 'Team inbox'],
+    ['training', GraduationCap, 'التدريب', 'Training'],
+    ['infrastructure', Server, 'الاستضافة والبريد', 'Hosting and email'],
+    ['cybersecurity-forensics', ShieldAlert, 'طوارئ الحسابات والابتزاز', 'Urgent account support'],
+  ].map(([id,icon,ar,en]) => ({ id, icon, title:isAr ? ar : en,
+    accent:id === 'cybersecurity-forensics' ? 'bg-rose-400/15 text-rose-300' : 'bg-cyan-400/15 text-cyan-300' }));
 
   return (
     <div className="fixed bottom-5 end-5 z-50 flex flex-col items-end gap-3 font-tajawal">
@@ -83,13 +51,13 @@ export default function FloatingWhatsApp({ lang = 'en' }) {
               <X className="h-4 w-4" />
             </button>
           </div>
-          <div className="space-y-2 p-3">
+          <div className="max-h-[55dvh] overflow-y-auto space-y-2 p-3">
             {quickActions.map((item) => {
               const Icon = item.icon;
               return (
                 <a
                   key={item.title}
-                  href={`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(item.msg)}`}
+                  data-service={item.id} href={chatLink(item.id, isAr)}
                   target="_blank"
                   rel="noreferrer"
                   className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.03] p-3 text-start transition hover:border-emerald-400/40 hover:bg-white/[0.07]"

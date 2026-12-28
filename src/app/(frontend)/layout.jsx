@@ -165,7 +165,6 @@ const jsonLd = {
       areaServed: ['PS', 'JO', 'IL', 'AE', 'SA', 'Worldwide'],
       sameAs: [
         'https://www.linkedin.com/company/atlahub-tech',
-        'https://www.facebook.com/AtlaHub',
         'https://github.com/AhMad-Zayed',
       ],
       knowsAbout: [

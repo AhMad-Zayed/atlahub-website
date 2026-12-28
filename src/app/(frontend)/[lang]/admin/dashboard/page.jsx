@@ -30,10 +30,9 @@ import { PORTFOLIO_CATEGORIES, getPortfolioItems } from '@/lib/portfolio-admin';
 import { getPipelineProjects } from '@/lib/onboarding';
 import { getContactMessages } from '@/lib/messages-store';
 import content from '@/data/content.json';
-import prisma from '@/lib/prisma';
+import { trafficReport, inquiryReport } from '@/lib/traffic';
 import CreateEliteProjectModal from '@/components/Admin/CreateEliteProjectModal';
-import UserJourneyMap from '@/components/Admin/UserJourneyMap';
-import LiveSessionFeed from '@/components/Admin/LiveSessionFeed';
+import AcquisitionReport from '@/components/Admin/AcquisitionReport';
 
 export const dynamic = 'force-dynamic';
 
@@ -80,72 +79,12 @@ export default async function DashboardPage({ params }) {
   const enContent = content.en || {};
   const arContent = content.ar || {};
   const portfolioItems = await getPortfolioItems().catch(() => []);
-  const contactMessages = await getContactMessages().catch(() => []);
-
-  let totalSessions = 0;
-  let totalEvents = 0;
-  let leads = 0;
-  let projectEngagement = 0;
-  let trendsByEvent = [];
-  let recentEvents = [];
-  let recentSessions = [];
-
-  try {
-    totalSessions = await prisma.session.count();
-    totalEvents = await prisma.event.count();
-
-    leads = await prisma.event.count({
-      where: { type: { contains: 'lead', mode: 'insensitive' } },
-    });
-
-    projectEngagement = await prisma.event.count({
-      where: { target: { contains: 'project', mode: 'insensitive' } },
-    });
-
-    trendsByEvent = await prisma.event.groupBy({
-      by: ['type'],
-      _count: {
-        id: true,
-      },
-    });
-
-    recentEvents = await prisma.event.findMany({
-      orderBy: { timestamp: 'desc' },
-      take: 20,
-      include: { session: true },
-    });
-
-    recentSessions = await prisma.session.findMany({
-      orderBy: { startTime: 'desc' },
-      take: 15,
-      include: { events: true },
-    });
-  } catch (analyticsError) {
-    console.warn('Dashboard analytics query fallback:', analyticsError?.code || analyticsError?.message);
-  }
-
-  const analyticsSummary = {
-    totals: {
-      total_reach: totalSessions,
-      project_engagement: projectEngagement,
-      unique_identities: totalSessions, 
-      qualified_leads: leads,
-    },
-    technicalInterestHeatmap: trendsByEvent.map((trend) => ({
-      section: trend.type,
-      interactions: trend._count.id,
-      clicks: 0,
-      avg_dwell_seconds: 0,
-    })),
-    userJourneyTimeline: recentEvents.map((ev) => ({
-      created_at: ev.timestamp.toISOString(),
-      visitor: ev.session?.ipHash?.slice(0, 8) || 'Anonymous',
-      project: ev.target || 'Global',
-      action: ev.type,
-      dwell_ms: 0,
-      source_host: ev.session?.referrer || 'direct',
-    })),
-  };
+  const contactMessages = await getContactMessages().catch(() => null);
+  const [traffic, inquiries] = await Promise.all([
+    trafficReport().catch(() => null),
+    inquiryReport().catch(() => null),
+  ]);
+  const total = (rows,key) => rows?.reduce((count,row) => count + row[key], 0) ?? '—';
   const logoutAction = handleLogout.bind(null, lang);
   const updateSiteAction = updateSiteSections.bind(null, lang);
   const addItemAction = addPortfolioItem.bind(null, lang);
@@ -166,10 +105,10 @@ export default async function DashboardPage({ params }) {
   const adminUsers = await getAdminUsers(lang).catch(() => []);
   const currentAdminUser = await getCurrentAdminUser(lang).catch(() => ({ id: null, username: 'admin' }));
   const executiveStats = [
-    { label: 'Total Reach', value: analyticsSummary?.totals?.total_reach || 0, color: 'text-cyan-300' },
-    { label: 'Project Engagement', value: analyticsSummary?.totals?.project_engagement || 0, color: 'text-pink-300' },
-    { label: 'Unique Identities', value: analyticsSummary?.totals?.unique_identities || 0, color: 'text-emerald-300' },
-    { label: 'Qualified Leads', value: analyticsSummary?.totals?.qualified_leads || 0, color: 'text-amber-300' },
+    { label: 'Visits · 30d', value: total(traffic?.channels,'sessions'), color: 'text-cyan-300' },
+    { label: 'WhatsApp clicks · 30d', value: total(traffic?.channels,'whatsapp'), color: 'text-pink-300' },
+    { label: 'Call clicks · 30d', value: total(traffic?.channels,'calls'), color: 'text-emerald-300' },
+    { label: 'Saved forms · 30d', value: total(inquiries,'inquiries'), color: 'text-amber-300' },
   ];
 
   return (
@@ -179,13 +118,13 @@ export default async function DashboardPage({ params }) {
       <div className="pointer-events-none absolute bottom-0 left-1/3 h-96 w-96 rounded-full bg-[radial-gradient(circle,rgba(245,158,11,0.2),transparent_60%)] blur-3xl" />
 
       <div className="relative mx-auto max-w-[1700px]">
-        <div className="grid gap-6 lg:grid-cols-[260px_1fr]">
+        <div className="grid gap-6 lg:grid-cols-[260px_minmax(0,1fr)]">
           <aside className="rounded-[1.75rem] border border-white/10 bg-slate-950/80 p-5 shadow-[0_30px_120px_rgba(15,23,42,0.45)] backdrop-blur-xl lg:sticky lg:top-6 lg:h-[calc(100vh-3rem)]">
             <p className="font-tajawal text-xs uppercase tracking-[0.34em] text-slate-400">Elite Navigation</p>
             <h2 className="mt-3 font-cairo text-2xl font-bold text-white">Command Center</h2>
             <nav className="mt-6 space-y-3 font-tajawal text-sm text-slate-200">
               <a href="#overview" className="block rounded-2xl border border-white/10 bg-slate-900/70 px-4 py-3 transition hover:border-cyan-400/40 hover:bg-slate-800/80 hover:text-cyan-300">Overview</a>
-              <a href="#journey-map" className="block rounded-2xl border border-white/10 bg-slate-900/70 px-4 py-3 transition hover:border-pink-400/40 hover:bg-slate-800/80 hover:text-pink-300">User Journey</a>
+              <a href="#journey-map" className="block rounded-2xl border border-white/10 bg-slate-900/70 px-4 py-3 transition hover:border-pink-400/40 hover:bg-slate-800/80 hover:text-pink-300">Acquisition</a>
               <a href="#core-editor" className="block rounded-2xl border border-white/10 bg-slate-900/70 px-4 py-3 transition hover:border-cyan-400/40 hover:bg-slate-800/80 hover:text-cyan-300">Core Content</a>
               <a href="#portfolio-hub" className="block rounded-2xl border border-white/10 bg-slate-900/70 px-4 py-3 transition hover:border-amber-400/40 hover:bg-slate-800/80 hover:text-amber-300">Portfolio Hub</a>
               <a href="#pipeline-management" className="block rounded-2xl border border-white/10 bg-slate-900/70 px-4 py-3 transition hover:border-emerald-400/40 hover:bg-slate-800/80 hover:text-emerald-300">Pipeline Management</a>
@@ -196,7 +135,7 @@ export default async function DashboardPage({ params }) {
             </nav>
             <div className="mt-6 rounded-2xl border border-cyan-400/20 bg-cyan-400/10 p-4">
               <p className="font-tajawal text-xs uppercase tracking-[0.24em] text-cyan-200">Server Status</p>
-              <p className="mt-2 font-cairo text-lg font-semibold text-white">Live Operational</p>
+              <p className="mt-2 font-cairo text-lg font-semibold text-white">{traffic && inquiries ? 'Reports available' : 'Check reports'}</p>
             </div>
           </aside>
 
@@ -236,24 +175,9 @@ export default async function DashboardPage({ params }) {
               ))}
             </div>
 
-            <div className="grid gap-8 xl:grid-cols-[1.25fr_0.75fr]">
+            <div className="grid gap-8 xl:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)]">
               <div className="space-y-8">
-                <section id="journey-map" className="rounded-[2rem] border border-white/10 bg-slate-950/80 p-6 shadow-[0_25px_80px_rgba(14,165,233,0.18)] backdrop-blur-xl">
-                  <div className="mb-6">
-                    <p className="font-tajawal text-xs uppercase tracking-[0.35em] text-cyan-300">
-                      Performance Intelligence
-                    </p>
-                    <h2 className="mt-3 text-2xl font-bold text-white">User Journey Map</h2>
-                    <p className="mt-2 font-tajawal text-sm text-slate-300">
-                      Advanced behavioral analytics with fingerprint trust scoring, heatmap events, and CAPI-ready lead queue.
-                    </p>
-                  </div>
-                  <UserJourneyMap summary={analyticsSummary} />
-                </section>
-
-                <section className="mt-8">
-                  <LiveSessionFeed sessions={recentSessions} />
-                </section>
+                <AcquisitionReport traffic={traffic} inquiries={inquiries} />
 
                 <section id="core-editor" className="rounded-[2rem] border border-white/10 bg-slate-950/80 p-6 shadow-[0_25px_80px_rgba(56,189,248,0.14)] backdrop-blur-xl">
                   <div className="mb-6">
@@ -970,7 +894,9 @@ export default async function DashboardPage({ params }) {
                   </p>
                   <h2 className="mt-3 text-2xl font-bold">Recent Messages</h2>
                   <div className="mt-5 space-y-4">
-                    {contactMessages.map((msg) => (
+                    {!contactMessages && <p role="alert">Inbox unavailable. Check database configuration.</p>}
+                    {contactMessages?.length === 0 && <p>No saved messages yet.</p>}
+                    {contactMessages?.map((msg) => (
                       <div
                         key={msg.id}
                         className="rounded-[1.4rem] border border-white/10 bg-slate-950/80 p-4 shadow-[0_20px_60px_rgba(15,23,42,0.18)] backdrop-blur-xl"
@@ -989,6 +915,13 @@ export default async function DashboardPage({ params }) {
                           </div>
                           <p className="font-tajawal text-xs text-slate-500 dark:text-slate-400">
                             {formatStableDate(msg.created_at)}
+                          </p>
+                        </div>
+                        <div className="my-3 break-words text-sm text-cyan-200">
+                          {msg.attribution ? <p>{[msg.attribution.source, msg.attribution.medium, msg.attribution.campaign,
+                            msg.attribution.content, msg.attribution.landing, msg.attribution.id?.slice(0,8)].filter(Boolean).join(' · ')}</p> : <p>Unattributed inquiry</p>}
+                          <p className={['failed','unconfigured'].includes(msg.mail_status) ? 'text-amber-300' : 'text-slate-300'}>
+                            Email notification · {msg.mail_status || 'unknown'}
                           </p>
                         </div>
                         {msg.phone ? (

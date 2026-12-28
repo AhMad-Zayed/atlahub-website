@@ -68,7 +68,6 @@ export default async function ContactPage({ params }) {
       email: 'info@atlahub.tech',
       sameAs: [
         'https://www.linkedin.com/company/atlahub-tech',
-        'https://www.facebook.com/AtlaHub',
         'https://github.com/AhMad-Zayed',
       ],
       address: {
@@ -102,6 +101,12 @@ export default async function ContactPage({ params }) {
             <h1 className="mt-4 font-cairo text-4xl font-bold leading-tight md:text-6xl">
               {isAr ? 'تواصل مع فريق أتلا هاب تك مباشرة' : 'Contact Atla Hub Tech Directly'}
             </h1>
+            <div className="mt-5 flex flex-wrap gap-3">
+              <a href="#contact" className="rounded-full bg-cyan-300 px-5 py-3 font-bold text-slate-950">{isAr ? 'أرسل طلبك' : 'Send an inquiry'}</a>
+              <a href="tel:+972522977790" className="rounded-full border border-white/40 px-5 py-3 font-bold text-white">
+                {isAr ? 'اتصل بنا' : 'Call us'} <bdi dir="ltr">+972 52-297-7790</bdi>
+              </a>
+            </div>
             <p className="mt-5 font-tajawal text-lg leading-8 text-slate-300">
               {isAr
                 ? 'سواء كنت بحاجة لتدخل عاجل وسري في قضية ابتزاز إلكتروني أو سرقة واتساب/فيسبوك، أو ترغب بالتقديم لمنحة دراسية وقبول جامعي وفيزا وحجز طيران، أو تبحث عن شريك لتطوير مشروعك التقني — نحن هنا على مدار الساعة.'
@@ -111,7 +116,7 @@ export default async function ContactPage({ params }) {
 
           <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-4 text-start">
             <a
-              href="https://wa.me/972522977790"
+              data-service="cybersecurity-forensics" href="https://wa.me/972522977790"
               target="_blank"
               rel="noreferrer"
               className="rounded-2xl border border-rose-500/35 bg-rose-950/25 p-6 transition hover:border-rose-400"
@@ -131,9 +136,9 @@ export default async function ContactPage({ params }) {
               <h2 className="mt-4 font-cairo text-lg font-bold text-white">
                 {isAr ? 'البريد الإلكتروني' : 'Email Addresses'}
               </h2>
-              <p className="mt-2 font-mono text-sm text-slate-200">info@atlahub.tech</p>
-              <p className="mt-1 font-mono text-xs text-slate-400">azayed@atlahub.tech</p>
-              <p className="mt-1 font-mono text-xs text-slate-400">career@atlahub.tech</p>
+              <p className="mt-2 font-mono text-sm text-slate-200"><a href="mailto:info@atlahub.tech">info@atlahub.tech</a></p>
+              <p className="mt-1 font-mono text-xs text-slate-400"><a href="mailto:azayed@atlahub.tech">azayed@atlahub.tech</a></p>
+              <p className="mt-1 font-mono text-xs text-slate-400"><a href="mailto:career@atlahub.tech">career@atlahub.tech</a></p>
             </div>
 
             <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-6">

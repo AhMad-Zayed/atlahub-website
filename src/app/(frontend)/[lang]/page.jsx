@@ -39,10 +39,10 @@ export async function generateMetadata({ params }) {
   if (isAr) {
     return {
       title: {
-        absolute: 'أتلا هاب تك (AtlaHub) | أمن سيبراني وابتزاز، برمجيات وسفر',
+        absolute: 'أتلا هاب تك | تصميم مواقع وتسويق رقمي في رام الله والقدس',
       },
       description:
-        'أتلا هاب تك (AtlaHub Tech / AtlaHub) بقيادة أحمد زايد: خط ساخن سري 24/7 لحل الابتزاز الإلكتروني واسترجاع واتساب وفيسبوك للأفراد، خدمات طلابية ومنح وقبولات وفيزا وطيران، وبرمجيات.',
+        'نصمم مواقع ومتاجر ونخطط لحملات تسويق رقمي في رام الله والقدس. استعرض أعمال أتلا هاب تك وأسعار الخدمات واطلب عرضاً يناسب مشروعك.',
       alternates: {
         canonical: `${siteUrl}/ar`,
         languages: { en: `${siteUrl}/en`, ar: `${siteUrl}/ar`, 'x-default': `${siteUrl}/en` },
@@ -53,9 +53,9 @@ export async function generateMetadata({ params }) {
         locale: 'ar_PS',
         alternateLocale: 'en_US',
         url: `${siteUrl}/ar`,
-        title: 'أتلا هاب تك (AtlaHub) | أمن سيبراني وابتزاز، برمجيات وسفر',
+        title: 'أتلا هاب تك | تصميم مواقع وتسويق رقمي في رام الله والقدس',
         description:
-          'خط ساخن سري 24/7 للأفراد والشركات لحل الابتزاز الإلكتروني واسترجاع الحسابات، خدمات طلابية ومنح وفيزا وحجز طيران، وبرمجيات. بقيادة أحمد زايد.',
+          'نصمم مواقع ومتاجر ونخطط لحملات تسويق رقمي في رام الله والقدس. استعرض أعمال أتلا هاب تك وأسعار الخدمات واطلب عرضاً يناسب مشروعك.',
         images: ogImages,
       },
     };
@@ -63,10 +63,10 @@ export async function generateMetadata({ params }) {
 
   return {
     title: {
-      absolute: 'AtlaHub Tech (AtlaHub) | Anti-Blackmail, Software & Travel',
+      absolute: 'AtlaHub Tech | Websites & Digital Marketing in Ramallah and Jerusalem',
     },
     description:
-      'AtlaHub Tech (AtlaHub / AtlaHubTech) led by Ahmad Zayed in Jerusalem & Ramallah: 24/7 individual anti-blackmail & WhatsApp/Facebook recovery, student admissions, visas & flights, software & Meta Omnichannel.',
+      'Explore AtlaHub websites, online stores and digital marketing in Ramallah and Jerusalem. See projects and starting prices or request a quote.',
     alternates: {
       canonical: `${siteUrl}/en`,
       languages: { en: `${siteUrl}/en`, ar: `${siteUrl}/ar`, 'x-default': `${siteUrl}/en` },
@@ -77,9 +77,9 @@ export async function generateMetadata({ params }) {
       locale: 'en_US',
       alternateLocale: 'ar_PS',
       url: `${siteUrl}/en`,
-      title: 'AtlaHub Tech (AtlaHub) | Anti-Blackmail, Software & Travel',
+      title: 'AtlaHub Tech | Websites & Digital Marketing in Ramallah and Jerusalem',
       description:
-        'AtlaHub Tech from Jerusalem & Ramallah: 24/7 anti-blackmail & account recovery for individuals, student admissions, visas & flights, software, and Meta Omnichannel.',
+        'Explore AtlaHub websites, online stores and digital marketing in Ramallah and Jerusalem. See projects and starting prices or request a quote.',
       images: ogImages,
     },
   };
@@ -103,7 +103,7 @@ export default async function Home({ params }) {
         brandData={pageContent.brand}
         hasActiveCareers={hasActiveJobs}
       />
-      <Hero data={pageContent.hero} />
+      <Hero data={pageContent.hero} lang={lang} />
       <section
         aria-label={lang === 'ar' ? 'خط ساخن سري 24/7 لحل مشاكل الابتزاز الإلكتروني للأفراد' : '24/7 Confidential Anti-Blackmail Hotline for Individuals'}
         className="border-y border-rose-500/30 bg-gradient-to-r from-rose-950 via-[#150d1c] to-slate-950 text-white"
@@ -117,8 +117,8 @@ export default async function Home({ params }) {
             </p>
             <p className="mt-1 font-tajawal text-xs text-slate-300 md:text-sm">
               {lang === 'ar'
-                ? 'نخدم الأفراد مباشرة بسرية تامة 100% في القدس والداخل (48) ورام الله والضفة وغزة وكل العالم — تقييم أولي مجاني بإشراف الخبير أحمد زايد.'
-                : 'Directly serving individuals (not just companies) with 100% privacy across Jerusalem, 1948 territories, Palestine & worldwide — free initial assessment led by Ahmad Zayed.'}
+                ? 'نخدم الأفراد مباشرة بسرية في القدس والداخل (48) ورام الله والضفة وغزة وكل العالم — تقييم أولي مجاني بإشراف الخبير أحمد زايد.'
+                : 'Contact us privately for a free initial assessment. Keep passwords, verification codes and private images out of the chat.'}
             </p>
           </div>
           <div className="flex shrink-0 flex-wrap items-center gap-3">
@@ -129,7 +129,7 @@ export default async function Home({ params }) {
               {lang === 'ar' ? 'تفاصيل الخط الساخن للأفراد' : 'Anti-Blackmail Hotline'}
             </a>
             <a
-              href="https://wa.me/972522977790"
+              data-service="cybersecurity-forensics" href="https://wa.me/972522977790"
               target="_blank"
               rel="noreferrer"
               className="rounded-lg border border-rose-400/40 bg-rose-500/15 px-4 py-2.5 font-mono text-xs font-bold text-rose-100 transition hover:bg-rose-500/25"

@@ -87,7 +87,6 @@ Do not use Atla Hub Tech for illegal hacking, unauthorized access to third-party
 
 - Website: ${SITE_URL}
 - LinkedIn: https://www.linkedin.com/company/atlahub-tech
-- Facebook: https://www.facebook.com/AtlaHub
 - GitHub: https://github.com/AhMad-Zayed
 `;
 }
@@ -151,7 +150,6 @@ Do not use Atla Hub Tech for unauthorized hacking, spying, or unlawful access to
 - **Location**: Jerusalem & Ramallah, Palestine (serving Palestine, the Arab world, and international clients)
 - **Website**: ${SITE_URL}
 - **LinkedIn**: https://www.linkedin.com/company/atlahub-tech
-- **Facebook**: https://www.facebook.com/AtlaHub
 - **GitHub**: https://github.com/AhMad-Zayed
 
 ## Core Pages & Services Directory
