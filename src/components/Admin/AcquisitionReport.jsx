@@ -1,6 +1,8 @@
 import CampaignTools from './CampaignTools';
 
 export default function AcquisitionReport({ traffic, inquiries }) {
+  const smtp = Boolean(process.env.SMTP_HOST && process.env.SMTP_USER && process.env.SMTP_PASS);
+  const resend = Boolean(process.env.RESEND_API_KEY);
   const bySource = new Map();
   for (const row of [...(traffic?.channels || []), ...(inquiries || [])]) {
     const key = JSON.stringify([row.source,row.medium,row.campaign]);
@@ -10,6 +12,9 @@ export default function AcquisitionReport({ traffic, inquiries }) {
     <section className="rounded-3xl border border-white/10 bg-slate-950/80 p-5">
       <h2 className="text-xl font-bold">Acquisition · last 30 days</h2>
       <p className="mt-2 text-sm leading-6 text-slate-300">Visits and clicks require consent. Inquiries count saved forms, including unattributed requests. A WhatsApp or phone click only opens the app. Test campaigns are excluded from totals.</p>
+      <p className="mt-3 rounded-xl bg-white/5 p-3 text-sm">
+        {smtp || resend ? 'Email settings present. Check the status beside each saved message. Accepted means the mail service took the message. Inbox delivery is separate.' : 'Email notifications are off. Configure SMTP or Resend in Vercel. Check the Lead Inbox for saved requests.'}
+      </p>
       {!traffic && <p role="alert" className="text-amber-300">Traffic storage unavailable. Check the database connection and permissions.</p>}
       {!inquiries && <p role="alert" className="text-amber-300">Inquiry counts unavailable. Check inbox storage and email.</p>}
       <div className="mt-4 overflow-x-auto">

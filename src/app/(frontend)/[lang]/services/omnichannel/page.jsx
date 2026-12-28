@@ -1,3 +1,5 @@
+import { offers, chatLink } from '@/lib/offers.mjs';
+import { PrivacyChoices } from '@/components/Analytics/CookieConsent';
 import React from 'react';
 import Link from 'next/link';
 
@@ -155,13 +157,18 @@ export default async function OmnichannelLandingPage({ params }) {
             <p className="max-w-3xl text-lg sm:text-xl lg:text-2xl text-slate-600 mb-10 leading-relaxed">
               {t.subHeadline}
             </p>
+            <p className="mb-6 max-w-2xl text-base leading-7 text-slate-700">{offers.omnichannel[isAr ? 0 : 1]}</p>
 
             <div className="flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
               <a href="https://app.atlahub.tech" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center px-8 py-4 text-base font-bold rounded-xl text-white bg-blue-600 hover:bg-blue-700 shadow-xl shadow-blue-500/30 transition-all">
                 {t.btnStart}
               </a>
-              <a href="mailto:sales@atlahub.tech" className="inline-flex items-center justify-center px-8 py-4 text-base font-bold rounded-xl text-slate-700 bg-white border-2 border-slate-200 hover:border-slate-300 hover:bg-slate-50 transition-all">
+              <a data-service="omnichannel" href={`/${lang}/contact?service=omnichannel#contact`} className="inline-flex items-center justify-center px-8 py-4 text-base font-bold rounded-xl text-slate-700 bg-white border-2 border-slate-200 hover:border-slate-300 hover:bg-slate-50 transition-all">
                 {t.btnDemo}
+              </a>
+              <a data-service="omnichannel" href={chatLink('omnichannel', isAr)} target="_blank" rel="noreferrer"
+                className="inline-flex items-center justify-center rounded-xl border border-emerald-600 px-6 py-4 font-bold text-emerald-800">
+                {isAr ? 'اسأل على واتساب' : 'Ask on WhatsApp'}
               </a>
             </div>
 
@@ -334,11 +341,12 @@ export default async function OmnichannelLandingPage({ params }) {
               <p className="text-sm">© {new Date().getFullYear()} AtlaHub Tech. {t.rights}</p>
             </div>
 
-            <div className="flex gap-6 text-sm font-medium">
-              <a href="https://atlahub.tech/en/privacy" target="_blank" rel="noopener noreferrer" className="hover:text-slate-200 transition-colors">
+            <div className="flex flex-wrap gap-6 text-sm font-medium">
+              <PrivacyChoices ar={isAr} />
+              <a href={`/${lang}/privacy`} target="_blank" rel="noopener noreferrer" className="hover:text-slate-200 transition-colors">
                 {t.privacy}
               </a>
-              <a href="https://atlahub.tech/en/terms" target="_blank" rel="noopener noreferrer" className="hover:text-slate-200 transition-colors">
+              <a href={`/${lang}/terms`} target="_blank" rel="noopener noreferrer" className="hover:text-slate-200 transition-colors">
                 {t.terms}
               </a>
             </div>
