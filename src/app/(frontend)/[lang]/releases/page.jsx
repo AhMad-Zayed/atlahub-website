@@ -6,7 +6,14 @@ import ReactMarkdown from 'react-markdown';
 export async function generateMetadata({ params }) {
   const { lang } = await params;
   const isAr = lang === 'ar';
+  const en = 'https://www.atlahub.tech/en/releases';
+  const ar = 'https://www.atlahub.tech/ar/releases';
+
   return {
+    alternates: {
+      canonical: isAr ? ar : en,
+      languages: { en, ar, 'x-default': en },
+    },
     title: isAr ? 'أحدث الإصدارات | أتلا هاب تك' : 'Latest Releases | Atla Hub Tech',
     description: isAr
       ? 'تعرف على أحدث الميزات والتحسينات في منصة AtlaHub.'

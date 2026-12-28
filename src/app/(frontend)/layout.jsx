@@ -51,14 +51,7 @@ export const metadata = {
     follow: true,
     googleBot: { index: true, follow: true, 'max-image-preview': 'large' },
   },
-  alternates: {
-    canonical: siteUrl,
-    languages: {
-      'en': `${siteUrl}/en`,
-      'ar': `${siteUrl}/ar`,
-      'x-default': `${siteUrl}/en`,
-    },
-  },
+  // Each public page declares its own canonical and language alternatives.
   openGraph: {
     type: 'website',
     locale: 'en_US',

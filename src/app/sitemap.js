@@ -77,6 +77,8 @@ export default function sitemap() {
   return [
     { url: `${siteUrl}/en`, lastModified: now, changeFrequency: 'weekly', priority: 1.0 },
     { url: `${siteUrl}/ar`, lastModified: now, changeFrequency: 'weekly', priority: 1.0 },
+    { url: `${siteUrl}/en/releases` },
+    { url: `${siteUrl}/ar/releases` },
     ...servicePages,
     ...trustPages,
     ...careerPages,
