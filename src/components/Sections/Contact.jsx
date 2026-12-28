@@ -1,4 +1,5 @@
 'use client';
+import { googleAction } from '@/lib/google-measurement.mjs';
 import { currentVisit, services, track } from '@/lib/acquisition.mjs';
 import { contactInput } from '@/lib/contact-input.mjs';
 import { useState, useEffect, useRef } from 'react';
@@ -50,6 +51,7 @@ export default function Contact({ data }) {
         setReceipt(qa ? [result.id, result.savedToDb && 'Saved', result.emailed && 'Mail accepted', result.attributed && 'Tagged'].filter(Boolean).join(' · ') : result.id);
         setLastSubmitted({ ...formData });
         setStatus('success');
+        if (!qa && formData.service !== data.serviceOptions[0]) googleAction('generate_lead', selectedId);
         setFormData({ name: '', email: '', phone: '', service: '', message: '' });
       } else {
         throw new Error('No receipt');
