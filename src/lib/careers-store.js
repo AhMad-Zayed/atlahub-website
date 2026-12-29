@@ -4,7 +4,8 @@ import nodemailer from 'nodemailer';
 import prisma from '@/lib/prisma';
 
 const APPLICATIONS_FILE_PATH = path.join(process.cwd(), 'src/data/career-applications.json');
-const CV_UPLOADS_DIR = path.join(process.cwd(), 'public/uploads/careers');
+const CV_UPLOADS_DIR = path.join(process.cwd(), 'src/data/private-careers');
+const LEGACY_CV_DIR = path.join(process.cwd(), 'public/uploads/careers');
 
 function sanitizeFileName(name = 'resume.pdf') {
   return String(name)
@@ -196,6 +197,7 @@ async function sendViaSmtp(record, cvBuffer) {
   const fromEmail = process.env.CAREERS_FROM_EMAIL || `Atla Hub Tech Recruitment <${user}>`;
 
   const transporter = nodemailer.createTransport({
+    connectionTimeout: 6000, greetingTimeout: 6000, socketTimeout: 15000,
     host,
     port,
     secure,
@@ -316,7 +318,9 @@ export async function saveCareerApplicationWithCv(payload, cvFile) {
   }
 
   try {
-    savedToDisk = await persistToDisk(record, cvBuffer);
+    if (!savedToDb && !process.env.VERCEL) {
+      savedToDisk = await persistToDisk(record, cvBuffer);
+    }
   } catch (diskError) {
     errors.push(`Disk: ${diskError?.message || diskError}`);
     if (diskError?.code !== 'EROFS' && diskError?.code !== 'EACCES' && diskError?.code !== 'ENOENT') {
@@ -433,8 +437,11 @@ export async function getCareerApplicationCv(id) {
     const parsed = JSON.parse(raw);
     const match = Array.isArray(parsed) ? parsed.find((item) => item.id === safeId) : null;
     if (!match?.cv?.storedFileName) return null;
-    const fullPath = path.join(CV_UPLOADS_DIR, match.cv.storedFileName);
-    const buffer = await fs.readFile(fullPath);
+    const filename = path.basename(match.cv.storedFileName);
+    const buffer = await fs.readFile(path.join(CV_UPLOADS_DIR, filename)).catch(error => {
+      if (error.code !== 'ENOENT') throw error;
+      return fs.readFile(path.join(LEGACY_CV_DIR, filename));
+    });
     return {
       fileName: match.cv.originalName || 'resume.pdf',
       mimeType: match.cv.mimeType || 'application/octet-stream',

@@ -1,7 +1,6 @@
 import { NextResponse } from 'next/server';
 import { getCareerJobBySlug } from '@/lib/careers';
 import { saveCareerApplicationWithCv } from '@/lib/careers-store';
-import { saveContactMessage } from '@/lib/messages-store';
 
 const MAX_CV_BYTES = 5 * 1024 * 1024; // 5MB
 const ALLOWED_EXTENSIONS = ['.pdf', '.doc', '.docx'];
@@ -154,7 +153,7 @@ export async function POST(request) {
       );
     }
 
-    const { record: application, savedToDisk } = await saveCareerApplicationWithCv(
+    const { record: application } = await saveCareerApplicationWithCv(
       {
         jobSlug: job.slug,
         jobTitle: job.title,
@@ -176,35 +175,7 @@ export async function POST(request) {
       cvFile
     );
 
-    if (savedToDisk) {
-      try {
-        await saveContactMessage({
-          name: fullName,
-          email,
-          phone,
-          service: `Careers Application [${job.referenceCode}]: ${job.title} (${application.referenceId})`,
-          message: [
-            `Vacancy: ${job.title} (${job.referenceCode})`,
-            `Academic Qualification: ${academicQualification}`,
-            `Years of Experience: ${yearsOfExperience}`,
-            `Expected Monthly Salary: ${expectedSalary}`,
-            `Earliest Start Date: ${earliestStartDate}`,
-            `Portfolio Links: ${portfolioUrl}`,
-            `AI Video Links: ${aiVideoLinks}`,
-            `AI Tools Used: ${aiToolsUsed}`,
-            `Paid Ads Experience: ${paidAdsExperience}`,
-            `Campaign Results: ${campaignResults}`,
-            linkedinUrl ? `LinkedIn: ${linkedinUrl}` : null,
-            `CV: ${application.cv.url}`,
-          ]
-            .filter(Boolean)
-            .join('\n'),
-        });
-      } catch (mirrorError) {
-        console.error('Non-fatal: failed to mirror career application to messages store:', mirrorError);
-      }
-    }
-
+    // Applications belong only in the recruitment inbox.
     return NextResponse.json(
       {
         message: 'Application submitted successfully',
