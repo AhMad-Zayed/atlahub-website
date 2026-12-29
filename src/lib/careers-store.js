@@ -1,3 +1,4 @@
+import { notifyRecruitment } from './recruitment-alert.mjs';
 import { promises as fs } from 'fs';
 import path from 'path';
 import nodemailer from 'nodemailer';
@@ -329,9 +330,15 @@ export async function saveCareerApplicationWithCv(payload, cvFile) {
   }
 
   try {
-    emailed = await sendOptionalEmailNotification(record, cvBuffer);
+    emailed = await notifyRecruitment({
+      sendPrimary: () => sendOptionalEmailNotification(record, cvBuffer),
+      createTransport: options => nodemailer.createTransport(options),
+      savedToDb,
+      referenceId: record.referenceId,
+      env: process.env,
+    });
   } catch (mailError) {
-    console.error('Non-fatal: career application email notification failed:', mailError);
+    console.error('Recruitment notification failed', mailError?.code, mailError?.responseCode);
   }
 
   if (!savedToDb && !savedToDisk && !emailed) {
