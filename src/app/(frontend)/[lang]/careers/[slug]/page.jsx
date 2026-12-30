@@ -181,6 +181,8 @@ export default async function CareerDetailPage({ params }) {
           '@type': 'Place',
           address: {
             '@type': 'PostalAddress',
+            streetAddress: job.streetAddress,
+            postalCode: job.postalCode,
             addressLocality: 'Ramallah',
             addressRegion: 'West Bank',
             addressCountry: 'PS',
@@ -549,7 +551,9 @@ export default async function CareerDetailPage({ params }) {
                     {ui.labels.location}
                   </dt>
                   <dd className="mt-0.5 font-semibold text-slate-900">
+                    {job.streetAddress && <span className="block">{job.streetAddress}</span>}
                     {job.location}
+                    {job.postalCode && <bdi dir="ltr" className="ms-1">{job.postalCode}</bdi>}
                   </dd>
                 </div>
 
